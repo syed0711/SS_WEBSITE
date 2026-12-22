@@ -2,21 +2,50 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 255, 255, 255;
-  --background-end-rgb: 255, 255, 255;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-white font-sans text-[17px] leading-relaxed text-ink;
+  }
+  h1, h2, h3 {
+    @apply font-display font-bold tracking-tight text-forest;
+    text-wrap: balance;
+  }
+  h1 { @apply text-4xl leading-[1.05] sm:text-5xl; }
+  h2 { @apply text-3xl leading-tight sm:text-4xl; }
+  h3 { @apply text-xl leading-snug; }
+  :focus-visible {
+    @apply outline outline-[3px] outline-offset-2 outline-sun;
   }
 }
 
-body {
-  color: rgb(var(--foreground-rgb));
-  background: rgb(var(--background-start-rgb));
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8; }
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-center font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-sun { @apply btn bg-sun text-forest hover:bg-sun-light; }
+  .btn-leaf { @apply btn bg-leaf text-white hover:bg-leaf-dark; }
+  .btn-line { @apply btn border-2 border-leaf bg-white text-leaf hover:bg-leaf-pale; }
+  .link { @apply font-semibold text-leaf underline decoration-leaf/40 underline-offset-4 hover:decoration-leaf; }
+  .field {
+    @apply mt-1.5 block min-h-12 w-full rounded-lg border border-[#8fa08f] bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-[#6b7a70] focus:border-leaf focus:outline focus:outline-2 focus:outline-leaf;
+  }
+  .field[aria-invalid='true'] { @apply border-red-700 bg-red-50; }
+  .label { @apply block font-semibold text-forest; }
+}
+
+/* Roofline of a three-span polyhouse, used as the frame for the hero photo. */
+.polyhouse { clip-path: url(#polyhouse); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
