@@ -5,17 +5,17 @@ import Image from 'next/image'
 const vermiBedTypes = [
   {
     name: 'Small Size',
-    image: '/products/vermi-bed/main.png',
+    image: '/products/vermi-bed/1.jpg',
     description: 'Compact vermi beds suitable for home-scale composting'
   },
   {
     name: 'Medium Size',
-    image: '/products/vermi-bed/main.png',
+    image: '/products/vermi-bed/2.jpg',
     description: 'Medium-sized beds for small commercial vermicomposting'
   },
   {
     name: 'Large Size',
-    image: '/products/vermi-bed/main.png',
+    image: '/products/vermi-bed/3.jpg',
     description: 'Large capacity beds for commercial worm farming operations'
   },
 ]

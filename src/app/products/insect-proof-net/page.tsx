@@ -5,17 +5,17 @@ import Image from 'next/image'
 const insectProofNetTypes = [
   {
     name: '40 Mesh',
-    image: '/products/insect-proof-net/main.png',
+    image: '/products/insect-proof-net/1.jpg',
     description: 'Coarse mesh for protection against larger insects and birds'
   },
   {
     name: '50 Mesh',
-    image: '/products/insect-proof-net/main.png',
+    image: '/products/insect-proof-net/2.jpg',
     description: 'Medium mesh ideal for most common agricultural pests'
   },
   {
     name: '80 Mesh',
-    image: '/products/insect-proof-net/main.png',
+    image: '/products/insect-proof-net/3.jpg',
     description: 'Fine mesh for maximum protection against small insects like aphids'
   },
 ]

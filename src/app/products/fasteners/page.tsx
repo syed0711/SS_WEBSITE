@@ -5,17 +5,17 @@ import Image from 'next/image'
 const fastenerTypes = [
   {
     name: 'Clips',
-    image: '/products/fasteners/main.png',
+    image: '/products/fasteners/1.jpg',
     description: 'Secure clips for fastening greenhouse covering materials'
   },
   {
     name: 'Bolts',
-    image: '/products/fasteners/main.png',
+    image: '/products/fasteners/2.jpg',
     description: 'Heavy-duty bolts for structural greenhouse assembly'
   },
   {
     name: 'Screws',
-    image: '/products/fasteners/main.png',
+    image: '/products/fasteners/3.jpg',
     description: 'Corrosion-resistant screws for greenhouse applications'
   },
 ]

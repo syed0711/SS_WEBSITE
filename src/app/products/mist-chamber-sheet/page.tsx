@@ -5,17 +5,17 @@ import Image from 'next/image'
 const mistChamberSheetTypes = [
   {
     name: 'Standard Grade',
-    image: '/products/mist-chamber-sheet/main.png',
+    image: '/products/mist-chamber-sheet/1.jpg',
     description: 'Standard grade sheets suitable for general mist chamber applications'
   },
   {
     name: 'UV Stabilized',
-    image: '/products/mist-chamber-sheet/main.png',
+    image: '/products/mist-chamber-sheet/2.jpg',
     description: 'UV stabilized sheets for extended outdoor durability'
   },
   {
     name: 'Heavy Duty',
-    image: '/products/mist-chamber-sheet/main.png',
+    image: '/products/mist-chamber-sheet/3.jpg',
     description: 'Heavy-duty sheets for intensive propagation chamber use'
   },
 ]

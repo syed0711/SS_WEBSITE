@@ -10,12 +10,12 @@ const industrialExhaustFanTypes = [
   },
   {
     name: 'Heavy Duty',
-    image: '/products/industrial-exhaust-fan/main.jpg',
+    image: '/products/industrial-exhaust-fan/2.jpg',
     description: 'Heavy-duty fans for continuous operation in demanding environments'
   },
   {
     name: 'High Capacity',
-    image: '/products/industrial-exhaust-fan/main.jpg',
+    image: '/products/industrial-exhaust-fan/3.jpg',
     description: 'High-capacity exhaust systems for large-scale facilities'
   },
 ]

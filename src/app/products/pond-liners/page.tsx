@@ -1,9 +1,10 @@
 import Navbar from '@/components/layout/Navbar'
+import Image from 'next/image'
 
 const pondLinerTypes = [
-  'HDPE Liners',
-  'LDPE Liners',
-  'Geomembranes',
+  { name: 'HDPE Liners', image: '/products/pond-liners/1.jpg' },
+  { name: 'LDPE Liners', image: '/products/pond-liners/2.jpg' },
+  { name: 'Geomembranes', image: '/products/pond-liners/3.jpg' },
 ]
 
 export default function PondLinersPage() {
@@ -20,9 +21,17 @@ export default function PondLinersPage() {
           </div>
           <div className="mx-auto mt-8 max-w-2xl grid grid-cols-1 gap-y-6 lg:max-w-4xl lg:grid-cols-2 gap-x-8">
             {pondLinerTypes.map((type) => (
-              <div key={type} className="rounded-xl bg-[#2e7d32]/10 p-6 flex flex-col items-center">
-                <span className="text-lg font-semibold text-[#2e7d32]">{type}</span>
-                {/* Add more details or images for each type if available */}
+              <div key={type.name} className="rounded-xl bg-[#2e7d32]/10 p-6 flex flex-col items-center">
+                <div className="w-full h-48 rounded-lg overflow-hidden mb-4">
+                  <Image
+                    src={type.image}
+                    alt={type.name}
+                    width={400}
+                    height={300}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <span className="text-lg font-semibold text-[#2e7d32]">{type.name}</span>
               </div>
             ))}
           </div>

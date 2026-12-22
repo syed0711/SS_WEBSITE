@@ -10,12 +10,12 @@ const seedlingTrayTypes = [
   },
   {
     name: '72 Cell',
-    image: '/products/seedling-tray/main.jpg',
+    image: '/products/seedling-tray/2.jpg',
     description: '72-cell trays for medium-sized seedling propagation'
   },
   {
     name: '128 Cell',
-    image: '/products/seedling-tray/main.jpg',
+    image: '/products/seedling-tray/3.jpg',
     description: '128-cell trays for high-density seed germination'
   },
 ]

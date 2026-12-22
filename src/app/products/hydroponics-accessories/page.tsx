@@ -5,17 +5,17 @@ import Image from 'next/image'
 const hydroponicsAccessoriesTypes = [
   {
     name: 'Growing Cups',
-    image: '/products/hydroponics-accessories/main.png',
+    image: '/products/hydroponics-accessories/1.jpg',
     description: 'Net cups and growing containers for hydroponic plant support'
   },
   {
     name: 'Support Frames',
-    image: '/products/hydroponics-accessories/main.png',
+    image: '/products/hydroponics-accessories/2.jpg',
     description: 'Structural frames and stands for hydroponic system setup'
   },
   {
     name: 'Nutrient Containers',
-    image: '/products/hydroponics-accessories/main.png',
+    image: '/products/hydroponics-accessories/3.jpg',
     description: 'Specialized containers for nutrient solution storage and management'
   },
 ]

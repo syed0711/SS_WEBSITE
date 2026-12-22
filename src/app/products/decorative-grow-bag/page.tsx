@@ -5,17 +5,17 @@ import Image from 'next/image'
 const decorativeGrowBagTypes = [
   {
     name: 'Small Size',
-    image: '/products/decorative-grow-bag/main.png',
+    image: '/products/decorative-grow-bag/1.jpg',
     description: 'Small decorative bags perfect for herbs and small plants'
   },
   {
     name: 'Medium Size',
-    image: '/products/decorative-grow-bag/main.png',
+    image: '/products/decorative-grow-bag/2.jpg',
     description: 'Medium-sized decorative bags for ornamental plants and vegetables'
   },
   {
     name: 'Large Size',
-    image: '/products/decorative-grow-bag/main.png',
+    image: '/products/decorative-grow-bag/3.jpg',
     description: 'Large decorative bags suitable for trees and bigger plants'
   },
 ]

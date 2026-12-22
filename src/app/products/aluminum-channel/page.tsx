@@ -5,17 +5,17 @@ import Image from 'next/image'
 const aluminumChannelTypes = [
   {
     name: 'Standard Profile',
-    image: '/products/aluminum-channel/main.png',
+    image: '/products/aluminum-channel/1.jpg',
     description: 'Standard aluminum profiles for general greenhouse framework'
   },
   {
     name: 'Heavy Duty',
-    image: '/products/aluminum-channel/main.png',
+    image: '/products/aluminum-channel/2.jpg',
     description: 'Reinforced heavy-duty channels for large greenhouse structures'
   },
   {
     name: 'Custom Length',
-    image: '/products/aluminum-channel/main.png',
+    image: '/products/aluminum-channel/3.jpg',
     description: 'Custom-cut aluminum channels for specific project requirements'
   },
 ]

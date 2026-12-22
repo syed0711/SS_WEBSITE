@@ -10,12 +10,12 @@ const rectangularPolyBagTypes = [
   },
   {
     name: 'Medium Size',
-    image: '/products/rectangular-poly-bag-bw/main.jpg',
+    image: '/products/rectangular-poly-bag-bw/2.jpg',
     description: 'Medium-sized bags for general growing applications'
   },
   {
     name: 'Large Size',
-    image: '/products/rectangular-poly-bag-bw/main.jpg',
+    image: '/products/rectangular-poly-bag-bw/3.jpg',
     description: 'Large rectangular bags for commercial plant production'
   },
 ]

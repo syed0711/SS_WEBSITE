@@ -5,17 +5,17 @@ import Image from 'next/image'
 const vermiCompostTypes = [
   {
     name: 'Standard Grade',
-    image: '/products/vermi-compost/main.png',
+    image: '/products/vermi-compost/1.jpg',
     description: 'Standard grade vermicompost for general soil enrichment'
   },
   {
     name: 'Enriched Formula',
-    image: '/products/vermi-compost/main.png',
+    image: '/products/vermi-compost/2.jpg',
     description: 'Nutrient-enriched vermicompost for enhanced plant growth'
   },
   {
     name: 'Premium Quality',
-    image: '/products/vermi-compost/main.png',
+    image: '/products/vermi-compost/3.jpg',
     description: 'Premium quality vermicompost with superior organic content'
   },
 ]

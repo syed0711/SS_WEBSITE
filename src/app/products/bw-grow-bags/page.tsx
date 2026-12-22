@@ -5,17 +5,17 @@ import Image from 'next/image'
 const bwGrowBagTypes = [
   {
     name: 'Standard B/W',
-    image: '/products/bw-grow-bags/main.png',
+    image: '/products/bw-grow-bags/1.jpg',
     description: 'Standard black and white bags for temperature regulation'
   },
   {
     name: 'Heavy Duty B/W',
-    image: '/products/bw-grow-bags/main.png',
+    image: '/products/bw-grow-bags/2.jpg',
     description: 'Reinforced black and white bags for demanding applications'
   },
   {
     name: 'Premium B/W',
-    image: '/products/bw-grow-bags/main.png',
+    image: '/products/bw-grow-bags/3.jpg',
     description: 'Premium quality B/W bags with enhanced durability'
   },
 ]

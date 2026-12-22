@@ -5,17 +5,17 @@ import Image from 'next/image'
 const biodegradableMulchFilmTypes = [
   {
     name: 'Standard Thickness',
-    image: '/products/bio-degradable-mulch-film/main.png',
+    image: '/products/bio-degradable-mulch-film/1.jpg',
     description: 'Standard biodegradable mulch film for general agricultural use'
   },
   {
     name: 'Heavy Duty',
-    image: '/products/bio-degradable-mulch-film/main.png',
+    image: '/products/bio-degradable-mulch-film/2.jpg',
     description: 'Heavy-duty biodegradable film for extended crop protection'
   },
   {
     name: 'Premium Grade',
-    image: '/products/bio-degradable-mulch-film/main.png',
+    image: '/products/bio-degradable-mulch-film/3.jpg',
     description: 'Premium grade eco-friendly mulch with enhanced decomposition'
   },
 ]

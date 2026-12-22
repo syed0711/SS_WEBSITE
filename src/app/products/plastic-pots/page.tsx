@@ -5,17 +5,17 @@ import Image from 'next/image'
 const plasticPotTypes = [
   {
     name: 'Small Size',
-    image: '/products/plastic-pots/main.png',
+    image: '/products/plastic-pots/1.jpg',
     description: 'Small pots ideal for seedlings and small ornamental plants'
   },
   {
     name: 'Medium Size',
-    image: '/products/plastic-pots/main.png',
+    image: '/products/plastic-pots/2.jpg',
     description: 'Medium-sized pots for general container gardening'
   },
   {
     name: 'Large Size',
-    image: '/products/plastic-pots/main.png',
+    image: '/products/plastic-pots/3.jpg',
     description: 'Large pots suitable for mature plants and small trees'
   },
 ]

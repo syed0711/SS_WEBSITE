@@ -10,12 +10,12 @@ const axialFanTypes = [
   },
   {
     name: 'Medium Capacity',
-    image: '/products/axial-fan/main.jpg',
+    image: '/products/axial-fan/2.jpg',
     description: 'Medium capacity fans for optimal air circulation'
   },
   {
     name: 'Large Capacity',
-    image: '/products/axial-fan/main.jpg',
+    image: '/products/axial-fan/3.jpg',
     description: 'High-capacity fans for large commercial greenhouses'
   },
 ]

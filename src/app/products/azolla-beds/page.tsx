@@ -10,12 +10,12 @@ const azollaBedTypes = [
   },
   {
     name: 'Medium Size',
-    image: '/products/azolla-beds/main.jpg',
+    image: '/products/azolla-beds/2.jpg',
     description: 'Medium-sized beds for regular bio-fertilizer production'
   },
   {
     name: 'Large Size',
-    image: '/products/azolla-beds/main.jpg',
+    image: '/products/azolla-beds/3.jpg',
     description: 'Large capacity beds for commercial azolla farming'
   },
 ]

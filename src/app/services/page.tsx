@@ -1,121 +1,12 @@
 "use client";
 
 import Navbar from '@/components/layout/Navbar'
+import Image from 'next/image'
 import Link from 'next/link'
 import { CheckCircleIcon } from '@heroicons/react/20/solid'
 import { useState } from 'react'
 import ConsultationModal from '@/components/ConsultationModal'
-
-const services = [
-  {
-    name: 'Polyhouse Construction',
-    id: 'polyhouse',
-    href: '/services/polyhouse-construction',
-    description: 'End-to-end polyhouse construction services with expert consultation',
-    features: [
-      'Structure design & engineering',
-      'Climate control systems',
-      'Installation & setup',
-      'Post-setup support',
-    ],
-  },
-  {
-    name: 'Hydroponics Setup',
-    id: 'hydroponics',
-    href: '/services/hydroponics-setup',
-    description: 'Complete hydroponics system design and implementation',
-    features: [
-      'System design',
-      'Nutrient management',
-      'Growing medium selection',
-      'Training & support',
-    ],
-  },
-  {
-    name: 'Automation Solutions',
-    id: 'automation',
-    href: '/services/automation',
-    description: 'Smart farming solutions for modern agriculture',
-    features: [
-      'Climate control automation',
-      'Irrigation systems',
-      'Monitoring solutions',
-      'Remote management',
-    ],
-  },
-  {
-    name: 'Green House',
-    id: 'greenhouse',
-    href: '/services/green-house',
-    description: 'Professional greenhouse construction and setup services',
-    features: [
-      'Custom greenhouse design',
-      'Ventilation systems',
-      'Temperature control',
-      'Complete installation',
-    ],
-  },
-  {
-    name: 'Mist Chamber',
-    id: 'mistchamber',
-    href: '/services/mist-chamber',
-    description: 'Specialized mist chamber setup for plant propagation',
-    features: [
-      'Chamber construction',
-      'Misting system installation',
-      'Humidity control',
-      'Maintenance support',
-    ],
-  },
-  {
-    name: 'Shade Net House',
-    id: 'shadenethouse',
-    href: '/services/shade-net-house',
-    description: 'Complete shade net house construction for protected cultivation',
-    features: [
-      'Structure design & setup',
-      'Shade net installation',
-      'Ventilation planning',
-      'Drip irrigation integration',
-    ],
-  },
-  {
-    name: 'Solar Dryer',
-    id: 'solardryer',
-    href: '/services/solar-dryer',
-    description: 'Eco-friendly solar drying systems for agricultural products',
-    features: [
-      'Custom dryer design',
-      'Solar panel installation',
-      'Temperature monitoring',
-      'Energy efficient operation',
-    ],
-  },
-  {
-    name: 'Fully Automated Hi-tech Cultivation Setup',
-    id: 'hitechcultivation',
-    href: '/services/fully-automated-hitech-cultivation',
-    description: 'Advanced automated cultivation systems with smart technology',
-    features: [
-      'Complete automation setup',
-      'Smart sensors & controls',
-      'Remote monitoring system',
-      'Data analytics & reporting',
-    ],
-  },
-  {
-    name: 'Poly-Carbonate Solar Dryer',
-    id: 'polycarbonatedryer',
-    href: '/services/poly-carbonate-solar-dryer',
-    description: 'Premium poly-carbonate solar dryers for efficient drying',
-    features: [
-      'Poly-carbonate construction',
-      'Enhanced heat retention',
-      'UV protection',
-      'Weather resistant design',
-    ],
-  },
-]
+import { services } from '@/data/services'
 
 export default function Services() {
   const [modalOpen, setModalOpen] = useState(false)
@@ -139,9 +30,11 @@ export default function Services() {
               </div>
               <ul role="list" className="mt-6 grid grid-cols-1 gap-4 text-sm leading-6 text-gray-600 sm:grid-cols-2 lg:grid-cols-3 sm:gap-6">
                 {services.map((service) => (
-                  <li key={service.id} className="flex gap-x-3">
+                  <li key={service.slug} className="flex gap-x-3">
                     <CheckCircleIcon className="h-6 w-5 flex-none text-[#2e7d32]" aria-hidden="true" />
-                    {service.name}
+                    <Link href={`/services/${service.slug}`} className="hover:text-[#2e7d32]">
+                      {service.name}
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -173,8 +66,18 @@ export default function Services() {
           <div className="mx-auto mt-8 max-w-7xl">
             <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
               {services.map((service) => (
-                <div key={service.id} className="relative p-8 bg-white rounded-2xl shadow-sm ring-1 ring-gray-200 transition-all duration-300 hover:shadow-xl hover:-translate-y-2 hover:ring-[#2e7d32]">
-                  <h3 className="text-xl font-semibold text-gray-900">{service.name}</h3>
+                <div key={service.slug} className="relative p-8 bg-white rounded-2xl shadow-sm ring-1 ring-gray-200 transition-all duration-300 hover:shadow-xl hover:-translate-y-2 hover:ring-[#2e7d32] flex flex-col h-full">
+                  <div className="relative w-full">
+                    <Image
+                      src={service.photos[0].src}
+                      alt={`${service.name}: ${service.photos[0].caption}`}
+                      width={640}
+                      height={360}
+                      className="h-64 w-full object-cover rounded-2xl"
+                    />
+                    <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-gray-900/10" />
+                  </div>
+                  <h3 className="mt-6 text-xl font-semibold text-gray-900">{service.name}</h3>
                   <p className="mt-4 text-sm text-gray-600">{service.description}</p>
                   <ul role="list" className="mt-6 space-y-4">
                     {service.features.map((feature) => (
@@ -184,12 +87,15 @@ export default function Services() {
                       </li>
                     ))}
                   </ul>
-                  <Link
-                    href={service.href}
-                    className="mt-8 block w-full rounded-md bg-[#2e7d32] px-3 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-[#256325] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2e7d32]"
-                  >
-                    Learn More
-                  </Link>
+                  <div className="mt-auto pt-8">
+                    <Link
+                      href={`/services/${service.slug}`}
+                      aria-label={`Learn more about ${service.name}`}
+                      className="block w-full rounded-md bg-[#2e7d32] px-3 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-[#256325] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2e7d32]"
+                    >
+                      Learn More
+                    </Link>
+                  </div>
                 </div>
               ))}
             </div>

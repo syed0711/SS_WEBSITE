@@ -5,17 +5,17 @@ import Image from 'next/image'
 const nurseryBagTypes = [
   {
     name: 'Small Size',
-    image: '/products/nursery-bags/main.png',
+    image: '/products/nursery-bags/1.jpg',
     description: 'Compact nursery bags ideal for seedlings and small plants'
   },
   {
     name: 'Medium Size',
-    image: '/products/nursery-bags/main.png',
+    image: '/products/nursery-bags/2.jpg',
     description: 'Medium-sized bags perfect for saplings and growing plants'
   },
   {
     name: 'Large Size',
-    image: '/products/nursery-bags/main.png',
+    image: '/products/nursery-bags/3.jpg',
     description: 'Large capacity bags for mature plants and extended growth'
   },
 ]

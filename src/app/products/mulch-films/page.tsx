@@ -10,12 +10,12 @@ const mulchFilmTypes = [
   },
   {
     name: 'Silver Mulch',
-    image: '/products/mulch-films/main.png',
+    image: '/products/mulch-films/2.jpg',
     description: 'Reflects light to improve plant growth and repels insects naturally.'
   },
   {
     name: 'Transparent Mulch',
-    image: '/products/mulch-films/main.png',
+    image: '/products/mulch-films/3.jpg',
     description: 'Allows light penetration while protecting soil and conserving moisture.'
   },
 ]

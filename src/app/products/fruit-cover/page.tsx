@@ -5,17 +5,17 @@ import Image from 'next/image'
 const fruitCoverTypes = [
   {
     name: 'Paper Bags',
-    image: '/products/fruit-cover/main.png',
+    image: '/products/fruit-cover/1.jpg',
     description: 'Biodegradable paper bags for organic fruit protection'
   },
   {
     name: 'Non-Woven Covers',
-    image: '/products/fruit-cover/main.png',
+    image: '/products/fruit-cover/2.jpg',
     description: 'Breathable non-woven fabric covers for delicate fruits'
   },
   {
     name: 'Mesh Covers',
-    image: '/products/fruit-cover/main.png',
+    image: '/products/fruit-cover/3.jpg',
     description: 'Fine mesh covers protecting against insects and birds'
   },
 ]
