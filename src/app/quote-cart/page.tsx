@@ -3,67 +3,7 @@
 import { useState, useEffect, useRef } from 'react'
 import Navbar from '@/components/layout/Navbar'
 import { TrashIcon, ChevronDownIcon, BuildingOfficeIcon, UserIcon } from '@heroicons/react/24/outline'
-
-type Product = {
-  id: string
-  name: string
-  specs: string
-  description: string
-  category: string
-}
-
-// Flatten all products into a single array
-const allProducts: Product[] = [
-  { 
-    id: 'sn-35',
-    name: 'Shade Net - 35%',
-    category: 'Shade Nets',
-    specs: 'GSM: 130, Width: 3m',
-    description: 'Ideal for nurseries and moderate sun protection. Provides optimal light filtration while maintaining airflow.'
-  },
-  { 
-    id: 'sn-50',
-    name: 'Shade Net - 50%',
-    category: 'Shade Nets',
-    specs: 'GSM: 130, Width: 3m',
-    description: 'Perfect balance of sun protection and light penetration. Suitable for most greenhouse applications.'
-  },
-  { 
-    id: 'sn-75',
-    name: 'Shade Net - 75%',
-    category: 'Shade Nets',
-    specs: 'GSM: 130, Width: 3m',
-    description: 'High-density shade net for intense sun protection. Ideal for sensitive plants and hot climates.'
-  },
-  { 
-    id: 'mf-black',
-    name: 'Black Mulch Film',
-    category: 'Mulch Films',
-    specs: 'Thickness: 25 micron, Width: 1.2m',
-    description: 'Controls weed growth and maintains soil moisture. Perfect for most agricultural applications.'
-  },
-  { 
-    id: 'mf-silver',
-    name: 'Silver Mulch Film',
-    category: 'Mulch Films',
-    specs: 'Thickness: 25 micron, Width: 1.2m',
-    description: 'Reflects light to improve plant growth and repels insects. Ideal for pest-sensitive crops.'
-  },
-  { 
-    id: 'ph-uv',
-    name: 'UV Stabilized Film',
-    category: 'Polyhouse Materials',
-    specs: 'Thickness: 200 micron',
-    description: 'Long-lasting UV protection for greenhouse covering. Ensures optimal light transmission and heat retention.'
-  },
-  { 
-    id: 'ph-insect',
-    name: 'Insect Net',
-    category: 'Polyhouse Materials',
-    specs: '40 mesh',
-    description: 'Fine mesh netting prevents pest entry while maintaining ventilation. Essential for protected cultivation.'
-  }
-]
+import { quoteItems as allProducts } from '@/data/products'
 
 type CartItem = {
   id: string
@@ -91,7 +31,7 @@ export default function QuoteCart() {
   const [cartItems, setCartItems] = useState<CartItem[]>([])
   const [selectedCategory, setSelectedCategory] = useState<string>('')
   const [selectedProduct, setSelectedProduct] = useState<string>('')
-  const [quantity, setQuantity] = useState<number>(1)
+  const [quantity, setQuantity] = useState<string>('1')
   const [isCategoryDropdownOpen, setIsCategoryDropdownOpen] = useState(false)
   const [isProductDropdownOpen, setIsProductDropdownOpen] = useState(false)
   const [formData, setFormData] = useState<QuoteFormData>({
@@ -148,13 +88,13 @@ export default function QuoteCart() {
       name: product.name,
       specs: product.specs,
       description: product.description,
-      quantity: quantity,
+      quantity: Math.max(1, parseInt(quantity) || 1),
       category: product.category
     }
 
     setCartItems(prev => [...prev, newItem])
     setSelectedProduct('')
-    setQuantity(1)
+    setQuantity('1')
     setIsProductDropdownOpen(false)
   }
 
@@ -163,12 +103,11 @@ export default function QuoteCart() {
   }
 
   const handleQuantityChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = parseInt(e.target.value)
-    if (isNaN(value) || value < 1) {
-      setQuantity(1)
-    } else {
-      setQuantity(value)
-    }
+    setQuantity(e.target.value.replace(/\D/g, ''))
+  }
+
+  const stepQuantity = (step: number) => {
+    setQuantity(prev => String(Math.max(1, (parseInt(prev) || 0) + step)))
   }
 
   const handleFormChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -196,7 +135,15 @@ export default function QuoteCart() {
       if (!formData.companyEmail) missingFields.push('companyEmail')
     }
     if (missingFields.length > 0) {
-      setError('Please fill in all required fields: Name, Email, Phone, and Purpose.')
+      const labels: Record<string, string> = {
+        name: 'Name',
+        email: 'Email',
+        phone: 'Phone',
+        useType: 'Purpose',
+        companyName: 'Company Name',
+        companyEmail: 'Company Email',
+      }
+      setError(`Please fill in all required fields: ${missingFields.map(field => labels[field]).join(', ')}.`)
       setErrorFields(missingFields)
       return
     }
@@ -210,7 +157,7 @@ export default function QuoteCart() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...formData,
-          cartItems,
+          cartItems: cartItems.map(({ name, specs, quantity }) => ({ name, specs, quantity })),
           formType: 'Quote Request',
         }),
       })
@@ -226,10 +173,10 @@ export default function QuoteCart() {
           message: ''
         })
       } else {
-        setError('Failed to submit quote request. Please try again.')
+        setError('We could not send your request. Please try again, or call us on +91 99433 77225.')
       }
     } catch (err) {
-      setError('Something went wrong. Please try again.')
+      setError('Something went wrong. Please try again, or call us on +91 99433 77225.')
     } finally {
       setLoading(false)
     }
@@ -287,7 +234,7 @@ export default function QuoteCart() {
                 name="phone"
                 value={formData.phone}
                 onChange={handleFormChange}
-                placeholder="+1 (123) 456-7890"
+                placeholder="+91 98765 43210"
                 className={`w-full h-12 px-4 border-2 rounded-lg focus:outline-none focus:ring-0 transition-colors ${errorFields.includes('phone') ? 'border-red-500' : 'border-gray-200 hover:border-green-500'} ${errorFields.includes('phone') ? 'ring-2 ring-red-200' : ''}`}
                 required
               />
@@ -387,6 +334,7 @@ export default function QuoteCart() {
                 <button
                   type="button"
                   className="w-full h-12 pl-4 pr-10 text-left border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-0 focus:border-green-500 bg-white flex items-center justify-between transition-colors hover:border-green-500"
+                  aria-expanded={isCategoryDropdownOpen}
                   onClick={() => setIsCategoryDropdownOpen(!isCategoryDropdownOpen)}
                 >
                   <span className={selectedCategory ? 'text-gray-900' : 'text-gray-500'}>
@@ -425,6 +373,7 @@ export default function QuoteCart() {
                 <button
                   type="button"
                   className="w-full h-12 pl-4 pr-10 text-left border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-0 focus:border-green-500 bg-white flex items-center justify-between transition-colors hover:border-green-500"
+                  aria-expanded={isProductDropdownOpen}
                   onClick={() => setIsProductDropdownOpen(!isProductDropdownOpen)}
                 >
                   <span className={selectedProduct ? 'text-gray-900' : 'text-gray-500'}>
@@ -454,9 +403,8 @@ export default function QuoteCart() {
                           <div className="flex justify-between items-start">
                             <div>
                               <div className="font-medium text-gray-900">{product.name}</div>
-                              <div className="text-sm text-gray-600 mt-0.5">{product.specs}</div>
+                              {product.specs && <div className="text-sm text-gray-600 mt-0.5">{product.specs}</div>}
                             </div>
-                            <span className="text-sm text-gray-500">{product.category}</span>
                           </div>
                         </button>
                       ))
@@ -477,12 +425,15 @@ export default function QuoteCart() {
                     min="1"
                     value={quantity}
                     onChange={handleQuantityChange}
+                    onFocus={e => e.target.select()}
+                    onBlur={() => setQuantity(prev => String(Math.max(1, parseInt(prev) || 1)))}
                     className="w-full h-12 px-4 border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-0 focus:border-green-500 text-gray-900 transition-colors hover:border-green-500 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none text-center bg-white"
                   />
                   <div className="absolute inset-y-0 right-0 flex flex-col h-full">
                     <button
                       type="button"
-                      onClick={() => setQuantity(prev => Math.min(prev + 1, 999))}
+                      onClick={() => stepQuantity(1)}
+                      aria-label="Increase quantity"
                       className="flex-1 flex items-center justify-center w-10 hover:text-green-500 transition-colors border-l-2 border-gray-200"
                     >
                       <svg 
@@ -497,7 +448,8 @@ export default function QuoteCart() {
                     <div className="w-10 h-px bg-gray-200"></div>
                     <button
                       type="button"
-                      onClick={() => setQuantity(prev => Math.max(prev - 1, 1))}
+                      onClick={() => stepQuantity(-1)}
+                      aria-label="Decrease quantity"
                       className="flex-1 flex items-center justify-center w-10 hover:text-green-500 transition-colors border-l-2 border-gray-200"
                     >
                       <svg 
@@ -555,15 +507,17 @@ export default function QuoteCart() {
                         <p className="text-sm text-gray-600">{item.category}</p>
                       </div>
                       <div className="text-right">
-                        <p className="font-medium text-gray-900">Qty: {item.quantity}</p>
+                        <p className="font-medium text-gray-900 whitespace-nowrap">Qty: {item.quantity}</p>
                         <p className="text-sm text-gray-500">{item.specs}</p>
                       </div>
                     </div>
                     <p className="text-sm text-gray-600 leading-relaxed">{item.description}</p>
                   </div>
                   <button
+                    type="button"
                     onClick={() => handleRemoveFromCart(item.id)}
-                    className="ml-4 p-2 text-gray-400 hover:text-red-600 rounded-full hover:bg-red-50 transition-colors opacity-0 group-hover:opacity-100"
+                    aria-label={`Remove ${item.name}`}
+                    className="ml-4 p-2 text-gray-400 hover:text-red-600 rounded-full hover:bg-red-50 transition-colors"
                   >
                     <TrashIcon className="h-5 w-5" />
                   </button>
