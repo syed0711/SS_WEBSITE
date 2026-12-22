@@ -1,9 +1,8 @@
 import type { Metadata } from 'next'
-import { catalogue } from '@/data/products'
+import { getProduct } from '@/data/products'
 
 export function productMetadata(slug: string): Metadata {
-  const product = catalogue.find((p) => p.slug === slug)
-  if (!product) throw new Error(`Unknown product: ${slug}`)
+  const product = getProduct(slug)
   return {
     title: `${product.name} Supplier in Coimbatore | S & S AGENCIES`,
     description: `${product.description}. Types: ${product.types

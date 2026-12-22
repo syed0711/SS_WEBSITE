@@ -1,7 +1,9 @@
-// Builds public/ss-agencies-brochure.pdf from the text and photos on the product pages.
+// Builds public/ss-agencies-brochure.pdf from the product list in src/data/products.ts.
 // Run after changing a product or a photo: node scripts/build-brochure.mjs
+// Needs Node 22.18 or newer, which can read the TypeScript list directly.
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
+import { catalogue } from '../src/data/products.ts'
 
 const { chromium } = createRequire(import.meta.url)('@playwright/test')
 const root = new URL('../', import.meta.url)
@@ -10,35 +12,11 @@ const unquote = (s) => s.slice(1, -1).replace(/\\(.)/g, '$1')
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 const STR = `('(?:[^'\\\\]|\\\\.)*'|"(?:[^"\\\\]|\\\\.)*")`
 
-const field = (block, key) => {
-  const m = block.match(new RegExp(`\\b${key}:\\s*${STR}`))
-  return m ? unquote(m[1]) : ''
-}
-
-// Specs live with the quotation list, by product and type name.
-const catalogue = Object.fromEntries(
-  read('src/data/products.ts')
-    .split(/\n    slug: /)
-    .slice(1)
-    .map((block) => [
-      unquote(block.match(new RegExp(`^${STR}`))[1]),
-      Object.fromEntries([...block.matchAll(/^      \{ name: .*$/gm)].map(([line]) => [field(line, 'name'), field(line, 'specs')])),
-    ]),
-)
-
-const listing = read('src/app/products/page.tsx')
-const products = listing
-  .slice(listing.indexOf('const products'), listing.indexOf('const featuredProducts'))
-  .split(/\n\s*\{\s*\n/)
-  .slice(1)
-  .map((block) => {
-    const slug = field(block, 'href').split('/').pop()
-    const types = [...read(`src/app/products/${slug}/page.tsx`).matchAll(/\{[^{}]*\bimage:[^{}]*\}/g)]
-      .map(([b]) => ({ name: field(b, 'name'), image: field(b, 'image'), text: field(b, 'description'), specs: catalogue[slug]?.[field(b, 'name')] }))
-      .filter((t) => t.name && t.image)
-    if (types.length < 3) throw new Error(`${slug}: expected at least 3 photos, found ${types.length}`)
-    return { slug, name: field(block, 'name'), text: field(block, 'description'), image: field(block, 'image'), types }
-  })
+const products = catalogue.map((p) => ({
+  ...p,
+  text: p.description,
+  types: p.types.map((t) => ({ ...t, text: t.description })),
+}))
 
 const img = (path, width, cls = '') => {
   const bytes = readFileSync(new URL(`public${path}`, root))
