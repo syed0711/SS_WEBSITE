@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { Dialog } from '@headlessui/react'
 import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline'
+import { PHONE, PHONE_LINK } from '@/lib/site'
 
 const navigation = [
   { name: 'Home', href: '/' },
@@ -37,7 +38,7 @@ export default function Navbar() {
               <Bars3Icon className="h-6 w-6" aria-hidden="true" />
             </button>
           </div>
-          <div className="hidden lg:flex lg:gap-x-12">
+          <div className="hidden lg:flex lg:gap-x-12 xl:gap-x-8">
             {navigation.map((item) => (
               <Link
                 key={item.name}
@@ -48,7 +49,10 @@ export default function Navbar() {
               </Link>
             ))}
           </div>
-          <div className="hidden lg:flex lg:flex-1 lg:justify-end">
+          <div className="hidden lg:flex lg:flex-1 lg:items-center lg:justify-end">
+            <a href={PHONE_LINK} className="ml-6 mr-2 hidden xl:block whitespace-nowrap text-base font-bold text-[#2e7d32] hover:underline">
+              {PHONE}
+            </a>
             <Link
               href="/quote-cart"
               className="ml-4 inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#ffb300] to-[#ff9500] px-5 py-2 text-lg font-extrabold text-white shadow-lg hover:from-[#ff9500] hover:to-[#ffb300] transition-all duration-200 border-2 border-[#ff9500]"

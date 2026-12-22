@@ -1,12 +1,24 @@
 import { NextRequest, NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
-import { enquiryEmail } from '@/lib/enquiryEmail';
+import { contactErrors } from '@/lib/enquiry';
+import { enquiryMail } from '@/lib/enquiryEmail';
+
+// Far more than a real enquiry needs.
+const MAX_LENGTH = 50_000;
 
 export async function POST(req: NextRequest) {
+  let body: Record<string, unknown>;
   try {
-    const body = await req.json();
-    const { name, formType } = body;
-    const emailContent = enquiryEmail(body);
+    const raw = await req.text();
+    body = JSON.parse(raw);
+    if (raw.length > MAX_LENGTH || !body || typeof body !== 'object' || Object.keys(contactErrors(body)).length) {
+      return NextResponse.json({ success: false }, { status: 400 });
+    }
+  } catch {
+    return NextResponse.json({ success: false }, { status: 400 });
+  }
+
+  try {
     const transporter = nodemailer.createTransport({
       service: 'gmail',
       auth: {
@@ -17,12 +29,11 @@ export async function POST(req: NextRequest) {
     await transporter.sendMail({
       from: process.env.GMAIL_USER,
       to: process.env.RECEIVER,
-      subject: `New ${formType || 'Form'} Submission from ${name || 'Unknown'}`,
-      html: emailContent,
+      ...enquiryMail(body),
     });
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error('Email send error:', error);
-    return NextResponse.json({ success: false, error: (error as Error).message }, { status: 500 });
+    return NextResponse.json({ success: false }, { status: 500 });
   }
-} 
+}

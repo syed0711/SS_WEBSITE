@@ -1,6 +1,12 @@
 import Navbar from '@/components/layout/Navbar'
 import ClientLogos from '@/components/ClientLogos'
-import Image from 'next/image'
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'About S & S AGENCIES | Polyhouse Builders & Growing Supplies, Coimbatore',
+  description:
+    'S & S AGENCIES, Coimbatore: over 10 years of protected-cultivation supplies, polyhouse construction, hydroponics and automation.',
+}
 
 const stats = [
   { label: 'Years of Experience', value: '10+' },
@@ -51,7 +57,7 @@ export default function About() {
             <div className="mx-auto max-w-2xl text-center relative z-10">
               <div className="flex items-center justify-center gap-2">
                 <svg xmlns='http://www.w3.org/2000/svg' className='h-10 w-10 text-green-700' fill='none' viewBox='0 0 24 24' stroke='currentColor'><path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z' /></svg>
-                <h2 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">About Us</h2>
+                <h1 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">About Us</h1>
               </div>
               <div className="mt-2 flex items-center justify-center gap-2">
                 <div className="h-px w-12 bg-gradient-to-r from-transparent to-green-700"></div>

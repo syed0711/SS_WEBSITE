@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { SunIcon, MoonIcon } from '@heroicons/react/24/solid';
 import { Listbox } from '@headlessui/react';
 import { allServices } from '@/data/services';
+import { contactErrors, sendEnquiry, SEND_FAILED } from '@/lib/enquiry';
 
 const EMPTY_FORM = {
   name: '',
@@ -95,40 +96,27 @@ export default function ConsultationModal({ open, onClose, defaultService = '' }
     setSuccess(null);
     setError(null);
     setErrorFields([]);
-    // Custom validation for required fields
-    const missingFields = [];
-    if (!form.name.trim()) missingFields.push('name');
-    if (!form.email.trim()) missingFields.push('email');
-    if (!form.phone.trim()) missingFields.push('phone');
-    if (missingFields.length > 0) {
-      setError('Please fill in all required fields: Name, Email, and Phone.');
-      setErrorFields(missingFields);
+    const errors = contactErrors(form);
+    const invalid = ['name', 'phone', 'email'].filter((field) => errors[field]);
+    if (invalid.length > 0) {
+      setError(errors[invalid[0]]);
+      setErrorFields(invalid);
       setLoading(false);
+      document.getElementById(`consultation-${invalid[0]}`)?.focus();
       return;
     }
-    try {
-      const res = await fetch('/api/send-email', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, formType: 'Book Consultation' }),
-      });
-      const result = await res.json();
-      if (result.success) {
-        setSuccess('Consultation booked! We will contact you soon.');
-        setForm({ ...EMPTY_FORM, service: defaultService });
-        setAmPm('AM');
-        setTimeout(() => {
-          setSuccess(null);
-          onClose();
-        }, 2000);
-      } else {
-        setError('We could not send your request. Please try again, or call us on +91 99433 77225.');
-      }
-    } catch (err) {
-      setError('Something went wrong. Please try again, or call us on +91 99433 77225.');
-    } finally {
-      setLoading(false);
+    if (await sendEnquiry({ ...form, formType: 'Consultation Request' })) {
+      setSuccess('Request sent! We will contact you to fix a time.');
+      setForm({ ...EMPTY_FORM, service: defaultService });
+      setAmPm('AM');
+      setTimeout(() => {
+        setSuccess(null);
+        onClose();
+      }, 3000);
+    } else {
+      setError(SEND_FAILED);
     }
+    setLoading(false);
   }
 
   function handleOverlayClick(e: React.MouseEvent<HTMLDivElement>) {
@@ -150,25 +138,25 @@ export default function ConsultationModal({ open, onClose, defaultService = '' }
       >
         <button type="button" onClick={onClose} aria-label="Close" className="absolute top-6 right-6 text-gray-400 hover:text-[#2e7d32] text-3xl font-bold transition-colors">&times;</button>
         <h2 id="consultation-title" className="text-3xl font-extrabold mb-6 px-8 sm:px-0 text-center text-[#2e7d32] tracking-tight">Book a Consultation</h2>
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form onSubmit={handleSubmit} noValidate className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
               <label htmlFor="consultation-name" className="block text-base font-medium text-gray-700 mb-1">Name <span className="text-red-500">*</span></label>
-              <input required id="consultation-name" name="name" value={form.name} onChange={handleChange} className={`mt-1 block w-full rounded-lg border ${errorFields.includes('name') ? 'border-red-500' : 'border-gray-300'} bg-gray-50 px-4 py-2 text-lg shadow-sm focus:border-[#2e7d32] focus:ring-[#2e7d32] transition text-gray-900`} />
+              <input required autoComplete="name" id="consultation-name" name="name" value={form.name} onChange={handleChange} className={`mt-1 block w-full rounded-lg border ${errorFields.includes('name') ? 'border-red-500' : 'border-gray-300'} bg-gray-50 px-4 py-2 text-lg shadow-sm focus:border-[#2e7d32] focus:ring-[#2e7d32] transition text-gray-900`} />
             </div>
             <div>
-              <label htmlFor="consultation-email" className="block text-base font-medium text-gray-700 mb-1">Email <span className="text-red-500">*</span></label>
-              <input required type="email" id="consultation-email" name="email" value={form.email} onChange={handleChange} className={`mt-1 block w-full rounded-lg border ${errorFields.includes('email') ? 'border-red-500' : 'border-gray-300'} bg-gray-50 px-4 py-2 text-lg shadow-sm focus:border-[#2e7d32] focus:ring-[#2e7d32] transition text-gray-900`} />
+              <label htmlFor="consultation-email" className="block text-base font-medium text-gray-700 mb-1">Email <span className="font-normal text-gray-500">(optional)</span></label>
+              <input type="email" autoComplete="email" id="consultation-email" name="email" value={form.email} onChange={handleChange} className={`mt-1 block w-full rounded-lg border ${errorFields.includes('email') ? 'border-red-500' : 'border-gray-300'} bg-gray-50 px-4 py-2 text-lg shadow-sm focus:border-[#2e7d32] focus:ring-[#2e7d32] transition text-gray-900`} />
             </div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
               <label htmlFor="consultation-phone" className="block text-base font-medium text-gray-700 mb-1">Phone <span className="text-red-500">*</span></label>
-              <input required type="tel" id="consultation-phone" name="phone" value={form.phone} onChange={handleChange} className={`mt-1 block w-full rounded-lg border ${errorFields.includes('phone') ? 'border-red-500' : 'border-gray-300'} bg-gray-50 px-4 py-2 text-lg shadow-sm focus:border-[#2e7d32] focus:ring-[#2e7d32] transition text-gray-900`} />
+              <input required type="tel" autoComplete="tel" id="consultation-phone" name="phone" value={form.phone} onChange={handleChange} className={`mt-1 block w-full rounded-lg border ${errorFields.includes('phone') ? 'border-red-500' : 'border-gray-300'} bg-gray-50 px-4 py-2 text-lg shadow-sm focus:border-[#2e7d32] focus:ring-[#2e7d32] transition text-gray-900`} />
             </div>
             <div>
-              <label htmlFor="consultation-service" className="block text-base font-medium text-gray-700 mb-1">Service</label>
-              <select required id="consultation-service" name="service" value={form.service} onChange={handleChange} className="mt-1 block w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-2 text-lg shadow-sm focus:border-[#2e7d32] focus:ring-[#2e7d32] transition text-gray-900">
+              <label htmlFor="consultation-service" className="block text-base font-medium text-gray-700 mb-1">Service <span className="font-normal text-gray-500">(optional)</span></label>
+              <select id="consultation-service" name="service" value={form.service} onChange={handleChange} className="mt-1 block w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-2 text-lg shadow-sm focus:border-[#2e7d32] focus:ring-[#2e7d32] transition text-gray-900">
                 <option value="">Select a service</option>
                 {allServices.map((s) => (
                   <option key={s.slug} value={s.name}>{s.name}</option>
@@ -178,11 +166,11 @@ export default function ConsultationModal({ open, onClose, defaultService = '' }
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label htmlFor="consultation-date" className="block text-base font-medium text-gray-700 mb-1">Preferred Date</label>
-              <input required type="date" min={today} id="consultation-date" name="date" value={form.date} onChange={handleChange} className="mt-1 block w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-2 text-lg shadow-sm focus:border-[#2e7d32] focus:ring-[#2e7d32] transition text-gray-900" />
+              <label htmlFor="consultation-date" className="block text-base font-medium text-gray-700 mb-1">Preferred Date <span className="font-normal text-gray-500">(optional)</span></label>
+              <input type="date" min={today} id="consultation-date" name="date" value={form.date} onChange={handleChange} className="mt-1 block w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-2 text-lg shadow-sm focus:border-[#2e7d32] focus:ring-[#2e7d32] transition text-gray-900" />
             </div>
             <div>
-              <label className="block text-base font-medium text-gray-700 mb-1">Preferred Time</label>
+              <label className="block text-base font-medium text-gray-700 mb-1">Preferred Time <span className="font-normal text-gray-500">(optional)</span></label>
               <div className="flex gap-2 items-center mt-1">
                 <Listbox value={selectedHour} onChange={val => handleCustomTimeChange('hour', val)}>
                   <div className="relative w-16">
@@ -242,9 +230,10 @@ export default function ConsultationModal({ open, onClose, defaultService = '' }
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label htmlFor="consultation-mode" className="block text-base font-medium text-gray-700 mb-1">Mode</label>
-              <select required id="consultation-mode" name="mode" value={form.mode} onChange={handleChange} className="mt-1 block w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-2 text-lg shadow-sm focus:border-[#2e7d32] focus:ring-[#2e7d32] transition text-gray-900">
-                <option value="">Select mode</option>
+              <label htmlFor="consultation-mode" className="block text-base font-medium text-gray-700 mb-1">How should we talk? <span className="font-normal text-gray-500">(optional)</span></label>
+              <select id="consultation-mode" name="mode" value={form.mode} onChange={handleChange} className="mt-1 block w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-2 text-lg shadow-sm focus:border-[#2e7d32] focus:ring-[#2e7d32] transition text-gray-900">
+                <option value="">Any way is fine</option>
+                <option value="Phone call">Phone call</option>
                 <option value="Zoom">Zoom</option>
                 <option value="In-person">In-person</option>
               </select>
@@ -255,12 +244,12 @@ export default function ConsultationModal({ open, onClose, defaultService = '' }
             </div>
           </div>
           <button type="submit" className="w-full bg-[#2e7d32] text-white font-bold text-lg py-3 rounded-xl shadow-md hover:bg-[#219150] transition" disabled={loading}>
-            {loading ? 'Booking...' : 'Book Consultation'}
+            {loading ? 'Sending...' : 'Request Consultation'}
           </button>
-          {success && <div className="text-green-600 text-center font-semibold mt-2">{success}</div>}
+          {success && <div role="status" className="text-green-600 text-center font-semibold mt-2">{success}</div>}
           {error && (
             <div className="w-full flex justify-center">
-              <div className="bg-red-100 border border-red-300 text-red-700 px-4 py-2 rounded-lg shadow-sm mt-2 text-center text-base animate-fade-in">
+              <div role="alert" className="bg-red-100 border border-red-300 text-red-700 px-4 py-2 rounded-lg shadow-sm mt-2 text-center text-base animate-fade-in">
                 {error}
               </div>
             </div>

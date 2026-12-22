@@ -1,621 +1,562 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
+import Link from 'next/link'
 import Navbar from '@/components/layout/Navbar'
-import { TrashIcon, ChevronDownIcon, BuildingOfficeIcon, UserIcon } from '@heroicons/react/24/outline'
-import { quoteItems as allProducts } from '@/data/products'
+import { TrashIcon } from '@heroicons/react/24/outline'
+import { quoteItems } from '@/data/products'
+import { allServices } from '@/data/services'
+import { contactErrors, sendEnquiry, SEND_FAILED } from '@/lib/enquiry'
+import { whatsappLink } from '@/lib/whatsapp'
 
 type CartItem = {
   id: string
   name: string
   specs: string
   description: string
+  /** 0 when the visitor has not given one. */
   quantity: number
-  category: string
+  unit: string
+  size: string
 }
 
-// Get unique categories
-const categories = Array.from(new Set(allProducts.map(p => p.category)))
-
-type QuoteFormData = {
-  name: string
-  email: string
-  phone: string
-  useType: 'personal' | 'business' | ''
-  companyName?: string
-  companyEmail?: string
-  message: string
-}
+type SavedItem = Pick<CartItem, 'id' | 'quantity' | 'unit' | 'size'>
 
 type Props = {
-  /** Category chosen when the page opens. */
-  initialCategory?: string
-  /** Id of a product type that is in the cart when the page opens. */
+  /** Product chosen when the page opens; its type is still to be picked. */
+  initialProduct?: string
+  /** Id of a product type that is in the list when the page opens. */
   initialItemId?: string
+  /** Name of the service chosen when the page opens. */
+  initialService?: string
 }
 
-// Keeps the cart while the visitor goes back to add another product.
+const products = Array.from(new Set(quoteItems.map((item) => item.category)))
+const UNITS = ['pieces', 'metres', 'sq. metres', 'sq. feet', 'rolls', 'kg', 'bags', 'sets']
+
+// Keeps the list while the visitor goes back to add another product.
 const CART_KEY = 'quote-cart'
 
-const toCartItem = (id: string, quantity: number): CartItem | null => {
-  const product = allProducts.find(p => p.id === id)
-  return product ? { ...product, quantity } : null
+// Id for a product whose type the visitor has not decided on.
+const anyType = (product: string) => `any/${product}`
+
+function toCartItem(id: string, saved?: Partial<SavedItem>): CartItem | null {
+  const extra = {
+    quantity: Math.max(0, Math.floor(Number(saved?.quantity)) || 0),
+    unit: UNITS.includes(saved?.unit ?? '') ? saved!.unit! : '',
+    size: String(saved?.size ?? '').slice(0, 100),
+  }
+  const item = quoteItems.find((q) => q.id === id)
+  if (item) return { id, name: item.name, specs: item.specs, description: item.description, ...extra }
+  const product = products.find((p) => anyType(p) === id)
+  return product
+    ? { id, name: `${product} - type not decided`, specs: '', description: 'We will help you choose the type.', ...extra }
+    : null
 }
 
 function readSavedCart(): CartItem[] {
   try {
-    const saved: { id: string; quantity: number }[] = JSON.parse(sessionStorage.getItem(CART_KEY) || '[]')
-    return saved
-      .map(({ id, quantity }) => toCartItem(id, Math.max(1, Math.floor(quantity) || 1)))
-      .filter((item): item is CartItem => item !== null)
+    const saved: SavedItem[] = JSON.parse(sessionStorage.getItem(CART_KEY) || '[]')
+    return saved.map((item) => toCartItem(item.id, item)).filter((item): item is CartItem => item !== null)
   } catch {
     return []
   }
 }
 
-export default function QuoteCart({ initialCategory = '', initialItemId }: Props) {
-  const initialItem = initialItemId ? toCartItem(initialItemId, 1) : null
+const inputClass =
+  'w-full h-12 px-4 text-base text-gray-900 bg-white border-2 rounded-lg transition-colors focus:outline-none focus:border-[#2e7d32] focus:ring-2 focus:ring-[#2e7d32]/30'
+const border = (error?: string) => (error ? 'border-red-500' : 'border-gray-300 hover:border-[#2e7d32]')
+const cardClass = 'bg-white rounded-2xl shadow-lg border border-gray-100 p-8 max-sm:p-5'
+
+function Field({
+  id,
+  label,
+  required,
+  error,
+  children,
+}: {
+  id: string
+  label: string
+  required?: boolean
+  error?: string
+  children: React.ReactNode
+}) {
+  return (
+    <div>
+      <label htmlFor={id} className="block text-sm font-medium text-gray-700 mb-2">
+        {label}{' '}
+        {required ? <span className="text-red-600">*</span> : <span className="font-normal text-gray-500">(optional)</span>}
+      </label>
+      {children}
+      {error && (
+        <p id={`${id}-error`} className="mt-1 text-sm text-red-700">
+          {error}
+        </p>
+      )}
+    </div>
+  )
+}
+
+const EMPTY_DETAILS = { name: '', phone: '', email: '', organisation: '', location: '', message: '' }
+
+export default function QuoteCart({ initialProduct = '', initialItemId, initialService }: Props) {
+  const initialItem = initialItemId ? toCartItem(initialItemId) : null
+  const [need, setNeed] = useState<'supplies' | 'project'>(initialService ? 'project' : 'supplies')
   const [cartItems, setCartItems] = useState<CartItem[]>(initialItem ? [initialItem] : [])
   const [cartLoaded, setCartLoaded] = useState(false)
-  const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory)
-  const [selectedProduct, setSelectedProduct] = useState<string>('')
-  const [quantity, setQuantity] = useState<string>('1')
-  const [isCategoryDropdownOpen, setIsCategoryDropdownOpen] = useState(false)
-  const [isProductDropdownOpen, setIsProductDropdownOpen] = useState(false)
-  const [formData, setFormData] = useState<QuoteFormData>({
-    name: '',
-    email: '',
-    phone: '',
-    useType: '',
-    message: ''
-  })
-  const [loading, setLoading] = useState(false)
-  const [success, setSuccess] = useState<string | null>(null)
-  const [error, setError] = useState<string | null>(null)
-  const [errorFields, setErrorFields] = useState<string[]>([])
-  const categoryDropdownRef = useRef<HTMLDivElement>(null)
-  const productDropdownRef = useRef<HTMLDivElement>(null)
+  const [product, setProduct] = useState(initialItem ? '' : initialProduct)
+  const [typeId, setTypeId] = useState('')
+  const [project, setProject] = useState({ service: initialService ?? '', area: '', crop: '' })
+  const [details, setDetails] = useState(EMPTY_DETAILS)
+  const [errors, setErrors] = useState<Record<string, string>>({})
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle')
+  const sentRef = useRef<HTMLHeadingElement>(null)
 
-  // Bring back the saved cart, together with the product this page was opened for.
+  // Bring back the saved list, together with the product this page was opened for.
   useEffect(() => {
     const saved = readSavedCart()
-    setCartItems(current => [...saved, ...current.filter(item => !saved.some(s => s.id === item.id))])
+    setCartItems((current) => [...saved, ...current.filter((item) => !saved.some((s) => s.id === item.id))])
     setCartLoaded(true)
   }, [])
 
   useEffect(() => {
     if (!cartLoaded) return
     try {
-      sessionStorage.setItem(CART_KEY, JSON.stringify(cartItems.map(({ id, quantity }) => ({ id, quantity }))))
+      const saved: SavedItem[] = cartItems.map(({ id, quantity, unit, size }) => ({ id, quantity, unit, size }))
+      sessionStorage.setItem(CART_KEY, JSON.stringify(saved))
     } catch {
-      // Storage can be blocked; the cart still works on this page.
+      // Storage can be blocked; the list still works on this page.
     }
   }, [cartItems, cartLoaded])
 
-  // Handle click outside to close dropdowns
   useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (categoryDropdownRef.current && !categoryDropdownRef.current.contains(event.target as Node)) {
-        setIsCategoryDropdownOpen(false)
-      }
-      if (productDropdownRef.current && !productDropdownRef.current.contains(event.target as Node)) {
-        setIsProductDropdownOpen(false)
-      }
-    }
+    if (status === 'sent') sentRef.current?.focus()
+  }, [status])
 
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside)
-    }
-  }, [])
+  // The product picked in the boxes but not added yet.
+  const picked = product ? toCartItem(typeId || anyType(product)) : null
+  const withPicked =
+    picked && !cartItems.some((item) => item.id === picked.id) ? [...cartItems, picked] : cartItems
 
-  // Get available products (excluding ones already in cart)
-  const availableProducts = allProducts.filter(
-    product => !cartItems.some(item => item.id === product.id) && 
-    (!selectedCategory || product.category === selectedCategory)
-  )
-
-  const handleCategorySelect = (category: string) => {
-    setSelectedCategory(category)
-    setSelectedProduct('')
-    setIsCategoryDropdownOpen(false)
+  const addPicked = () => {
+    setCartItems(withPicked)
+    setProduct('')
+    setTypeId('')
+    setErrors(({ product: _, ...rest }) => rest)
   }
 
-  const handleAddToCart = () => {
-    if (!selectedProduct) return
+  const changeItem = (id: string, change: Partial<CartItem>) =>
+    setCartItems((prev) => prev.map((item) => (item.id === id ? { ...item, ...change } : item)))
 
-    const newItem = toCartItem(selectedProduct, Math.max(1, parseInt(quantity) || 1))
-    if (!newItem) return
-
-    setCartItems(prev => [...prev, newItem])
-    setSelectedProduct('')
-    setQuantity('1')
-    setIsProductDropdownOpen(false)
-  }
-
-  const handleRemoveFromCart = (id: string) => {
-    setCartItems(prev => prev.filter(item => item.id !== id))
-  }
-
-  const handleCartQuantityChange = (id: string, value: string) => {
-    const digits = value.replace(/\D/g, '')
-    // 0 stands for an empty box while the visitor is typing.
-    setCartItems(prev => prev.map(item => (item.id === id ? { ...item, quantity: Number(digits) } : item)))
-  }
-
-  const handleQuantityChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setQuantity(e.target.value.replace(/\D/g, ''))
-  }
-
-  const stepQuantity = (step: number) => {
-    setQuantity(prev => String(Math.max(1, (parseInt(prev) || 0) + step)))
-  }
-
-  const handleFormChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const changeDetails = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }))
+    setDetails((prev) => ({ ...prev, [name]: value }))
+    setErrors(({ [name]: _, ...rest }) => rest)
   }
 
-  const handleSubmit = async () => {
-    if (cartItems.length === 0) {
-      alert('Please add items to your cart before requesting a quote.')
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (status === 'sending') return
+    const items = need === 'supplies' ? withPicked : cartItems
+
+    const found = contactErrors(details)
+    if (need === 'supplies' && items.length === 0 && !details.message.trim()) {
+      found.product = 'Please choose a product, or write what you need in the message box.'
+    }
+    setErrors(found)
+    const first = ['product', 'name', 'phone', 'email'].find((field) => found[field])
+    if (first) {
+      setStatus('idle')
+      document.getElementById(`quote-${first}`)?.focus()
       return
     }
 
-    // Custom validation for required fields
-    const missingFields = []
-    if (!formData.name.trim()) missingFields.push('name')
-    if (!formData.email.trim()) missingFields.push('email')
-    if (!formData.phone.trim()) missingFields.push('phone')
-    if (!formData.useType) missingFields.push('useType')
-    if (formData.useType === 'business' && (!formData.companyName || !formData.companyEmail)) {
-      if (!formData.companyName) missingFields.push('companyName')
-      if (!formData.companyEmail) missingFields.push('companyEmail')
+    setCartItems(items)
+    if (need === 'supplies') {
+      setProduct('')
+      setTypeId('')
     }
-    if (missingFields.length > 0) {
-      const labels: Record<string, string> = {
-        name: 'Name',
-        email: 'Email',
-        phone: 'Phone',
-        useType: 'Purpose',
-        companyName: 'Company Name',
-        companyEmail: 'Company Email',
-      }
-      setError(`Please fill in all required fields: ${missingFields.map(field => labels[field]).join(', ')}.`)
-      setErrorFields(missingFields)
-      return
+    setStatus('sending')
+    const sent = await sendEnquiry({
+      ...details,
+      ...(need === 'project'
+        ? { need: project.service || 'Construction or setup, not decided yet', area: project.area, crop: project.crop }
+        : { need: 'Supplies' }),
+      cartItems: items.map(({ name, specs, size, quantity, unit }) => ({ name, specs, size, quantity, unit })),
+      formType: 'Quote Request',
+    })
+    if (sent) {
+      setCartItems([])
+      setDetails(EMPTY_DETAILS)
+      setProject({ service: '', area: '', crop: '' })
     }
-    setLoading(true)
-    setSuccess(null)
-    setError(null)
-    setErrorFields([])
-    try {
-      const res = await fetch('/api/send-email', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...formData,
-          cartItems: cartItems.map(({ name, specs, quantity }) => ({ name, specs, quantity: quantity || 1 })),
-          formType: 'Quote Request',
-        }),
-      })
-      const result = await res.json()
-      if (result.success) {
-        setSuccess('Your quote request has been submitted!')
-        setCartItems([])
-        setFormData({
-          name: '',
-          email: '',
-          phone: '',
-          useType: '',
-          message: ''
-        })
-      } else {
-        setError('We could not send your request. Please try again, or call us on +91 99433 77225.')
-      }
-    } catch (err) {
-      setError('Something went wrong. Please try again, or call us on +91 99433 77225.')
-    } finally {
-      setLoading(false)
-    }
+    setStatus(sent ? 'sent' : 'failed')
   }
+
+  if (status === 'sent') {
+    return (
+      <div className="min-h-screen bg-gray-50">
+        <Navbar />
+        <main className="max-w-3xl mx-auto px-4 py-16 max-sm:py-8">
+          <div className={`${cardClass} text-center`}>
+            <h1 ref={sentRef} tabIndex={-1} className="text-2xl font-bold text-gray-900 focus:outline-none">
+              Your quote request has been sent!
+            </h1>
+            <p className="mt-3 text-gray-600">We will contact you soon with a quotation.</p>
+            <div className="mt-6 flex justify-center gap-4 max-sm:flex-col">
+              <Link href="/products" className="rounded-lg bg-[#2e7d32] px-6 py-3 font-semibold text-white hover:bg-[#1b5e20]">
+                Back to Products
+              </Link>
+              <button
+                type="button"
+                onClick={() => setStatus('idle')}
+                className="rounded-lg px-6 py-3 font-semibold text-[#2e7d32] ring-1 ring-inset ring-[#2e7d32] hover:bg-[#e8f5e9]"
+              >
+                Send Another Request
+              </button>
+            </div>
+          </div>
+        </main>
+      </div>
+    )
+  }
+
+  const describe = (field: string) => ({
+    'aria-invalid': errors[field] ? true : undefined,
+    'aria-describedby': errors[field] ? `quote-${field}-error` : undefined,
+  })
+  const itemReady = initialItem && cartItems.some((item) => item.id === initialItem.id)
 
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 max-sm:py-6">
-        <div className="mb-12 max-sm:mb-6">
-          <h1 className="text-4xl font-bold tracking-tight text-gray-900 mb-2">Get Quotation</h1>
-          <p className="text-lg text-gray-600">Select products and request a custom quote for your needs.</p>
-          {!success && (initialItem ? cartItems.some(item => item.id === initialItem.id) : initialCategory) && (
-            <p role="status" className="mt-4 rounded-lg border border-green-100 bg-green-50 p-4 text-sm leading-relaxed text-green-800">
-              {initialItem ? (
-                <>
-                  <strong>{initialItem.name}</strong> is in your cart below. Set the quantity, fill in your details and send your request.
-                </>
-              ) : (
-                <>
-                  <strong>{initialCategory}</strong> is selected under Add Products. Choose the type and quantity, then add it to your cart.
-                </>
-              )}
-            </p>
-          )}
-        </div>
+      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 max-sm:py-6">
+        <h1 className="text-4xl max-sm:text-3xl font-bold tracking-tight text-gray-900">Get Quotation</h1>
+        <p className="mt-2 text-lg max-sm:text-base text-gray-600">
+          Tell us what you need and we will send you a quotation. Only your name and phone number are required.
+        </p>
 
-        <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 max-sm:p-5 mb-8">
-          <h2 className="text-xl font-semibold text-gray-900 mb-6 max-sm:mb-4">Quote Request Details</h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Full Name <span className="text-red-500">*</span>
-              </label>
-              <input
-                type="text"
-                name="name"
-                autoComplete="name"
-                value={formData.name}
-                onChange={handleFormChange}
-                placeholder="Enter your full name"
-                className={`w-full h-12 px-4 text-gray-900 border-2 rounded-lg focus:outline-none focus:ring-0 transition-colors ${errorFields.includes('name') ? 'border-red-500' : 'border-gray-200 hover:border-green-500'} ${errorFields.includes('name') ? 'ring-2 ring-red-200' : ''}`}
-                required
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Email Address <span className="text-red-500">*</span>
-              </label>
-              <input
-                type="email"
-                name="email"
-                autoComplete="email"
-                value={formData.email}
-                onChange={handleFormChange}
-                placeholder="example@email.com"
-                className={`w-full h-12 px-4 text-gray-900 border-2 rounded-lg focus:outline-none focus:ring-0 transition-colors ${errorFields.includes('email') ? 'border-red-500' : 'border-gray-200 hover:border-green-500'} ${errorFields.includes('email') ? 'ring-2 ring-red-200' : ''}`}
-                required
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Phone Number <span className="text-red-500">*</span>
-              </label>
-              <input
-                type="tel"
-                name="phone"
-                autoComplete="tel"
-                value={formData.phone}
-                onChange={handleFormChange}
-                placeholder="+91 98765 43210"
-                className={`w-full h-12 px-4 text-gray-900 border-2 rounded-lg focus:outline-none focus:ring-0 transition-colors ${errorFields.includes('phone') ? 'border-red-500' : 'border-gray-200 hover:border-green-500'} ${errorFields.includes('phone') ? 'ring-2 ring-red-200' : ''}`}
-                required
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Purpose <span className="text-red-500">*</span>
-              </label>
-              <div className="grid grid-cols-2 gap-4 max-sm:gap-2">
-                <button
-                  type="button"
-                  onClick={() => setFormData(prev => ({ ...prev, useType: 'personal', companyName: '', companyEmail: '' }))}
-                  className={`h-12 flex items-center justify-center gap-2 max-sm:gap-1.5 whitespace-nowrap border-2 rounded-lg transition-colors ${
-                    formData.useType === 'personal'
-                      ? 'border-green-500 bg-green-50 text-green-700'
-                      : errorFields.includes('useType') ? 'border-red-500 text-red-700' : 'border-gray-200 hover:border-green-500 text-gray-700'
+        <form onSubmit={handleSubmit} noValidate className="mt-8 max-sm:mt-6 space-y-6">
+          <fieldset className={cardClass}>
+            <legend className="float-left mb-4 w-full text-xl font-semibold text-gray-900">What do you need?</legend>
+            <div className="clear-both grid grid-cols-2 max-sm:grid-cols-1 gap-3">
+              {(
+                [
+                  ['supplies', 'Products and supplies', 'Nets, films, grow bags, fans, drippers and more'],
+                  ['project', 'Construction or setup', 'Polyhouse, shade net house, hydroponics, solar dryer and more'],
+                ] as const
+              ).map(([value, title, text]) => (
+                <label
+                  key={value}
+                  className={`flex cursor-pointer items-start gap-3 rounded-lg border-2 p-4 transition-colors focus-within:ring-2 focus-within:ring-[#2e7d32]/30 ${
+                    need === value ? 'border-[#2e7d32] bg-green-50' : 'border-gray-300 hover:border-[#2e7d32]'
                   }`}
                 >
-                  <UserIcon className="w-5 h-5" />
-                  Personal Use
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setFormData(prev => ({ ...prev, useType: 'business' }))}
-                  className={`h-12 flex items-center justify-center gap-2 max-sm:gap-1.5 whitespace-nowrap border-2 rounded-lg transition-colors ${
-                    formData.useType === 'business'
-                      ? 'border-green-500 bg-green-50 text-green-700'
-                      : errorFields.includes('useType') ? 'border-red-500 text-red-700' : 'border-gray-200 hover:border-green-500 text-gray-700'
-                  }`}
-                >
-                  <BuildingOfficeIcon className="w-5 h-5" />
-                  Business Use
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {formData.useType === 'business' && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Company Name <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  name="companyName"
-                  autoComplete="organization"
-                  value={formData.companyName || ''}
-                  onChange={handleFormChange}
-                  placeholder="Enter your company name"
-                  className={`w-full h-12 px-4 text-gray-900 border-2 rounded-lg focus:outline-none focus:ring-0 transition-colors ${errorFields.includes('companyName') ? 'border-red-500' : 'border-gray-200 hover:border-green-500'} ${errorFields.includes('companyName') ? 'ring-2 ring-red-200' : ''}`}
-                  required
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Company Email <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="email"
-                  name="companyEmail"
-                  value={formData.companyEmail || ''}
-                  onChange={handleFormChange}
-                  placeholder="company@example.com"
-                  className={`w-full h-12 px-4 text-gray-900 border-2 rounded-lg focus:outline-none focus:ring-0 transition-colors ${errorFields.includes('companyEmail') ? 'border-red-500' : 'border-gray-200 hover:border-green-500'} ${errorFields.includes('companyEmail') ? 'ring-2 ring-red-200' : ''}`}
-                  required
-                />
-              </div>
-            </div>
-          )}
-
-          <div className="mb-6 max-sm:mb-0">
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Additional Requirements or Questions
-            </label>
-            <textarea
-              name="message"
-              value={formData.message}
-              onChange={handleFormChange}
-              rows={4}
-              className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-0 focus:border-green-500 text-gray-900 transition-colors hover:border-green-500 bg-white"
-              placeholder="Tell us about your specific requirements, intended use, or any questions you have about our products..."
-            />
-          </div>
-        </div>
-
-        <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 max-sm:p-5 mb-8">
-          <h2 className="text-xl font-semibold text-gray-900 mb-6 max-sm:mb-4">Add Products</h2>
-          
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-4 relative">
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Category
-              </label>
-              <div ref={categoryDropdownRef} className="relative">
-                <button
-                  type="button"
-                  className="w-full h-12 pl-4 pr-10 text-left border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-0 focus:border-green-500 bg-white flex items-center justify-between transition-colors hover:border-green-500"
-                  aria-expanded={isCategoryDropdownOpen}
-                  onClick={() => setIsCategoryDropdownOpen(!isCategoryDropdownOpen)}
-                >
-                  <span className={selectedCategory ? 'text-gray-900' : 'text-gray-500'}>
-                    {selectedCategory || 'Choose a category'}
-                  </span>
-                  <ChevronDownIcon className={`h-6 w-6 text-gray-400 transition-transform ${isCategoryDropdownOpen ? 'transform rotate-180' : ''}`} />
-                </button>
-
-                {isCategoryDropdownOpen && (
-                  <div className="absolute z-10 w-full mt-2 bg-white border border-gray-200 rounded-lg shadow-lg max-h-96 overflow-auto">
-                    <button
-                      className="w-full px-4 py-3 text-left hover:bg-gray-50 border-b border-gray-100"
-                      onClick={() => handleCategorySelect('')}
-                    >
-                      <span className="text-gray-500">All Categories</span>
-                    </button>
-                    {categories.map((category) => (
-                      <button
-                        key={category}
-                        className="w-full px-4 py-3 text-left hover:bg-gray-50"
-                        onClick={() => handleCategorySelect(category)}
-                      >
-                        <span className="text-gray-900">{category}</span>
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 relative">
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Select Product
-              </label>
-              <div ref={productDropdownRef} className="relative">
-                <button
-                  type="button"
-                  className="w-full h-12 pl-4 pr-10 text-left border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-0 focus:border-green-500 bg-white flex items-center justify-between transition-colors hover:border-green-500"
-                  aria-expanded={isProductDropdownOpen}
-                  onClick={() => setIsProductDropdownOpen(!isProductDropdownOpen)}
-                >
-                  <span className={selectedProduct ? 'text-gray-900' : 'text-gray-500'}>
-                    {selectedProduct 
-                      ? allProducts.find(p => p.id === selectedProduct)?.name
-                      : 'Choose a product'}
-                  </span>
-                  <ChevronDownIcon className={`h-6 w-6 text-gray-400 transition-transform ${isProductDropdownOpen ? 'transform rotate-180' : ''}`} />
-                </button>
-
-                {isProductDropdownOpen && (
-                  <div className="absolute z-10 w-full mt-2 bg-white border border-gray-200 rounded-lg shadow-lg max-h-96 overflow-auto">
-                    {availableProducts.length === 0 ? (
-                      <div className="px-4 py-3 text-gray-500">
-                        No products available
-                      </div>
-                    ) : (
-                      availableProducts.map((product) => (
-                        <button
-                          key={product.id}
-                          className="w-full px-4 py-3 text-left hover:bg-gray-50 border-b border-gray-100 last:border-0"
-                          onClick={() => {
-                            setSelectedProduct(product.id)
-                            setIsProductDropdownOpen(false)
-                          }}
-                        >
-                          <div className="flex justify-between items-start">
-                            <div>
-                              <div className="font-medium text-gray-900">{product.name}</div>
-                              {product.specs && <div className="text-sm text-gray-600 mt-0.5">{product.specs}</div>}
-                            </div>
-                          </div>
-                        </button>
-                      ))
-                    )}
-                  </div>
-                )}
-              </div>
-            </div>
-
-            <div className="lg:col-span-3 flex items-end gap-3 max-sm:flex-col max-sm:items-stretch max-sm:gap-4">
-              <div className="flex-1">
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Quantity
-                </label>
-                <div className="relative">
                   <input
-                    type="number"
-                    inputMode="numeric"
-                    min="1"
-                    value={quantity}
-                    onChange={handleQuantityChange}
-                    onFocus={e => e.target.select()}
-                    onBlur={() => setQuantity(prev => String(Math.max(1, parseInt(prev) || 1)))}
-                    className="w-full h-12 px-4 max-sm:pr-28 border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-0 focus:border-green-500 text-gray-900 transition-colors hover:border-green-500 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none text-center bg-white"
+                    type="radio"
+                    name="need"
+                    value={value}
+                    checked={need === value}
+                    onChange={() => setNeed(value)}
+                    className="mt-1 h-4 w-4 flex-none accent-[#2e7d32]"
                   />
-                  <div className="absolute inset-y-0 right-0 flex flex-col max-sm:flex-row-reverse h-full">
-                    <button
-                      type="button"
-                      onClick={() => stepQuantity(1)}
-                      aria-label="Increase quantity"
-                      className="flex-1 flex items-center justify-center w-10 max-sm:w-12 max-sm:flex-none hover:text-green-500 transition-colors border-l-2 border-gray-200"
-                    >
-                      <svg 
-                        xmlns="http://www.w3.org/2000/svg" 
-                        viewBox="0 0 24 24" 
-                        fill="currentColor" 
-                        className="w-4 h-4 text-gray-400 hover:text-green-500 transition-colors"
-                      >
-                        <path fillRule="evenodd" d="M11.47 7.72a.75.75 0 011.06 0l7.5 7.5a.75.75 0 11-1.06 1.06L12 9.31l-6.97 6.97a.75.75 0 01-1.06-1.06l7.5-7.5z" clipRule="evenodd" />
-                      </svg>
-                    </button>
-                    <div className="w-10 h-px bg-gray-200 max-sm:hidden"></div>
-                    <button
-                      type="button"
-                      onClick={() => stepQuantity(-1)}
-                      aria-label="Decrease quantity"
-                      className="flex-1 flex items-center justify-center w-10 max-sm:w-12 max-sm:flex-none hover:text-green-500 transition-colors border-l-2 border-gray-200"
-                    >
-                      <svg 
-                        xmlns="http://www.w3.org/2000/svg" 
-                        viewBox="0 0 24 24" 
-                        fill="currentColor" 
-                        className="w-4 h-4 text-gray-400 hover:text-green-500 transition-colors"
-                      >
-                        <path fillRule="evenodd" d="M12.53 16.28a.75.75 0 01-1.06 0l-7.5-7.5a.75.75 0 011.06-1.06L12 14.69l6.97-6.97a.75.75 0 111.06 1.06l-7.5 7.5z" clipRule="evenodd" />
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-              </div>
-              <button
-                onClick={handleAddToCart}
-                disabled={!selectedProduct}
-                className="h-12 px-6 bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors font-medium whitespace-nowrap"
-              >
-                Add to Cart
-              </button>
-            </div>
-          </div>
-
-          {selectedProduct && (
-            <div className="mt-6">
-              <div className="p-4 bg-green-50 rounded-lg border border-green-100">
-                <p className="text-green-800 text-sm leading-relaxed">
-                  {allProducts.find(p => p.id === selectedProduct)?.description}
-                </p>
-              </div>
-            </div>
-          )}
-        </div>
-
-        <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 max-sm:p-5">
-          <h2 className="text-xl font-semibold text-gray-900 mb-6 max-sm:mb-4">Cart Items</h2>
-          
-          {cartItems.length === 0 ? (
-            <div className="text-center py-12 border-2 border-dashed border-gray-200 rounded-xl">
-              <p className="text-gray-500 text-lg">No items in cart</p>
-              <p className="text-gray-400 mt-1">Add products above to request a quote</p>
-            </div>
-          ) : (
-            <div className="space-y-4">
-              {cartItems.map((item) => (
-                <div
-                  key={item.id}
-                  className="flex items-start justify-between p-4 border border-gray-100 rounded-xl hover:bg-gray-50 transition-colors group"
-                >
-                  <div className="space-y-2 flex-1">
-                    <div className="flex justify-between items-start gap-4 max-sm:flex-col max-sm:gap-2">
-                      <div>
-                        <h3 className="font-medium text-lg text-gray-900">{item.name}</h3>
-                        <p className="text-sm text-gray-600">{item.category}</p>
-                      </div>
-                      <div className="text-right max-sm:text-left">
-                        <label className="font-medium text-gray-900 whitespace-nowrap">
-                          Qty:{' '}
-                          <input
-                            type="text"
-                            inputMode="numeric"
-                            aria-label={`Quantity of ${item.name}`}
-                            value={item.quantity || ''}
-                            onChange={e => handleCartQuantityChange(item.id, e.target.value)}
-                            onFocus={e => e.target.select()}
-                            onBlur={() => !item.quantity && handleCartQuantityChange(item.id, '1')}
-                            className="h-10 w-20 rounded-lg border-2 border-gray-200 bg-white px-2 text-center text-gray-900 transition-colors hover:border-green-500 focus:border-green-500 focus:outline-none focus:ring-0"
-                          />
-                        </label>
-                        <p className="text-sm text-gray-500">{item.specs}</p>
-                      </div>
-                    </div>
-                    <p className="text-sm text-gray-600 leading-relaxed">{item.description}</p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => handleRemoveFromCart(item.id)}
-                    aria-label={`Remove ${item.name}`}
-                    className="ml-4 p-2 max-sm:-mr-2 max-sm:-mt-2 max-sm:ml-1 max-sm:p-3 text-gray-400 hover:text-red-600 rounded-full hover:bg-red-50 transition-colors"
-                  >
-                    <TrashIcon className="h-5 w-5" />
-                  </button>
-                </div>
+                  <span>
+                    <span className="block font-semibold text-gray-900">{title}</span>
+                    <span className="block text-sm text-gray-600">{text}</span>
+                  </span>
+                </label>
               ))}
+            </div>
+          </fieldset>
 
-              <div className="mt-8 flex justify-end border-t border-gray-100 pt-6">
+          {need === 'supplies' ? (
+            <section className={cardClass} aria-labelledby="quote-products">
+              <h2 id="quote-products" className="text-xl font-semibold text-gray-900">Your Products</h2>
+
+              {(itemReady || (initialProduct && product === initialProduct)) && (
+                <p role="status" className="mt-4 rounded-lg border border-green-100 bg-green-50 p-4 text-sm leading-relaxed text-green-800">
+                  {itemReady ? (
+                    <>
+                      <strong>{initialItem.name}</strong> is in your list. Add the size and quantity if you know them.
+                    </>
+                  ) : (
+                    <>
+                      <strong>{initialProduct}</strong> is selected. Choose the type and add it to your list.
+                    </>
+                  )}
+                </p>
+              )}
+
+              {cartItems.length > 0 && (
+                <ul role="list" className="mt-4 space-y-4">
+                  {cartItems.map((item) => (
+                    <li key={item.id} className="rounded-xl border border-gray-200 p-4">
+                      <div className="flex items-start justify-between gap-4">
+                        <div>
+                          <h3 className="text-lg max-sm:text-base font-medium text-gray-900">{item.name}</h3>
+                          <p className="mt-1 text-sm text-gray-600">{item.description}</p>
+                          {item.specs && <p className="mt-1 text-sm font-medium text-gray-900">{item.specs}</p>}
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setCartItems((prev) => prev.filter((i) => i.id !== item.id))}
+                          aria-label={`Remove ${item.name}`}
+                          className="-mr-2 -mt-2 flex-none rounded-full p-3 text-gray-500 transition-colors hover:bg-red-50 hover:text-red-600"
+                        >
+                          <TrashIcon className="h-5 w-5" />
+                        </button>
+                      </div>
+                      <div className="mt-3 grid grid-cols-[2fr_1fr_1fr] max-sm:grid-cols-2 gap-3">
+                        <input
+                          type="text"
+                          aria-label={`Size of ${item.name}`}
+                          placeholder="Size needed, e.g. 3 m x 50 m"
+                          maxLength={100}
+                          value={item.size}
+                          onChange={(e) => changeItem(item.id, { size: e.target.value })}
+                          className={`${inputClass} ${border()} max-sm:col-span-2`}
+                        />
+                        <input
+                          type="text"
+                          inputMode="numeric"
+                          aria-label={`Quantity of ${item.name}`}
+                          placeholder="Quantity"
+                          value={item.quantity || ''}
+                          onChange={(e) => changeItem(item.id, { quantity: Number(e.target.value.replace(/\D/g, '').slice(0, 9)) })}
+                          className={`${inputClass} ${border()}`}
+                        />
+                        <select
+                          aria-label={`Unit of ${item.name}`}
+                          value={item.unit}
+                          onChange={(e) => changeItem(item.id, { unit: e.target.value })}
+                          className={`${inputClass} ${border()}`}
+                        >
+                          <option value="">Unit</option>
+                          {UNITS.map((unit) => (
+                            <option key={unit}>{unit}</option>
+                          ))}
+                        </select>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              <div className="mt-6 grid grid-cols-[1fr_1fr_auto] max-sm:grid-cols-1 items-end gap-4">
+                <div>
+                  <label htmlFor="quote-product" className="block text-sm font-medium text-gray-700 mb-2">
+                    {cartItems.length ? 'Add another product' : 'Product'}
+                  </label>
+                  <select
+                    id="quote-product"
+                    value={product}
+                    onChange={(e) => {
+                      setProduct(e.target.value)
+                      setTypeId('')
+                      setErrors(({ product: _, ...rest }) => rest)
+                    }}
+                    {...describe('product')}
+                    className={`${inputClass} ${border(errors.product)}`}
+                  >
+                    <option value="">Choose a product</option>
+                    {products.map((name) => (
+                      <option key={name}>{name}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="quote-type" className="block text-sm font-medium text-gray-700 mb-2">
+                    Type
+                  </label>
+                  <select
+                    id="quote-type"
+                    value={typeId}
+                    disabled={!product}
+                    onChange={(e) => setTypeId(e.target.value)}
+                    className={`${inputClass} ${border()} disabled:bg-gray-100 disabled:text-gray-500`}
+                  >
+                    <option value="">Not sure, please advise</option>
+                    {quoteItems
+                      .filter((item) => item.category === product)
+                      .map((item) => (
+                        <option key={item.id} value={item.id}>
+                          {item.name.replace(`${product} - `, '')}
+                        </option>
+                      ))}
+                  </select>
+                </div>
                 <button
-                  onClick={handleSubmit}
-                  className="px-8 py-3 max-sm:w-full bg-green-600 text-white font-medium rounded-lg hover:bg-green-700 transition-colors"
-                  disabled={loading}
+                  type="button"
+                  onClick={addPicked}
+                  disabled={!product}
+                  className="h-12 rounded-lg px-6 font-semibold text-[#2e7d32] ring-1 ring-inset ring-[#2e7d32] transition-colors hover:bg-[#e8f5e9] disabled:cursor-not-allowed disabled:text-gray-500 disabled:ring-gray-300 disabled:hover:bg-transparent"
                 >
-                  {loading ? 'Requesting...' : 'Request Quote'}
+                  Add to List
                 </button>
               </div>
-            </div>
+              {errors.product && (
+                <p id="quote-product-error" className="mt-2 text-sm text-red-700">
+                  {errors.product}
+                </p>
+              )}
+            </section>
+          ) : (
+            <section className={cardClass} aria-labelledby="quote-project">
+              <h2 id="quote-project" className="text-xl font-semibold text-gray-900">Your Project</h2>
+              <div className="mt-4 grid grid-cols-1 gap-6 md:grid-cols-3">
+                <Field id="quote-service" label="Type of work">
+                  <select
+                    id="quote-service"
+                    value={project.service}
+                    onChange={(e) => setProject((prev) => ({ ...prev, service: e.target.value }))}
+                    className={`${inputClass} ${border()}`}
+                  >
+                    <option value="">Not sure, please advise</option>
+                    {allServices.map((service) => (
+                      <option key={service.slug}>{service.name}</option>
+                    ))}
+                  </select>
+                </Field>
+                <Field id="quote-area" label="Area">
+                  <input
+                    id="quote-area"
+                    type="text"
+                    maxLength={100}
+                    placeholder="e.g. 1000 sq. m or 25 cents"
+                    value={project.area}
+                    onChange={(e) => setProject((prev) => ({ ...prev, area: e.target.value }))}
+                    className={`${inputClass} ${border()}`}
+                  />
+                </Field>
+                <Field id="quote-crop" label="Crop or use">
+                  <input
+                    id="quote-crop"
+                    type="text"
+                    maxLength={100}
+                    placeholder="e.g. cucumber"
+                    value={project.crop}
+                    onChange={(e) => setProject((prev) => ({ ...prev, crop: e.target.value }))}
+                    className={`${inputClass} ${border()}`}
+                  />
+                </Field>
+              </div>
+              {cartItems.length > 0 && (
+                <p className="mt-4 text-sm text-gray-600">
+                  The {cartItems.length === 1 ? 'product' : `${cartItems.length} products`} in your list will be sent with this request.
+                </p>
+              )}
+            </section>
           )}
-          {success && <div className="text-green-600 text-center font-semibold mt-2">{success}</div>}
-          {error && (
-            <div className="w-full flex justify-end">
-              <div className="bg-red-100 border border-red-300 text-red-700 px-4 py-2 rounded-lg shadow-sm mt-2 text-center text-base animate-fade-in">
-                {error}
+
+          <section className={cardClass} aria-labelledby="quote-details">
+            <h2 id="quote-details" className="text-xl font-semibold text-gray-900">Your Details</h2>
+            <div className="mt-4 grid grid-cols-1 gap-6 md:grid-cols-2">
+              <Field id="quote-name" label="Name" required error={errors.name}>
+                <input
+                  id="quote-name"
+                  type="text"
+                  name="name"
+                  autoComplete="name"
+                  maxLength={100}
+                  required
+                  value={details.name}
+                  onChange={changeDetails}
+                  {...describe('name')}
+                  className={`${inputClass} ${border(errors.name)}`}
+                />
+              </Field>
+              <Field id="quote-phone" label="Phone number" required error={errors.phone}>
+                <input
+                  id="quote-phone"
+                  type="tel"
+                  name="phone"
+                  autoComplete="tel"
+                  maxLength={30}
+                  required
+                  value={details.phone}
+                  onChange={changeDetails}
+                  {...describe('phone')}
+                  className={`${inputClass} ${border(errors.phone)}`}
+                />
+              </Field>
+              <Field id="quote-location" label="Village or town, and district">
+                <input
+                  id="quote-location"
+                  type="text"
+                  name="location"
+                  autoComplete="address-level2"
+                  maxLength={150}
+                  value={details.location}
+                  onChange={changeDetails}
+                  className={`${inputClass} ${border()}`}
+                />
+              </Field>
+              <Field id="quote-email" label="Email" error={errors.email}>
+                <input
+                  id="quote-email"
+                  type="email"
+                  name="email"
+                  autoComplete="email"
+                  maxLength={150}
+                  value={details.email}
+                  onChange={changeDetails}
+                  {...describe('email')}
+                  className={`${inputClass} ${border(errors.email)}`}
+                />
+              </Field>
+              <div className="md:col-span-2">
+                <Field id="quote-organisation" label="Company or institution">
+                  <input
+                    id="quote-organisation"
+                    type="text"
+                    name="organisation"
+                    autoComplete="organization"
+                    maxLength={150}
+                    value={details.organisation}
+                    onChange={changeDetails}
+                    className={`${inputClass} ${border()}`}
+                  />
+                </Field>
+              </div>
+              <div className="md:col-span-2">
+                <Field id="quote-message" label="Message">
+                  <textarea
+                    id="quote-message"
+                    name="message"
+                    rows={3}
+                    maxLength={5000}
+                    placeholder="Anything else we should know?"
+                    value={details.message}
+                    onChange={changeDetails}
+                    className={`${inputClass} ${border()} h-auto py-3`}
+                  />
+                </Field>
               </div>
             </div>
-          )}
-        </div>
+
+            <button
+              type="submit"
+              disabled={status === 'sending'}
+              className="mt-6 w-full rounded-lg bg-[#2e7d32] px-8 py-3.5 text-base font-semibold text-white shadow-lg transition-colors hover:bg-[#1b5e20] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2e7d32] disabled:opacity-70"
+            >
+              {status === 'sending' ? 'Sending...' : 'Request Quote'}
+            </button>
+            {status === 'failed' && (
+              <div role="alert" className="mt-4 rounded-lg border border-red-300 bg-red-100 px-4 py-3 text-red-700">
+                {SEND_FAILED}{' '}
+                <a
+                  href={whatsappLink(need === 'project' ? project.service || 'a project' : cartItems.map((i) => i.name).join(', ') || undefined)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold underline"
+                >
+                  Open WhatsApp
+                </a>
+              </div>
+            )}
+          </section>
+        </form>
       </main>
     </div>
   )
-} 
+}

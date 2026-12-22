@@ -45,7 +45,7 @@ test('typed text can be read on a phone in dark mode', async ({ page }) => {
   for (const url of ['/quote-cart', '/contact']) {
     await page.goto(url);
     const colors = await page
-      .locator('input:visible, textarea:visible')
+      .locator('input:not([type=radio]):visible, textarea:visible')
       .evaluateAll((els) => els.map((e) => [getComputedStyle(e).color, getComputedStyle(e).backgroundColor]));
     expect(colors.length).toBeGreaterThan(3);
     for (const [text, background] of colors) {
@@ -76,12 +76,21 @@ test('a tap on a product photo opens the product', async ({ page }) => {
   await expect(page).toHaveURL(/\/products\/fogger$/, FIRST_LOAD);
 });
 
-test('quantity buttons work by touch', async ({ page }) => {
-  await page.goto('/quote-cart');
-  const quantity = page.getByRole('spinbutton');
-  await page.getByRole('button', { name: 'Increase quantity' }).tap();
-  await page.getByRole('button', { name: 'Increase quantity' }).tap();
-  await expect(quantity).toHaveValue('3');
-  await page.getByRole('button', { name: 'Decrease quantity' }).tap();
-  await expect(quantity).toHaveValue('2');
+test('the bar at the bottom offers a call, WhatsApp and a quote for the page', async ({ page }) => {
+  await page.goto('/services/solar-dryer');
+  const bar = page.getByRole('navigation', { name: 'Contact' });
+  await expect(bar.getByRole('link', { name: 'Call' })).toHaveAttribute('href', 'tel:+919943377225');
+  await expect(bar.getByRole('link', { name: 'WhatsApp' })).toHaveAttribute('href', /Solar%20Dryer/);
+  await bar.getByRole('link', { name: 'Get Quote' }).tap();
+  await expect(page.getByLabel('Type of work')).toHaveValue('Solar Dryer');
+  await expect(bar.getByRole('link', { name: 'Get Quote' })).toHaveCount(0);
+
+  // It leaves room for the keyboard, and does not cover the end of the page.
+  await page.locator('#quote-name').tap();
+  await expect(bar).toBeHidden();
+  await page.locator('#quote-name').blur();
+  await expect(bar).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  const last = (await page.getByText('All rights reserved.').boundingBox())!;
+  expect(last.y + last.height).toBeLessThanOrEqual((await bar.boundingBox())!.y);
 });

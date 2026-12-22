@@ -290,7 +290,7 @@ export default function Products() {
         <div className="w-full px-8 max-sm:px-4 overflow-visible">
           <div className="mx-auto max-w-full rounded-3xl ring-1 ring-gray-200 shadow-[0_0_30px_-3px_rgba(0,0,0,0.15)] hover:shadow-[0_0_40px_-3px_rgba(0,0,0,0.2)] transition-shadow duration-300 lg:mx-0 lg:flex lg:max-w-none bg-white isolate">
             <div className="p-6 sm:p-8 lg:flex-auto">
-              <h3 className="text-2xl font-bold tracking-tight text-gray-900">Our Product Range</h3>
+              <h1 className="text-2xl font-bold tracking-tight text-gray-900">Our Product Range</h1>
               <p className="mt-4 text-base leading-7 text-gray-600">
                 We offer a comprehensive selection of high-quality agricultural products designed to enhance
                 productivity and efficiency in modern farming operations. Browse our complete catalogue below.

@@ -221,5 +221,5 @@ export function getService(slug: string): Service {
 
 export function serviceMetadata(slug: string) {
   const { name, details } = getService(slug)
-  return { title: `${name} | S & S AGENCIES`, description: details }
+  return { title: `${name} in Coimbatore | S & S AGENCIES`, description: details }
 }

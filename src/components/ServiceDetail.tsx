@@ -20,10 +20,16 @@ export default function ServiceDetail({ slug }: { slug: string }) {
 
   const contactButtons = (
     <>
+      <Link
+        href={`/quote-cart?service=${slug}`}
+        className="rounded-lg bg-[#2e7d32] px-6 py-3 text-center text-base font-semibold text-white shadow-lg hover:bg-[#1b5e20] hover:shadow-xl transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2e7d32]"
+      >
+        Get Quote
+      </Link>
       <button
         type="button"
         onClick={() => setModalOpen(true)}
-        className="rounded-lg bg-[#2e7d32] px-6 py-3 text-center text-base font-semibold text-white shadow-lg hover:bg-[#1b5e20] hover:shadow-xl transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2e7d32]"
+        className="rounded-lg bg-white px-6 py-3 text-center text-base font-semibold text-[#2e7d32] ring-1 ring-inset ring-[#2e7d32] hover:bg-[#e8f5e9] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2e7d32]"
       >
         Book a Consultation
       </button>
@@ -64,7 +70,7 @@ export default function ServiceDetail({ slug }: { slug: string }) {
                     </li>
                   ))}
                 </ul>
-                <div className="flex flex-col sm:flex-row gap-4 max-sm:gap-3">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4 max-sm:gap-3">
                   {contactButtons}
                 </div>
               </div>

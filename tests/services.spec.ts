@@ -5,7 +5,7 @@ import { allServices, relatedProducts, services } from '../src/data/services';
 test.describe('Services Page', () => {
   test('should load the services page', async ({ page }) => {
     await page.goto('/services');
-    await expect(page).toHaveTitle(/Services/i);
+    await expect(page).toHaveTitle(/Services in Coimbatore/);
   });
 
   test('should list every service with a photo and a link', async ({ page }) => {
@@ -27,7 +27,7 @@ test.describe('Service detail pages', () => {
     test(`${service.name} shows its details, photos and working links`, async ({ page, request }) => {
       await page.goto(`/services/${service.slug}`);
 
-      await expect(page).toHaveTitle(`${service.name} | S & S AGENCIES`);
+      await expect(page).toHaveTitle(`${service.name} in Coimbatore | S & S AGENCIES`);
       await expect(page.getByRole('heading', { level: 1, name: service.name, exact: true })).toBeVisible();
 
       const content = serviceContent[service.slug];
@@ -80,10 +80,10 @@ test.describe('Consultation form', () => {
     await dialog.getByRole('button', { name: 'HH' }).click();
     await dialog.getByRole('option', { name: '09' }).click();
     await dialog.getByRole('button', { name: 'AM', exact: true }).click();
-    await dialog.getByLabel('Mode').selectOption('Zoom');
-    await dialog.getByRole('button', { name: 'Book Consultation' }).click();
+    await dialog.getByLabel('How should we talk?').selectOption('Zoom');
+    await dialog.getByRole('button', { name: 'Request Consultation' }).click();
 
-    await expect(dialog.getByText('Consultation booked!')).toBeVisible();
+    await expect(dialog.getByText('Request sent!')).toBeVisible();
     expect(sent).toMatchObject({ service: 'Solar Dryer', date: '2099-01-15', time: '09:00 PM' });
   });
 
@@ -96,12 +96,9 @@ test.describe('Consultation form', () => {
     await expect(dialog.getByLabel('Service').locator('option')).toHaveCount(allServices.length + 1);
 
     await dialog.getByLabel('Name').fill('Test Visitor');
-    await dialog.getByLabel('Email').fill('visitor@example.com');
+    // A name and a phone number are enough.
     await dialog.getByLabel('Phone').fill('9000000000');
-    await dialog.getByLabel('Service').selectOption('Mist Chamber');
-    await dialog.getByLabel('Preferred Date').fill('2099-01-15');
-    await dialog.getByLabel('Mode').selectOption('Zoom');
-    await dialog.getByRole('button', { name: 'Book Consultation' }).click();
+    await dialog.getByRole('button', { name: 'Request Consultation' }).click();
     await expect(dialog.getByText('+91 99433 77225')).toBeVisible();
   });
 
@@ -112,8 +109,8 @@ test.describe('Consultation form', () => {
     const dialog = page.getByRole('dialog');
 
     await expect(dialog.getByRole('button', { name: 'Close' })).toBeInViewport();
-    await dialog.getByRole('button', { name: 'Book Consultation' }).scrollIntoViewIfNeeded();
-    await expect(dialog.getByRole('button', { name: 'Book Consultation' })).toBeInViewport();
+    await dialog.getByRole('button', { name: 'Request Consultation' }).scrollIntoViewIfNeeded();
+    await expect(dialog.getByRole('button', { name: 'Request Consultation' })).toBeInViewport();
 
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();

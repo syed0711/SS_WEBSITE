@@ -1,6 +1,9 @@
 import Navbar from '@/components/layout/Navbar'
 import GetQuoteButton from '@/components/GetQuoteButton'
 import Image from 'next/image'
+import { productMetadata } from '@/lib/metadata'
+
+export const metadata = productMetadata('pond-liners')
 
 const pondLinerTypes = [
   { name: 'HDPE Liners', image: '/products/pond-liners/1.jpg' },
@@ -15,7 +18,7 @@ export default function PondLinersPage() {
       <div className="bg-white py-6 sm:py-8">
         <div className="w-full px-4">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Pond Liners</h2>
+            <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Pond Liners</h1>
             <p className="mt-2 text-lg leading-8 text-gray-600">
               Durable pond liners for water storage and management
             </p>

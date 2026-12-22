@@ -2,6 +2,9 @@ import Navbar from '@/components/layout/Navbar'
 import GetQuoteButton from '@/components/GetQuoteButton'
 import Link from 'next/link'
 import Image from 'next/image'
+import { productMetadata } from '@/lib/metadata'
+
+export const metadata = productMetadata('anti-hail-net')
 
 const antiHailNetTypes = [
   {
@@ -28,7 +31,7 @@ export default function AntiHailNetPage() {
       <div className="bg-white py-6 sm:py-8">
         <div className="w-full px-4">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Anti Hail Net</h2>
+            <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Anti Hail Net</h1>
             <p className="mt-2 text-lg leading-8 text-gray-600">
               Protective nets for crops against hail damage and severe weather
             </p>

@@ -1,3 +1,5 @@
+import { isEmail } from './enquiry'
+
 const escapeHtml = (value: unknown) =>
   String(value).replace(
     /[&<>"']/g,
@@ -6,9 +8,11 @@ const escapeHtml = (value: unknown) =>
 
 const LABELS: Record<string, string> = {
   phone: 'Phone',
-  useType: 'Purpose',
-  companyName: 'Company Name',
-  companyEmail: 'Company Email',
+  organisation: 'Company or Institution',
+  location: 'Place',
+  need: 'Looking For',
+  area: 'Area',
+  crop: 'Crop or Use',
   service: 'Service',
   date: 'Preferred Date',
   time: 'Preferred Time',
@@ -21,12 +25,18 @@ function itemsTable(items: Record<string, unknown>[]) {
   const rows = items
     .map(
       (item, i) =>
-        `<tr>${[i + 1, item?.name ?? '', item?.specs || '-', item?.quantity ?? '']
+        `<tr>${[
+          i + 1,
+          item?.name ?? '',
+          item?.specs || '-',
+          item?.size || 'Not given',
+          item?.quantity ? `${item.quantity} ${item.unit ?? ''}`.trim() : 'Not given',
+        ]
           .map((v) => `<td ${cell}>${escapeHtml(v)}</td>`)
           .join('')}</tr>`,
     )
     .join('')
-  const head = ['No.', 'Product', 'Specs', 'Quantity'].map((h) => `<th ${cell}>${h}</th>`).join('')
+  const head = ['No.', 'Product', 'Specs', 'Size Needed', 'Quantity'].map((h) => `<th ${cell}>${h}</th>`).join('')
   return `<h3>Requested Products (${items.length})</h3><table style="border-collapse:collapse"><tr>${head}</tr>${rows}</table>`
 }
 
@@ -39,11 +49,22 @@ export function enquiryEmail(body: Record<string, unknown>) {
   return [
     `<h2>New ${escapeHtml(formType || 'Form')} Submission</h2>`,
     line('Name', name),
-    line('Email', email),
+    line('Email', email || 'Not given'),
     ...Object.entries(rest)
       .filter(([, value]) => value !== '' && value != null)
       .map(([key, value]) => line(LABELS[key] ?? key, typeof value === 'object' ? JSON.stringify(value) : value)),
     line('Message', message),
     Array.isArray(cartItems) && cartItems.length ? itemsTable(cartItems) : '',
   ].join('\n')
+}
+
+/** Subject, body and reply address of that email. */
+export function enquiryMail(body: Record<string, unknown>) {
+  const { name, email, phone, formType } = body
+  const mail = {
+    subject: `${formType || 'Enquiry'} from ${name}, ${phone}`.replace(/\s+/g, ' ').slice(0, 200),
+    html: enquiryEmail(body),
+  }
+  // So that Reply in the inbox writes to the customer.
+  return isEmail(email) ? { ...mail, replyTo: String(email).trim() } : mail
 }
