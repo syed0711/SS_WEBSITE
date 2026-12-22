@@ -98,25 +98,25 @@ export default function About() {
         </div>
 
         {/* Stats section */}
-        <div className="mx-auto mt-8 max-w-7xl px-8 py-10 lg:px-10 lg:py-12 bg-green-50 rounded-xl shadow-sm">
+        <div className="mx-auto mt-8 max-w-7xl px-8 max-sm:px-6 py-10 lg:px-10 lg:py-12 bg-green-50 rounded-xl shadow-sm">
           <div className="mx-auto max-w-2xl lg:mx-0">
             <h2 className="text-3xl font-bold tracking-tight text-green-900 sm:text-4xl">Our impact by the numbers</h2>
             <p className="mt-4 text-base leading-7 text-green-800">
               We take pride in our contributions to Indian agriculture and the trust our customers place in us.
             </p>
           </div>
-          <div className="mx-auto mt-8 flex max-w-2xl flex-col gap-8 lg:mx-0 lg:mt-10 lg:max-w-none lg:flex-row lg:items-end">
+          <div className="mx-auto mt-8 flex max-w-2xl flex-col gap-8 max-sm:grid max-sm:grid-cols-2 max-sm:gap-3 lg:mx-0 lg:mt-10 lg:max-w-none lg:flex-row lg:items-end">
             {stats.map((stat) => (
-              <div key={stat.label} className="flex flex-col-reverse gap-y-2 bg-white rounded-lg shadow p-6 items-center w-full">
-                <dt className="text-base leading-7 text-green-700">{stat.label}</dt>
-                <dd className="text-4xl font-semibold tracking-tight text-green-900">{stat.value}</dd>
+              <div key={stat.label} className="flex flex-col-reverse gap-y-2 bg-white rounded-lg shadow p-6 max-sm:justify-end max-sm:px-2 max-sm:py-4 max-sm:text-center items-center w-full">
+                <dt className="text-base leading-7 max-sm:text-sm max-sm:leading-5 text-green-700">{stat.label}</dt>
+                <dd className="text-4xl max-sm:text-3xl font-semibold tracking-tight text-green-900">{stat.value}</dd>
               </div>
             ))}
           </div>
         </div>
 
         {/* Values section */}
-        <div className="mx-auto mt-8 max-w-7xl px-8 py-10 lg:px-10 lg:py-12 bg-white rounded-xl shadow-none hover:shadow-[0_0_40px_rgba(0,0,0,0.15)] transition-shadow duration-300">
+        <div className="mx-auto mt-8 max-w-7xl px-8 max-sm:px-6 py-10 lg:px-10 lg:py-12 bg-white rounded-xl shadow-none hover:shadow-[0_0_40px_rgba(0,0,0,0.15)] transition-shadow duration-300">
           <div className="mx-auto max-w-2xl lg:mx-0">
             <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Our values</h2>
             <p className="mt-6 text-lg leading-8 text-gray-600">

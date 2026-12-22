@@ -12,9 +12,9 @@ export default function Terms() {
               <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10 text-green-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-              <h2 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">Terms of Service</h2>
+              <h2 className="text-4xl max-sm:text-3xl font-bold tracking-tight text-gray-900 sm:text-5xl">Terms of Service</h2>
             </div>
-            <p className="mt-4 text-lg leading-8 text-gray-600">
+            <p className="mt-4 max-sm:mb-6 text-lg leading-8 text-gray-600">
               Please read these terms and conditions carefully before using our services or purchasing our agricultural products.
             </p>
           </div>

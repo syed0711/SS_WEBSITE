@@ -185,14 +185,14 @@ export default function QuoteCart() {
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div className="mb-12">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 max-sm:py-6">
+        <div className="mb-12 max-sm:mb-6">
           <h1 className="text-4xl font-bold tracking-tight text-gray-900 mb-2">Get Quotation</h1>
           <p className="text-lg text-gray-600">Select products and request a custom quote for your needs.</p>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 mb-8">
-          <h2 className="text-xl font-semibold text-gray-900 mb-6">Quote Request Details</h2>
+        <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 max-sm:p-5 mb-8">
+          <h2 className="text-xl font-semibold text-gray-900 mb-6 max-sm:mb-4">Quote Request Details</h2>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
             <div>
@@ -202,10 +202,11 @@ export default function QuoteCart() {
               <input
                 type="text"
                 name="name"
+                autoComplete="name"
                 value={formData.name}
                 onChange={handleFormChange}
                 placeholder="Enter your full name"
-                className={`w-full h-12 px-4 border-2 rounded-lg focus:outline-none focus:ring-0 transition-colors ${errorFields.includes('name') ? 'border-red-500' : 'border-gray-200 hover:border-green-500'} ${errorFields.includes('name') ? 'ring-2 ring-red-200' : ''}`}
+                className={`w-full h-12 px-4 text-gray-900 border-2 rounded-lg focus:outline-none focus:ring-0 transition-colors ${errorFields.includes('name') ? 'border-red-500' : 'border-gray-200 hover:border-green-500'} ${errorFields.includes('name') ? 'ring-2 ring-red-200' : ''}`}
                 required
               />
             </div>
@@ -217,10 +218,11 @@ export default function QuoteCart() {
               <input
                 type="email"
                 name="email"
+                autoComplete="email"
                 value={formData.email}
                 onChange={handleFormChange}
                 placeholder="example@email.com"
-                className={`w-full h-12 px-4 border-2 rounded-lg focus:outline-none focus:ring-0 transition-colors ${errorFields.includes('email') ? 'border-red-500' : 'border-gray-200 hover:border-green-500'} ${errorFields.includes('email') ? 'ring-2 ring-red-200' : ''}`}
+                className={`w-full h-12 px-4 text-gray-900 border-2 rounded-lg focus:outline-none focus:ring-0 transition-colors ${errorFields.includes('email') ? 'border-red-500' : 'border-gray-200 hover:border-green-500'} ${errorFields.includes('email') ? 'ring-2 ring-red-200' : ''}`}
                 required
               />
             </div>
@@ -232,10 +234,11 @@ export default function QuoteCart() {
               <input
                 type="tel"
                 name="phone"
+                autoComplete="tel"
                 value={formData.phone}
                 onChange={handleFormChange}
                 placeholder="+91 98765 43210"
-                className={`w-full h-12 px-4 border-2 rounded-lg focus:outline-none focus:ring-0 transition-colors ${errorFields.includes('phone') ? 'border-red-500' : 'border-gray-200 hover:border-green-500'} ${errorFields.includes('phone') ? 'ring-2 ring-red-200' : ''}`}
+                className={`w-full h-12 px-4 text-gray-900 border-2 rounded-lg focus:outline-none focus:ring-0 transition-colors ${errorFields.includes('phone') ? 'border-red-500' : 'border-gray-200 hover:border-green-500'} ${errorFields.includes('phone') ? 'ring-2 ring-red-200' : ''}`}
                 required
               />
             </div>
@@ -244,11 +247,11 @@ export default function QuoteCart() {
               <label className="block text-sm font-medium text-gray-700 mb-2">
                 Purpose <span className="text-red-500">*</span>
               </label>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-2 gap-4 max-sm:gap-2">
                 <button
                   type="button"
                   onClick={() => setFormData(prev => ({ ...prev, useType: 'personal', companyName: '', companyEmail: '' }))}
-                  className={`h-12 flex items-center justify-center gap-2 border-2 rounded-lg transition-colors ${
+                  className={`h-12 flex items-center justify-center gap-2 max-sm:gap-1.5 whitespace-nowrap border-2 rounded-lg transition-colors ${
                     formData.useType === 'personal'
                       ? 'border-green-500 bg-green-50 text-green-700'
                       : errorFields.includes('useType') ? 'border-red-500 text-red-700' : 'border-gray-200 hover:border-green-500 text-gray-700'
@@ -260,7 +263,7 @@ export default function QuoteCart() {
                 <button
                   type="button"
                   onClick={() => setFormData(prev => ({ ...prev, useType: 'business' }))}
-                  className={`h-12 flex items-center justify-center gap-2 border-2 rounded-lg transition-colors ${
+                  className={`h-12 flex items-center justify-center gap-2 max-sm:gap-1.5 whitespace-nowrap border-2 rounded-lg transition-colors ${
                     formData.useType === 'business'
                       ? 'border-green-500 bg-green-50 text-green-700'
                       : errorFields.includes('useType') ? 'border-red-500 text-red-700' : 'border-gray-200 hover:border-green-500 text-gray-700'
@@ -282,10 +285,11 @@ export default function QuoteCart() {
                 <input
                   type="text"
                   name="companyName"
+                  autoComplete="organization"
                   value={formData.companyName || ''}
                   onChange={handleFormChange}
                   placeholder="Enter your company name"
-                  className={`w-full h-12 px-4 border-2 rounded-lg focus:outline-none focus:ring-0 transition-colors ${errorFields.includes('companyName') ? 'border-red-500' : 'border-gray-200 hover:border-green-500'} ${errorFields.includes('companyName') ? 'ring-2 ring-red-200' : ''}`}
+                  className={`w-full h-12 px-4 text-gray-900 border-2 rounded-lg focus:outline-none focus:ring-0 transition-colors ${errorFields.includes('companyName') ? 'border-red-500' : 'border-gray-200 hover:border-green-500'} ${errorFields.includes('companyName') ? 'ring-2 ring-red-200' : ''}`}
                   required
                 />
               </div>
@@ -300,14 +304,14 @@ export default function QuoteCart() {
                   value={formData.companyEmail || ''}
                   onChange={handleFormChange}
                   placeholder="company@example.com"
-                  className={`w-full h-12 px-4 border-2 rounded-lg focus:outline-none focus:ring-0 transition-colors ${errorFields.includes('companyEmail') ? 'border-red-500' : 'border-gray-200 hover:border-green-500'} ${errorFields.includes('companyEmail') ? 'ring-2 ring-red-200' : ''}`}
+                  className={`w-full h-12 px-4 text-gray-900 border-2 rounded-lg focus:outline-none focus:ring-0 transition-colors ${errorFields.includes('companyEmail') ? 'border-red-500' : 'border-gray-200 hover:border-green-500'} ${errorFields.includes('companyEmail') ? 'ring-2 ring-red-200' : ''}`}
                   required
                 />
               </div>
             </div>
           )}
 
-          <div className="mb-6">
+          <div className="mb-6 max-sm:mb-0">
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Additional Requirements or Questions
             </label>
@@ -322,8 +326,8 @@ export default function QuoteCart() {
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 mb-8">
-          <h2 className="text-xl font-semibold text-gray-900 mb-6">Add Products</h2>
+        <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 max-sm:p-5 mb-8">
+          <h2 className="text-xl font-semibold text-gray-900 mb-6 max-sm:mb-4">Add Products</h2>
           
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div className="lg:col-span-4 relative">
@@ -414,7 +418,7 @@ export default function QuoteCart() {
               </div>
             </div>
 
-            <div className="lg:col-span-3 flex items-end gap-3">
+            <div className="lg:col-span-3 flex items-end gap-3 max-sm:flex-col max-sm:items-stretch max-sm:gap-4">
               <div className="flex-1">
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Quantity
@@ -422,19 +426,20 @@ export default function QuoteCart() {
                 <div className="relative">
                   <input
                     type="number"
+                    inputMode="numeric"
                     min="1"
                     value={quantity}
                     onChange={handleQuantityChange}
                     onFocus={e => e.target.select()}
                     onBlur={() => setQuantity(prev => String(Math.max(1, parseInt(prev) || 1)))}
-                    className="w-full h-12 px-4 border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-0 focus:border-green-500 text-gray-900 transition-colors hover:border-green-500 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none text-center bg-white"
+                    className="w-full h-12 px-4 max-sm:pr-28 border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-0 focus:border-green-500 text-gray-900 transition-colors hover:border-green-500 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none text-center bg-white"
                   />
-                  <div className="absolute inset-y-0 right-0 flex flex-col h-full">
+                  <div className="absolute inset-y-0 right-0 flex flex-col max-sm:flex-row-reverse h-full">
                     <button
                       type="button"
                       onClick={() => stepQuantity(1)}
                       aria-label="Increase quantity"
-                      className="flex-1 flex items-center justify-center w-10 hover:text-green-500 transition-colors border-l-2 border-gray-200"
+                      className="flex-1 flex items-center justify-center w-10 max-sm:w-12 max-sm:flex-none hover:text-green-500 transition-colors border-l-2 border-gray-200"
                     >
                       <svg 
                         xmlns="http://www.w3.org/2000/svg" 
@@ -445,12 +450,12 @@ export default function QuoteCart() {
                         <path fillRule="evenodd" d="M11.47 7.72a.75.75 0 011.06 0l7.5 7.5a.75.75 0 11-1.06 1.06L12 9.31l-6.97 6.97a.75.75 0 01-1.06-1.06l7.5-7.5z" clipRule="evenodd" />
                       </svg>
                     </button>
-                    <div className="w-10 h-px bg-gray-200"></div>
+                    <div className="w-10 h-px bg-gray-200 max-sm:hidden"></div>
                     <button
                       type="button"
                       onClick={() => stepQuantity(-1)}
                       aria-label="Decrease quantity"
-                      className="flex-1 flex items-center justify-center w-10 hover:text-green-500 transition-colors border-l-2 border-gray-200"
+                      className="flex-1 flex items-center justify-center w-10 max-sm:w-12 max-sm:flex-none hover:text-green-500 transition-colors border-l-2 border-gray-200"
                     >
                       <svg 
                         xmlns="http://www.w3.org/2000/svg" 
@@ -485,8 +490,8 @@ export default function QuoteCart() {
           )}
         </div>
 
-        <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-8">
-          <h2 className="text-xl font-semibold text-gray-900 mb-6">Cart Items</h2>
+        <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 max-sm:p-5">
+          <h2 className="text-xl font-semibold text-gray-900 mb-6 max-sm:mb-4">Cart Items</h2>
           
           {cartItems.length === 0 ? (
             <div className="text-center py-12 border-2 border-dashed border-gray-200 rounded-xl">
@@ -517,7 +522,7 @@ export default function QuoteCart() {
                     type="button"
                     onClick={() => handleRemoveFromCart(item.id)}
                     aria-label={`Remove ${item.name}`}
-                    className="ml-4 p-2 text-gray-400 hover:text-red-600 rounded-full hover:bg-red-50 transition-colors"
+                    className="ml-4 p-2 max-sm:-mr-2 max-sm:-mt-2 max-sm:ml-1 max-sm:p-3 text-gray-400 hover:text-red-600 rounded-full hover:bg-red-50 transition-colors"
                   >
                     <TrashIcon className="h-5 w-5" />
                   </button>
@@ -527,7 +532,7 @@ export default function QuoteCart() {
               <div className="mt-8 flex justify-end border-t border-gray-100 pt-6">
                 <button
                   onClick={handleSubmit}
-                  className="px-8 py-3 bg-green-600 text-white font-medium rounded-lg hover:bg-green-700 transition-colors"
+                  className="px-8 py-3 max-sm:w-full bg-green-600 text-white font-medium rounded-lg hover:bg-green-700 transition-colors"
                   disabled={loading}
                 >
                   {loading ? 'Requesting...' : 'Request Quote'}

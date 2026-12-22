@@ -287,7 +287,7 @@ export default function Products() {
       <Navbar />
       {/* Product Showcase Section */}
       <div className="bg-white py-8 pb-16">
-        <div className="w-full px-8 overflow-visible">
+        <div className="w-full px-8 max-sm:px-4 overflow-visible">
           <div className="mx-auto max-w-full rounded-3xl ring-1 ring-gray-200 shadow-[0_0_30px_-3px_rgba(0,0,0,0.15)] hover:shadow-[0_0_40px_-3px_rgba(0,0,0,0.2)] transition-shadow duration-300 lg:mx-0 lg:flex lg:max-w-none bg-white isolate">
             <div className="p-6 sm:p-8 lg:flex-auto">
               <h3 className="text-2xl font-bold tracking-tight text-gray-900">Our Product Range</h3>
@@ -299,7 +299,7 @@ export default function Products() {
                 <h4 className="flex-none text-sm font-semibold leading-6 text-[#2e7d32]">Featured Products</h4>
                 <div className="h-px flex-auto bg-gray-100" />
               </div>
-              <ul role="list" className="mt-6 grid grid-cols-1 gap-4 text-sm leading-6 text-gray-600 sm:grid-cols-2 lg:grid-cols-3 sm:gap-6">
+              <ul role="list" className="mt-6 grid grid-cols-1 gap-4 max-sm:gap-2 text-sm leading-6 text-gray-600 sm:grid-cols-2 lg:grid-cols-3 sm:gap-6">
                 {featuredProducts.map((product) => (
                   <li key={product} className="flex gap-x-3">
                     <CheckCircleIcon className="h-6 w-5 flex-none text-[#2e7d32]" aria-hidden="true" />
@@ -336,12 +336,12 @@ export default function Products() {
         </div>
 
         {/* Products Grid Section */}
-        <div className="w-full px-8">
-          <div className="mx-auto mt-8 max-w-7xl grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="w-full px-8 max-sm:px-4">
+          <div className="mx-auto mt-8 max-w-7xl grid grid-cols-1 gap-8 max-sm:grid-cols-2 max-sm:gap-4 md:grid-cols-2 lg:grid-cols-3">
             {products.map((product) => (
               <article
                 key={product.name}
-                className="relative p-8 bg-white rounded-2xl shadow-sm ring-1 ring-gray-200 transition-all duration-300 hover:shadow-xl hover:-translate-y-2 hover:ring-[#2e7d32] flex flex-col h-full"
+                className="relative p-8 max-sm:p-3 bg-white rounded-2xl shadow-sm ring-1 ring-gray-200 transition-all duration-300 hover:shadow-xl hover:-translate-y-2 hover:ring-[#2e7d32] flex flex-col h-full"
               >
                 <div className="relative w-full">
                   <Image
@@ -349,18 +349,19 @@ export default function Products() {
                     alt={product.name}
                     width={640}
                     height={360}
-                    className="h-64 w-full object-cover rounded-2xl"
+                    sizes="(max-width: 639px) 50vw, (max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                    className="h-64 max-sm:h-32 w-full object-cover rounded-2xl"
                   />
                   <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-gray-900/10" />
                 </div>
                 <div className="relative">
-                  <h3 className="mt-3 text-lg font-semibold leading-6 text-gray-900">
+                  <h3 className="mt-3 text-lg max-sm:text-base max-sm:leading-5 font-semibold leading-6 text-gray-900">
                     {product.name}
                   </h3>
-                  <p className="mt-5 text-sm leading-6 text-gray-600">{product.description}</p>
+                  <p className="mt-5 max-sm:hidden text-sm leading-6 text-gray-600">{product.description}</p>
                 </div>
                 <div className="mt-auto">
-                  <div className="mt-4 flex flex-wrap gap-2">
+                  <div className="mt-4 flex flex-wrap gap-2 max-sm:hidden">
                     {product.categories.map((category) => (
                       <span
                         key={category}
@@ -372,7 +373,7 @@ export default function Products() {
                   </div>
                   <Link
                     href={product.href}
-                    className="mt-6 block w-full rounded-md bg-[#2e7d32] px-3 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-[#256325] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2e7d32]"
+                    className="mt-6 max-sm:mt-3 block w-full rounded-md bg-[#2e7d32] px-3 py-2 max-sm:px-2 max-sm:py-2.5 max-sm:after:absolute max-sm:after:inset-0 text-center text-sm font-semibold text-white shadow-sm hover:bg-[#256325] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2e7d32]"
                   >
                     View Details
                   </Link>

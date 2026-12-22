@@ -53,17 +53,17 @@ import { memo } from 'react'
 
 function Testimonials() {
   return (
-    <section className="py-12 bg-green-50">
+    <section className="py-12 max-sm:py-10 bg-green-50">
       <div className="w-full px-4">
         <div className="mx-auto max-w-7xl text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-gray-900 mb-8">What Our Clients Say</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <h2 className="text-3xl font-bold tracking-tight text-gray-900 mb-8 max-sm:mb-5 max-sm:text-2xl">What Our Clients Say</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-sm:-mx-4 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:px-4 max-sm:py-1">
             {testimonials.map((t) => (
-              <div key={t.name} className="relative p-5 bg-white rounded-xl shadow-sm ring-1 ring-gray-200 flex flex-col items-center transition transform hover:scale-105 hover:shadow-lg duration-200 h-full">
+              <div key={t.name} className="relative p-5 bg-white rounded-xl shadow-sm ring-1 ring-gray-200 flex flex-col items-center transition transform hover:scale-105 hover:shadow-lg duration-200 h-full max-sm:h-auto max-sm:w-[82%] max-sm:flex-none max-sm:snap-center">
                 <div className="h-12 w-12 rounded-full bg-[#2e7d32]/10 flex items-center justify-center mb-3">
                   <span className="text-2xl font-bold text-[#2e7d32]">{t.name[0]}</span>
                 </div>
-                <blockquote className="text-gray-700 italic mb-4 text-sm line-clamp-4">"{t.feedback}"</blockquote>
+                <blockquote className="text-gray-700 italic mb-4 text-sm line-clamp-4 max-sm:line-clamp-none">"{t.feedback}"</blockquote>
                 <div className="mt-auto text-center">
                   <div className="text-sm font-semibold text-gray-900">{t.name}</div>
                   <div className="text-xs text-gray-500">{t.role}</div>
