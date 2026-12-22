@@ -9,10 +9,10 @@ test('every product page links to the quotation page for each of its types', asy
       (m) => new URL(m[1].replace(/&amp;/g, '&'), 'http://localhost').searchParams,
     );
     expect(links.map((l) => l.get('product')), product.slug).toEqual(
-      // The page's own button, one for each type, and the bar at the bottom of a phone.
-      Array(product.types.length + 2).fill(product.slug),
+      // The buttons at the top and the end of the page, one for each type, and the phone bar.
+      Array(product.types.length + 3).fill(product.slug),
     );
-    expect(links.map((l) => l.get('type')), product.slug).toEqual([null, ...product.types.map((t) => t.name), null]);
+    expect(links.map((l) => l.get('type')), product.slug).toEqual([null, ...product.types.map((t) => t.name), null, null]);
   }
 });
 
@@ -45,7 +45,7 @@ test('Get Quote on a type puts it in the list and sends the edited quantity', as
 
 test('the main Get Quote button selects the product and leaves the type open', async ({ page }) => {
   await page.goto('/products/pond-liners');
-  await page.getByRole('link', { name: 'Get quote for Pond Liners', exact: true }).click();
+  await page.getByRole('link', { name: 'Get quote for Pond Liners', exact: true }).first().click();
   await expect(page.getByText('Pond Liners is selected.')).toBeVisible();
   await page.locator('#quote-type').selectOption('HDPE Liners');
   await page.getByRole('button', { name: 'Add to List' }).click();

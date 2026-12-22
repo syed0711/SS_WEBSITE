@@ -17,7 +17,7 @@ test('the quotation list matches the product pages', async ({ page }) => {
     const onPage = names.filter((n) => product.types.some((t) => t.name === n));
     expect(onPage, product.slug).toEqual(product.types.map((t) => t.name));
     for (const { description } of product.types) {
-      if (description) await expect(page.getByText(description, { exact: true })).toBeVisible();
+      await expect(page.getByText(description, { exact: true })).toBeVisible();
     }
   }
 });

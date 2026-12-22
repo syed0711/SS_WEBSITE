@@ -15,6 +15,7 @@ const pages = [
   '/terms',
   '/services/polyhouse-construction',
   '/products/shade-nets',
+  '/products/hydroponics-accessories',
 ];
 
 for (const url of pages) {
