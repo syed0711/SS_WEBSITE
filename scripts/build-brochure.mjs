@@ -54,7 +54,12 @@ const reasons = [
   ['Timely Delivery', 'Reliable logistics ensuring your products reach on time, every time.'],
   ['Installation Support', 'Complete setup and installation assistance for all our products.'],
 ]
-const services = [...read('src/app/services/page.tsx').matchAll(new RegExp(`\\n    name:\\s*${STR}`, 'g'))].map((m) => unquote(m[1]))
+// Services shown on the services page; entries marked `listed: false` are left out.
+const services = read('src/data/services.ts')
+  .split(/\n  \{\n/)
+  .slice(1)
+  .filter((block) => !/\n    listed:\s*false/.test(block))
+  .map((block) => unquote(block.match(new RegExp(`^    name:\\s*${STR}`))[1]))
 
 const html = `<!doctype html><meta charset="utf-8"><title>S & S Agencies - Product Brochure</title><style>
 @page{size:A4;margin:0}
