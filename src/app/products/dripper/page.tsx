@@ -1,4 +1,5 @@
 import Navbar from '@/components/layout/Navbar'
+import GetQuoteButton from '@/components/GetQuoteButton'
 import Link from 'next/link'
 import Image from 'next/image'
 
@@ -31,10 +32,11 @@ export default function DripperPage() {
             <p className="mt-2 text-lg leading-8 text-gray-600">
               Precision drip irrigation systems for efficient water delivery
             </p>
+            <GetQuoteButton product="dripper" productName="Dripper" />
           </div>
           <div className="mx-auto mt-8 max-w-2xl grid grid-cols-1 gap-y-6 lg:max-w-4xl lg:grid-cols-2 gap-x-8">
             {dripperTypes.map((type) => (
-              <div key={type.name} className="rounded-xl bg-white p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+              <div key={type.name} className="flex flex-col rounded-xl bg-white p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
                 <div className="w-full h-48 rounded-lg overflow-hidden mb-4">
                   <Image
                     src={type.image}
@@ -45,7 +47,8 @@ export default function DripperPage() {
                   />
                 </div>
                 <h3 className="text-lg font-semibold text-[#2e7d32] mb-2">{type.name}</h3>
-                <p className="text-sm text-gray-600">{type.description}</p>
+                <p className="mb-4 text-sm text-gray-600">{type.description}</p>
+                <GetQuoteButton product="dripper" productName="Dripper" type={type.name} />
               </div>
             ))}
           </div>

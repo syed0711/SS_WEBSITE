@@ -11,11 +11,6 @@ const posts = [
     date: 'Mar 16, 2024',
     datetime: '2024-03-16',
     category: { title: 'Technology', href: '#' },
-    author: {
-      name: 'Dr. Rajesh Kumar',
-      role: 'Agricultural Scientist',
-      href: '#',
-    },
   },
   {
     id: 2,
@@ -26,11 +21,6 @@ const posts = [
     date: 'Mar 10, 2024',
     datetime: '2024-03-10',
     category: { title: 'Products', href: '#' },
-    author: {
-      name: 'Priya Sharma',
-      role: 'Product Specialist',
-      href: '#',
-    },
   },
   {
     id: 3,
@@ -41,11 +31,6 @@ const posts = [
     date: 'Mar 5, 2024',
     datetime: '2024-03-05',
     category: { title: 'Innovation', href: '#' },
-    author: {
-      name: 'Amit Patel',
-      role: 'Hydroponics Expert',
-      href: '#',
-    },
   },
   {
     id: 4,
@@ -56,11 +41,6 @@ const posts = [
     date: 'Feb 28, 2024',
     datetime: '2024-02-28',
     category: { title: 'Technology', href: '#' },
-    author: {
-      name: 'Suresh Reddy',
-      role: 'Automation Specialist',
-      href: '#',
-    },
   },
 ]
 
@@ -104,18 +84,7 @@ export default function Blog() {
                     </h3>
                     <p className="mt-5 line-clamp-3 text-sm leading-6 text-gray-600">{post.description}</p>
                   </div>
-                  <div className="relative mt-8 flex items-center gap-x-4">
-                    <div className="h-10 w-10 rounded-full bg-gray-100" />
-                    <div className="text-sm leading-6">
-                      <p className="font-semibold text-gray-900">
-                        <Link href={post.author.href}>
-                          <span className="absolute inset-0" />
-                          {post.author.name}
-                        </Link>
-                      </p>
-                      <p className="text-gray-600">{post.author.role}</p>
-                    </div>
-                  </div>
+                  <p className="mt-6 text-sm font-semibold leading-6 text-gray-900">S & S AGENCIES</p>
                 </div>
               </article>
             ))}

@@ -15,6 +15,17 @@ const field = (block, key) => {
   return m ? unquote(m[1]) : ''
 }
 
+// Specs live with the quotation list, by product and type name.
+const catalogue = Object.fromEntries(
+  read('src/data/products.ts')
+    .split(/\n    slug: /)
+    .slice(1)
+    .map((block) => [
+      unquote(block.match(new RegExp(`^${STR}`))[1]),
+      Object.fromEntries([...block.matchAll(/^      \{ name: .*$/gm)].map(([line]) => [field(line, 'name'), field(line, 'specs')])),
+    ]),
+)
+
 const listing = read('src/app/products/page.tsx')
 const products = listing
   .slice(listing.indexOf('const products'), listing.indexOf('const featuredProducts'))
@@ -23,7 +34,7 @@ const products = listing
   .map((block) => {
     const slug = field(block, 'href').split('/').pop()
     const types = [...read(`src/app/products/${slug}/page.tsx`).matchAll(/\{[^{}]*\bimage:[^{}]*\}/g)]
-      .map(([b]) => ({ name: field(b, 'name'), image: field(b, 'image'), text: field(b, 'description') }))
+      .map(([b]) => ({ name: field(b, 'name'), image: field(b, 'image'), text: field(b, 'description'), specs: catalogue[slug]?.[field(b, 'name')] }))
       .filter((t) => t.name && t.image)
     if (types.length < 3) throw new Error(`${slug}: expected at least 3 photos, found ${types.length}`)
     return { slug, name: field(block, 'name'), text: field(block, 'description'), image: field(block, 'image'), types }
@@ -83,6 +94,7 @@ main{padding:7mm 12mm 5mm;flex:1;display:flex;flex-direction:column;gap:5mm}
 .type img{width:100%;height:42mm;object-fit:cover;border-radius:2.5mm}
 .type h3{font-size:9.4pt;color:#2e7d32;font-weight:600;letter-spacing:0;margin:2mm 0 .6mm}
 .type p{font-size:7.8pt;line-height:1.35}
+.type .specs{color:#111827;font-weight:600;margin-top:.6mm}
 .cover{background:linear-gradient(135deg,#eafff3,#f8fff6 50%,#fffbe6);padding:18mm 16mm}
 .cover .brand{font-size:19pt}.cover .brand img{width:17mm;height:17mm}
 .pill{display:inline-block;border-radius:99px;padding:1.4mm 4.5mm;font-weight:600;font-size:10pt}
@@ -127,7 +139,7 @@ main{padding:7mm 12mm 5mm;flex:1;display:flex;flex-direction:column;gap:5mm}
   <div class="index">${products.map((p, i) => `<a href="#${p.slug}">${img(p.image, 330)}<span>${esc(p.name)} <i>p.${pageOf(i)}</i></span></a>`).join('')}</div>
   <div class="why">${reasons.map(([h, t]) => `<div>${check}<h3>${h}</h3><p>${t}</p></div>`).join('')}</div>
 </main>${footer(2)}</section>
-${pages.map((group, n) => `<section class="page">${header}<main>${group.map((p) => `<article class="card" id="${p.slug}"><h2>${esc(p.name)}</h2><p>${esc(p.text)}</p><div class="types">${p.types.map((t) => `<div class="type">${img(t.image, 640)}<h3>${esc(t.name)}</h3><p>${esc(t.text)}</p></div>`).join('')}</div></article>`).join('')}</main>${footer(FIRST + n)}</section>`).join('')}
+${pages.map((group, n) => `<section class="page">${header}<main>${group.map((p) => `<article class="card" id="${p.slug}"><h2>${esc(p.name)}</h2><p>${esc(p.text)}</p><div class="types">${p.types.map((t) => `<div class="type">${img(t.image, 640)}<h3>${esc(t.name)}</h3><p>${esc(t.text)}</p>${t.specs ? `<p class="specs">${esc(t.specs)}</p>` : ''}</div>`).join('')}</div></article>`).join('')}</main>${footer(FIRST + n)}</section>`).join('')}
 <section class="page back">${header}<main>
   ${img('/images/IMG-20210413-WA0019.jpg', 1500, 'wide')}
   <div class="panel"><h2>Get a quotation</h2><p>Tell us the product, size and quantity you need, and we will send you a quotation.</p>

@@ -1,5 +1,6 @@
 import Navbar from '@/components/layout/Navbar'
 import Hero from '@/components/home/Hero'
+import ClientLogos from '@/components/ClientLogos'
 import dynamic from 'next/dynamic'
 
 const WhyChooseUs = dynamic(() => import('@/components/home/WhyChooseUs'), {
@@ -15,6 +16,7 @@ export default function Home() {
     <main>
       <Navbar />
       <Hero />
+      <ClientLogos />
       <WhyChooseUs />
       <Testimonials />
     </main>

@@ -1,4 +1,5 @@
 import Navbar from '@/components/layout/Navbar'
+import GetQuoteButton from '@/components/GetQuoteButton'
 import Image from 'next/image'
 
 const pondLinerTypes = [
@@ -18,6 +19,7 @@ export default function PondLinersPage() {
             <p className="mt-2 text-lg leading-8 text-gray-600">
               Durable pond liners for water storage and management
             </p>
+            <GetQuoteButton product="pond-liners" productName="Pond Liners" />
           </div>
           <div className="mx-auto mt-8 max-w-2xl grid grid-cols-1 gap-y-6 lg:max-w-4xl lg:grid-cols-2 gap-x-8">
             {pondLinerTypes.map((type) => (
@@ -31,7 +33,8 @@ export default function PondLinersPage() {
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <span className="text-lg font-semibold text-[#2e7d32]">{type.name}</span>
+                <span className="mb-4 text-lg font-semibold text-[#2e7d32]">{type.name}</span>
+                <GetQuoteButton product="pond-liners" productName="Pond Liners" type={type.name} />
               </div>
             ))}
           </div>

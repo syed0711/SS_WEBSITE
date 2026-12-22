@@ -1,4 +1,5 @@
 import Navbar from '@/components/layout/Navbar'
+import ClientLogos from '@/components/ClientLogos'
 import Image from 'next/image'
 
 const stats = [
@@ -115,8 +116,10 @@ export default function About() {
           </div>
         </div>
 
+        <ClientLogos />
+
         {/* Values section */}
-        <div className="mx-auto mt-8 max-w-7xl px-8 max-sm:px-6 py-10 lg:px-10 lg:py-12 bg-white rounded-xl shadow-none hover:shadow-[0_0_40px_rgba(0,0,0,0.15)] transition-shadow duration-300">
+        <div className="mx-auto max-w-7xl px-8 max-sm:px-6 py-10 lg:px-10 lg:py-12 bg-white rounded-xl shadow-none hover:shadow-[0_0_40px_rgba(0,0,0,0.15)] transition-shadow duration-300">
           <div className="mx-auto max-w-2xl lg:mx-0">
             <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Our values</h2>
             <p className="mt-6 text-lg leading-8 text-gray-600">
