@@ -2,6 +2,8 @@
 import Navbar from '@/components/layout/Navbar'
 import { BuildingOffice2Icon, EnvelopeIcon, PhoneIcon, MapPinIcon } from '@heroicons/react/24/outline'
 import { useState } from 'react'
+import WhatsAppIcon from '@/components/WhatsAppIcon'
+import { whatsappLink } from '@/lib/whatsapp'
 
 export default function Contact() {
   const [form, setForm] = useState({
@@ -103,6 +105,17 @@ export default function Contact() {
                   <dd>
                     <a className="hover:text-[#2e7d32] max-sm:-my-2 max-sm:inline-block max-sm:py-2" href="tel:+919943377225">
                       +91 99433 77225
+                    </a>
+                  </dd>
+                </div>
+                <div className="flex gap-x-4">
+                  <dt className="flex-none">
+                    <span className="sr-only">WhatsApp</span>
+                    <WhatsAppIcon className="h-7 w-6 p-0.5 text-gray-400" />
+                  </dt>
+                  <dd>
+                    <a className="hover:text-[#2e7d32] max-sm:-my-2 max-sm:inline-block max-sm:py-2" href={whatsappLink} target="_blank" rel="noopener noreferrer">
+                      Chat on WhatsApp
                     </a>
                   </dd>
                 </div>

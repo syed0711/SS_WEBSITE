@@ -317,7 +317,7 @@ export default function Products() {
                     <span className="text-sm font-semibold leading-6 tracking-wide text-gray-600">premium products</span>
                   </p>
                   <p className="mt-4 text-sm leading-6 text-gray-600 px-2">
-                    Download our comprehensive product brochure with detailed specifications and pricing
+                    Download our comprehensive product brochure with technical specifications and product details
                   </p>
                   <button
                     onClick={handleDownloadBrochure}
@@ -327,7 +327,7 @@ export default function Products() {
                     Download Brochure
                   </button>
                   <p className="mt-4 text-xs leading-5 text-gray-500">
-                    Complete catalog • Technical specs • Pricing details
+                    Complete catalog • Technical specs • Product details
                   </p>
                 </div>
               </div>

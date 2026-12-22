@@ -1,4 +1,5 @@
 import Navbar from '@/components/layout/Navbar'
+import GetQuoteButton from '@/components/GetQuoteButton'
 import Link from 'next/link'
 import Image from 'next/image'
 
@@ -31,10 +32,11 @@ export default function HdpeGrowBagsPage() {
             <p className="mt-2 text-lg leading-8 text-gray-600">
               Durable HDPE grow bags for container gardening and nursery applications
             </p>
+            <GetQuoteButton product="hdpe-grow-bags" productName="HDPE Grow Bags" />
           </div>
           <div className="mx-auto mt-8 max-w-2xl grid grid-cols-1 gap-y-6 lg:max-w-4xl lg:grid-cols-2 gap-x-8">
             {hdpeGrowBagTypes.map((type) => (
-              <div key={type.name} className="rounded-xl bg-white p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+              <div key={type.name} className="flex flex-col rounded-xl bg-white p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
                 <div className="w-full h-48 rounded-lg overflow-hidden mb-4">
                   <Image
                     src={type.image}
@@ -45,7 +47,8 @@ export default function HdpeGrowBagsPage() {
                   />
                 </div>
                 <h3 className="text-lg font-semibold text-[#2e7d32] mb-2">{type.name}</h3>
-                <p className="text-sm text-gray-600">{type.description}</p>
+                <p className="mb-4 text-sm text-gray-600">{type.description}</p>
+                <GetQuoteButton product="hdpe-grow-bags" productName="HDPE Grow Bags" type={type.name} />
               </div>
             ))}
           </div>
