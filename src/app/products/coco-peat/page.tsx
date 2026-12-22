@@ -5,17 +5,17 @@ import Image from 'next/image'
 const cocoPeatTypes = [
   {
     name: 'Standard Block',
-    image: '/products/coco-peat/main.png',
+    image: '/products/coco-peat/1.jpg',
     description: 'Compressed coco peat blocks for easy storage and use'
   },
   {
     name: 'Expanded Form',
-    image: '/products/coco-peat/main.png',
+    image: '/products/coco-peat/2.jpg',
     description: 'Ready-to-use expanded coco peat for immediate application'
   },
   {
     name: 'Premium Quality',
-    image: '/products/coco-peat/main.png',
+    image: '/products/coco-peat/3.jpg',
     description: 'Premium quality coco peat with low EC and optimum pH'
   },
 ]

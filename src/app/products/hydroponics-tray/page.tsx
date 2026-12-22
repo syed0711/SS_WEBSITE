@@ -5,17 +5,17 @@ import Image from 'next/image'
 const hydroponicsTrayTypes = [
   {
     name: 'Small Size',
-    image: '/products/hydroponics-tray/main.png',
+    image: '/products/hydroponics-tray/1.jpg',
     description: 'Compact trays suitable for small-scale hydroponic setups'
   },
   {
     name: 'Medium Size',
-    image: '/products/hydroponics-tray/main.png',
+    image: '/products/hydroponics-tray/2.jpg',
     description: 'Medium-sized trays for standard hydroponic growing systems'
   },
   {
     name: 'Large Size',
-    image: '/products/hydroponics-tray/main.png',
+    image: '/products/hydroponics-tray/3.jpg',
     description: 'Large capacity trays for commercial hydroponic operations'
   },
 ]

@@ -5,17 +5,17 @@ import Image from 'next/image'
 const antiHailNetTypes = [
   {
     name: 'Standard Mesh',
-    image: '/products/anti-hail-net/main.png',
+    image: '/products/anti-hail-net/1.jpg',
     description: 'Standard mesh nets for basic hail protection'
   },
   {
     name: 'Heavy Duty',
-    image: '/products/anti-hail-net/main.png',
+    image: '/products/anti-hail-net/2.jpg',
     description: 'Heavy-duty nets for enhanced protection against severe hail'
   },
   {
     name: 'Premium Grade',
-    image: '/products/anti-hail-net/main.png',
+    image: '/products/anti-hail-net/3.jpg',
     description: 'Premium quality nets with superior strength and UV resistance'
   },
 ]

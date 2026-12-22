@@ -5,17 +5,17 @@ import Image from 'next/image'
 const dripperTypes = [
   {
     name: 'Inline Dripper',
-    image: '/products/dripper/main.png',
+    image: '/products/dripper/1.jpg',
     description: 'Inline drippers for uniform water distribution in drip lines'
   },
   {
     name: 'Adjustable Dripper',
-    image: '/products/dripper/main.png',
+    image: '/products/dripper/2.jpg',
     description: 'Adjustable flow drippers for customized irrigation control'
   },
   {
     name: 'Pressure Compensating',
-    image: '/products/dripper/main.png',
+    image: '/products/dripper/3.jpg',
     description: 'Pressure compensating drippers for consistent flow across terrain'
   },
 ]

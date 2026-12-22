@@ -5,17 +5,17 @@ import Image from 'next/image'
 const cropSupportNetTypes = [
   {
     name: 'Climbing Support',
-    image: '/products/crop-supporting-net/main.png',
+    image: '/products/crop-supporting-net/1.jpg',
     description: 'Vertical support nets for climbing plants like beans and peas'
   },
   {
     name: 'Fruit Support',
-    image: '/products/crop-supporting-net/main.png',
+    image: '/products/crop-supporting-net/2.jpg',
     description: 'Heavy-duty nets to support weight of melons and large fruits'
   },
   {
     name: 'Vine Training',
-    image: '/products/crop-supporting-net/main.png',
+    image: '/products/crop-supporting-net/3.jpg',
     description: 'Training nets for grape vines and other climbing crops'
   },
 ]

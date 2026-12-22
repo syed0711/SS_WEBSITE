@@ -1,10 +1,11 @@
 import Navbar from '@/components/layout/Navbar'
+import Image from 'next/image'
 
 const accessories = [
-  'Clips',
-  'Springs',
-  'Profiles',
-  'Fasteners',
+  { name: 'Clips', image: '/products/greenhouse-accessories/1.jpg' },
+  { name: 'Springs', image: '/products/greenhouse-accessories/2.jpg' },
+  { name: 'Profiles', image: '/products/greenhouse-accessories/3.jpg' },
+  { name: 'Fasteners', image: '/products/greenhouse-accessories/4.jpg' },
 ]
 
 export default function GreenhouseAccessoriesPage() {
@@ -21,9 +22,17 @@ export default function GreenhouseAccessoriesPage() {
           </div>
           <div className="mx-auto mt-8 max-w-2xl grid grid-cols-1 gap-y-6 lg:max-w-4xl lg:grid-cols-2 gap-x-8">
             {accessories.map((item) => (
-              <div key={item} className="rounded-xl bg-[#2e7d32]/10 p-6 flex flex-col items-center">
-                <span className="text-lg font-semibold text-[#2e7d32]">{item}</span>
-                {/* Add more details or images for each accessory if available */}
+              <div key={item.name} className="rounded-xl bg-[#2e7d32]/10 p-6 flex flex-col items-center">
+                <div className="w-full h-48 rounded-lg overflow-hidden mb-4">
+                  <Image
+                    src={item.image}
+                    alt={item.name}
+                    width={400}
+                    height={300}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <span className="text-lg font-semibold text-[#2e7d32]">{item.name}</span>
               </div>
             ))}
           </div>

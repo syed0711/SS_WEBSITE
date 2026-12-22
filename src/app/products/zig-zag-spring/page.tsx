@@ -5,17 +5,17 @@ import Image from 'next/image'
 const zigZagSpringTypes = [
   {
     name: 'Standard Spring',
-    image: '/products/zig-zag-spring/main.png',
+    image: '/products/zig-zag-spring/1.jpg',
     description: 'Standard zig-zag springs for regular shade net installation'
   },
   {
     name: 'Heavy Duty Spring',
-    image: '/products/zig-zag-spring/main.png',
+    image: '/products/zig-zag-spring/2.jpg',
     description: 'Heavy-duty springs for high-tension applications'
   },
   {
     name: 'Galvanized Spring',
-    image: '/products/zig-zag-spring/main.png',
+    image: '/products/zig-zag-spring/3.jpg',
     description: 'Corrosion-resistant galvanized springs for long-term use'
   },
 ]

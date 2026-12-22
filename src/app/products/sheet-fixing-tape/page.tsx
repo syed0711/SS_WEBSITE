@@ -5,17 +5,17 @@ import Image from 'next/image'
 const sheetFixingTapeTypes = [
   {
     name: 'Standard Width',
-    image: '/products/sheet-fixing-tape/main.png',
+    image: '/products/sheet-fixing-tape/1.jpg',
     description: 'Standard width tapes for general sheet fixing applications'
   },
   {
     name: 'Heavy Duty',
-    image: '/products/sheet-fixing-tape/main.png',
+    image: '/products/sheet-fixing-tape/2.jpg',
     description: 'Heavy-duty tapes with strong adhesion for demanding conditions'
   },
   {
     name: 'Weather Resistant',
-    image: '/products/sheet-fixing-tape/main.png',
+    image: '/products/sheet-fixing-tape/3.jpg',
     description: 'Weather resistant tapes for all-season outdoor use'
   },
 ]

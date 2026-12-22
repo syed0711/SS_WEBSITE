@@ -5,17 +5,17 @@ import Image from 'next/image'
 const hdpeGrowBagTypes = [
   {
     name: 'Standard Type',
-    image: '/products/hdpe-grow-bags/main.png',
+    image: '/products/hdpe-grow-bags/1.jpg',
     description: 'Standard HDPE grow bags suitable for most container gardening needs'
   },
   {
     name: 'Heavy Duty',
-    image: '/products/hdpe-grow-bags/main.png',
+    image: '/products/hdpe-grow-bags/2.jpg',
     description: 'Reinforced heavy-duty bags for larger plants and extended use'
   },
   {
     name: 'UV Stabilized',
-    image: '/products/hdpe-grow-bags/main.png',
+    image: '/products/hdpe-grow-bags/3.jpg',
     description: 'UV-protected bags for outdoor use and long-term durability'
   },
 ]

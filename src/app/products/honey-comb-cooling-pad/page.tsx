@@ -10,12 +10,12 @@ const coolingPadTypes = [
   },
   {
     name: 'Premium Quality',
-    image: '/products/honey-comb-cooling-pad/main.jpg',
+    image: '/products/honey-comb-cooling-pad/2.jpg',
     description: 'Premium quality pads with enhanced cooling efficiency'
   },
   {
     name: 'Heavy Duty',
-    image: '/products/honey-comb-cooling-pad/main.jpg',
+    image: '/products/honey-comb-cooling-pad/3.jpg',
     description: 'Heavy-duty pads for intensive cooling requirements'
   },
 ]

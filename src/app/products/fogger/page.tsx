@@ -5,17 +5,17 @@ import Image from 'next/image'
 const foggerTypes = [
   {
     name: 'Low Pressure',
-    image: '/products/fogger/main.png',
+    image: '/products/fogger/1.jpg',
     description: 'Low pressure fogging systems ideal for small greenhouse applications'
   },
   {
     name: 'Medium Pressure',
-    image: '/products/fogger/main.png',
+    image: '/products/fogger/2.jpg',
     description: 'Medium pressure foggers for balanced humidity and cooling control'
   },
   {
     name: 'High Pressure',
-    image: '/products/fogger/main.png',
+    image: '/products/fogger/3.jpg',
     description: 'High pressure fogging systems for maximum cooling efficiency'
   },
 ]

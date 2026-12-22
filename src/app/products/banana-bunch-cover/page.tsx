@@ -5,17 +5,17 @@ import Image from 'next/image'
 const bananaCoverTypes = [
   {
     name: 'Blue Cover',
-    image: '/products/banana-bunch-cover/main.png',
+    image: '/products/banana-bunch-cover/1.jpg',
     description: 'Standard blue covers for banana bunch protection with UV resistance'
   },
   {
     name: 'White Cover',
-    image: '/products/banana-bunch-cover/main.png',
+    image: '/products/banana-bunch-cover/2.jpg',
     description: 'Reflective white covers that provide cooling effect for bananas'
   },
   {
     name: 'Perforated Cover',
-    image: '/products/banana-bunch-cover/main.png',
+    image: '/products/banana-bunch-cover/3.jpg',
     description: 'Breathable perforated covers allowing air circulation'
   },
 ]

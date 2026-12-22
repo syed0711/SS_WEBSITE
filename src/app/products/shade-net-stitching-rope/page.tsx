@@ -5,17 +5,17 @@ import Image from 'next/image'
 const stitchingRopeTypes = [
   {
     name: 'Standard Strength',
-    image: '/products/shade-net-stitching-rope/main.png',
+    image: '/products/shade-net-stitching-rope/1.jpg',
     description: 'Standard strength ropes for regular shade net stitching applications'
   },
   {
     name: 'Heavy Duty',
-    image: '/products/shade-net-stitching-rope/main.png',
+    image: '/products/shade-net-stitching-rope/2.jpg',
     description: 'Heavy-duty ropes for high-tension shade net installations'
   },
   {
     name: 'UV Resistant',
-    image: '/products/shade-net-stitching-rope/main.png',
+    image: '/products/shade-net-stitching-rope/3.jpg',
     description: 'UV resistant ropes for long-lasting outdoor performance'
   },
 ]

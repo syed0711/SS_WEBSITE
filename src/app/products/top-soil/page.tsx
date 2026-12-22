@@ -5,17 +5,17 @@ import Image from 'next/image'
 const topSoilTypes = [
   {
     name: 'Garden Grade',
-    image: '/products/top-soil/main.png',
+    image: '/products/top-soil/1.jpg',
     description: 'Garden grade topsoil ideal for home gardening and landscaping'
   },
   {
     name: 'Premium Mix',
-    image: '/products/top-soil/main.png',
+    image: '/products/top-soil/2.jpg',
     description: 'Premium topsoil blend enriched with organic matter'
   },
   {
     name: 'Organic Blend',
-    image: '/products/top-soil/main.png',
+    image: '/products/top-soil/3.jpg',
     description: 'Organic topsoil blend for chemical-free cultivation'
   },
 ]

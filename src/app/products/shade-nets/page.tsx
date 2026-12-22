@@ -10,17 +10,17 @@ const shadeNetTypes = [
   },
   {
     name: '50% Shade',
-    image: '/products/shade-nets/main.png',
+    image: '/products/shade-nets/2.jpg',
     description: 'Balanced protection for most agricultural applications'
   },
   {
     name: '75% Shade',
-    image: '/products/shade-nets/main.png',
+    image: '/products/shade-nets/3.jpg',
     description: 'High protection for sensitive crops and extreme climates'
   },
   {
     name: '90% Shade',
-    image: '/products/shade-nets/main.png',
+    image: '/products/shade-nets/4.jpg',
     description: 'Maximum protection for very sensitive plants and storage'
   },
 ]

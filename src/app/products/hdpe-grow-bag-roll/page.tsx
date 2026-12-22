@@ -5,17 +5,17 @@ import Image from 'next/image'
 const hdpeRollTypes = [
   {
     name: 'Standard Width',
-    image: '/products/hdpe-grow-bag-roll/main.png',
+    image: '/products/hdpe-grow-bag-roll/1.jpg',
     description: 'Standard width HDPE rolls for general-purpose applications'
   },
   {
     name: 'Medium Thickness',
-    image: '/products/hdpe-grow-bag-roll/main.png',
+    image: '/products/hdpe-grow-bag-roll/2.jpg',
     description: 'Medium thickness rolls balancing strength and flexibility'
   },
   {
     name: 'Heavy Gauge',
-    image: '/products/hdpe-grow-bag-roll/main.png',
+    image: '/products/hdpe-grow-bag-roll/3.jpg',
     description: 'Heavy gauge rolls for maximum durability and strength'
   },
 ]
