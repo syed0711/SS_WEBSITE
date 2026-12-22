@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { serviceContent } from '../src/data/serviceContent';
 import { allServices, relatedProducts, services } from '../src/data/services';
 
 test.describe('Services Page', () => {
@@ -29,6 +30,19 @@ test.describe('Service detail pages', () => {
       await expect(page).toHaveTitle(`${service.name} | S & S AGENCIES`);
       await expect(page.getByRole('heading', { level: 1, name: service.name, exact: true })).toBeVisible();
 
+      const content = serviceContent[service.slug];
+      expect(content.work.map((w) => w.title)).toEqual(service.features);
+      for (const { slug, reason } of content.related) {
+        expect(slug).not.toBe(service.slug);
+        const card = page.getByRole('link').filter({ hasText: reason });
+        await expect(card).toHaveAttribute('href', `/services/${slug}`);
+        await expect(card.getByRole('heading')).toHaveText(allServices.find((s) => s.slug === slug)!.name);
+      }
+      const { question, answer } = content.faqs[0];
+      await expect(page.getByText(answer)).toBeHidden();
+      await page.getByText(question).click();
+      await expect(page.getByText(answer)).toBeVisible();
+
       const second = service.photos[1];
       await page.getByRole('button', { name: `Show photo: ${second.caption}` }).click();
       await expect(page.getByRole('img', { name: `${service.name}: ${second.caption}` })).toBeVisible();
@@ -55,7 +69,7 @@ test.describe('Consultation form', () => {
     });
 
     await page.goto('/services/solar-dryer');
-    await page.getByRole('button', { name: 'Book a Consultation' }).click();
+    await page.getByRole('button', { name: 'Book a Consultation' }).first().click();
     const dialog = page.getByRole('dialog', { name: 'Book a Consultation' });
     await expect(dialog.getByLabel('Service')).toHaveValue('Solar Dryer');
 
@@ -77,7 +91,7 @@ test.describe('Consultation form', () => {
     await page.route('**/api/send-email', (route) => route.fulfill({ status: 500, json: { success: false } }));
 
     await page.goto('/services');
-    await page.getByRole('button', { name: 'Book a Consultation' }).click();
+    await page.getByRole('button', { name: 'Book a Consultation' }).first().click();
     const dialog = page.getByRole('dialog');
     await expect(dialog.getByLabel('Service').locator('option')).toHaveCount(allServices.length + 1);
 
@@ -94,7 +108,7 @@ test.describe('Consultation form', () => {
   test('can be scrolled to the submit button on a phone and closed with Escape', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 });
     await page.goto('/services');
-    await page.getByRole('button', { name: 'Book a Consultation' }).click();
+    await page.getByRole('button', { name: 'Book a Consultation' }).first().click();
     const dialog = page.getByRole('dialog');
 
     await expect(dialog.getByRole('button', { name: 'Close' })).toBeInViewport();
