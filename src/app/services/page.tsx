@@ -16,7 +16,7 @@ export default function Services() {
       <Navbar />
       <ConsultationModal open={modalOpen} onClose={() => setModalOpen(false)} />
       <div className="bg-white py-8">
-        <div className="w-full px-8 overflow-visible">
+        <div className="w-full px-8 max-sm:px-4 overflow-visible">
           <div className="mx-auto max-w-full rounded-3xl ring-1 ring-gray-200 shadow-[0_0_30px_-3px_rgba(0,0,0,0.15)] hover:shadow-[0_0_40px_-3px_rgba(0,0,0,0.2)] transition-shadow duration-300 lg:mx-0 lg:flex lg:max-w-none bg-white isolate">
             <div className="p-6 sm:p-8 lg:flex-auto">
               <h3 className="text-2xl font-bold tracking-tight text-gray-900">Professional Services</h3>
@@ -28,11 +28,11 @@ export default function Services() {
                 <h4 className="flex-none text-sm font-semibold leading-6 text-[#2e7d32]">What's included</h4>
                 <div className="h-px flex-auto bg-gray-100" />
               </div>
-              <ul role="list" className="mt-6 grid grid-cols-1 gap-4 text-sm leading-6 text-gray-600 sm:grid-cols-2 lg:grid-cols-3 sm:gap-6">
+              <ul role="list" className="mt-6 grid grid-cols-1 gap-4 max-sm:gap-0 text-sm leading-6 text-gray-600 sm:grid-cols-2 lg:grid-cols-3 sm:gap-6">
                 {services.map((service) => (
-                  <li key={service.slug} className="flex gap-x-3">
+                  <li key={service.slug} className="flex gap-x-3 max-sm:items-center">
                     <CheckCircleIcon className="h-6 w-5 flex-none text-[#2e7d32]" aria-hidden="true" />
-                    <Link href={`/services/${service.slug}`} className="hover:text-[#2e7d32]">
+                    <Link href={`/services/${service.slug}`} className="hover:text-[#2e7d32] max-sm:flex-1 max-sm:py-2.5">
                       {service.name}
                     </Link>
                   </li>
@@ -64,22 +64,23 @@ export default function Services() {
             </div>
           </div>
           <div className="mx-auto mt-8 max-w-7xl">
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-8 max-sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
               {services.map((service) => (
-                <div key={service.slug} className="relative p-8 bg-white rounded-2xl shadow-sm ring-1 ring-gray-200 transition-all duration-300 hover:shadow-xl hover:-translate-y-2 hover:ring-[#2e7d32] flex flex-col h-full">
+                <div key={service.slug} className="relative p-8 max-sm:p-4 bg-white rounded-2xl shadow-sm ring-1 ring-gray-200 transition-all duration-300 hover:shadow-xl hover:-translate-y-2 hover:ring-[#2e7d32] flex flex-col h-full">
                   <div className="relative w-full">
                     <Image
                       src={service.photos[0].src}
                       alt={`${service.name}: ${service.photos[0].caption}`}
                       width={640}
                       height={360}
-                      className="h-64 w-full object-cover rounded-2xl"
+                      sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                      className="h-64 max-sm:h-48 w-full object-cover rounded-2xl"
                     />
                     <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-gray-900/10" />
                   </div>
-                  <h3 className="mt-6 text-xl font-semibold text-gray-900">{service.name}</h3>
-                  <p className="mt-4 text-sm text-gray-600">{service.description}</p>
-                  <ul role="list" className="mt-6 space-y-4">
+                  <h3 className="mt-6 max-sm:mt-4 text-xl font-semibold text-gray-900">{service.name}</h3>
+                  <p className="mt-4 max-sm:mt-2 text-sm text-gray-600">{service.description}</p>
+                  <ul role="list" className="mt-6 space-y-4 max-sm:mt-3 max-sm:space-y-1.5">
                     {service.features.map((feature) => (
                       <li key={feature} className="flex gap-x-3">
                         <CheckCircleIcon className="h-6 w-5 flex-none text-[#2e7d32]" aria-hidden="true" />
@@ -87,11 +88,11 @@ export default function Services() {
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-auto pt-8">
+                  <div className="mt-auto pt-8 max-sm:pt-4">
                     <Link
                       href={`/services/${service.slug}`}
                       aria-label={`Learn more about ${service.name}`}
-                      className="block w-full rounded-md bg-[#2e7d32] px-3 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-[#256325] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2e7d32]"
+                      className="block w-full rounded-md bg-[#2e7d32] px-3 py-2 max-sm:py-3 text-center text-sm font-semibold text-white shadow-sm hover:bg-[#256325] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2e7d32]"
                     >
                       Learn More
                     </Link>

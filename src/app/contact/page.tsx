@@ -77,7 +77,7 @@ export default function Contact() {
                 Contact us for expert consultation on your agricultural needs. Our team is ready to help you with product selection,
                 service inquiries, and technical support.
               </p>
-              <dl className="mt-10 space-y-4 text-base leading-7 text-gray-600">
+              <dl className="mt-10 max-sm:mt-6 space-y-4 text-base leading-7 text-gray-600">
                 <div className="flex gap-x-4">
                   <dt className="flex-none">
                     <span className="sr-only">Address</span>
@@ -101,7 +101,7 @@ export default function Contact() {
                     <PhoneIcon className="h-7 w-6 text-gray-400" aria-hidden="true" />
                   </dt>
                   <dd>
-                    <a className="hover:text-[#2e7d32]" href="tel:+919943377225">
+                    <a className="hover:text-[#2e7d32] max-sm:-my-2 max-sm:inline-block max-sm:py-2" href="tel:+919943377225">
                       +91 99433 77225
                     </a>
                   </dd>
@@ -112,7 +112,7 @@ export default function Contact() {
                     <EnvelopeIcon className="h-7 w-6 text-gray-400" aria-hidden="true" />
                   </dt>
                   <dd>
-                    <a className="hover:text-[#2e7d32]" href="mailto:ssagenciescbe41@gmail.com">
+                    <a className="hover:text-[#2e7d32] max-sm:-my-2 max-sm:inline-block max-sm:py-2" href="mailto:ssagenciescbe41@gmail.com">
                       ssagenciescbe41@gmail.com
                     </a>
                   </dd>
@@ -235,7 +235,7 @@ export default function Contact() {
               <div className="mt-8 flex flex-col items-end gap-2">
                 <button
                   type="submit"
-                  className="rounded-md bg-[#2e7d32] px-3.5 py-2.5 text-center text-sm font-semibold text-white shadow-sm hover:bg-[#1b5e20] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2e7d32]"
+                  className="rounded-md bg-[#2e7d32] px-3.5 py-2.5 max-sm:w-full max-sm:py-3 text-center text-sm max-sm:text-base font-semibold text-white shadow-sm hover:bg-[#1b5e20] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2e7d32]"
                   disabled={loading}
                 >
                   {loading ? 'Sending...' : 'Send message'}

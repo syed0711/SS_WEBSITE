@@ -67,24 +67,24 @@ export default function Footer() {
             <p className="text-sm leading-6 text-gray-600">
               From Film to Field - Complete Protected-Cultivation Solutions
             </p>
-            <div className="flex space-x-6">
+            <div className="flex space-x-6 max-sm:-mx-2.5 max-sm:space-x-1">
               {navigation.social.map((item) => (
-                <a key={item.name} href={item.href} className="text-gray-400 hover:text-gray-500">
+                <a key={item.name} href={item.href} className="text-gray-400 hover:text-gray-500 max-sm:p-2.5">
                   <span className="sr-only">{item.name}</span>
                   <item.icon className="h-6 w-6" aria-hidden="true" />
                 </a>
               ))}
             </div>
           </div>
-          <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 xl:col-span-2 xl:mt-0">
+          <div className="mt-4 grid grid-cols-1 max-sm:grid-cols-2 md:grid-cols-2 gap-4 xl:col-span-2 xl:mt-0">
             {/* Column 1: Products + Services */}
             <div className="space-y-4">
               <div>
                 <h3 className="text-sm font-semibold leading-6 text-gray-900">Products</h3>
-                <ul role="list" className="mt-2 space-y-2">
+                <ul role="list" className="mt-2 space-y-2 max-sm:mt-0 max-sm:space-y-0">
                   {navigation.products.map((item) => (
                     <li key={item.name}>
-                      <Link href={item.href} className="text-sm leading-6 text-gray-600 hover:text-[#2e7d32]">
+                      <Link href={item.href} className="text-sm leading-6 text-gray-600 max-sm:block max-sm:py-2.5 hover:text-[#2e7d32]">
                         {item.name}
                       </Link>
                     </li>
@@ -93,10 +93,10 @@ export default function Footer() {
               </div>
               <div>
                 <h3 className="text-sm font-semibold leading-6 text-gray-900">Services</h3>
-                <ul role="list" className="mt-2 space-y-2">
+                <ul role="list" className="mt-2 space-y-2 max-sm:mt-0 max-sm:space-y-0">
                   {navigation.services.map((item) => (
                     <li key={item.name}>
-                      <Link href={item.href} className="text-sm leading-6 text-gray-600 hover:text-[#2e7d32]">
+                      <Link href={item.href} className="text-sm leading-6 text-gray-600 max-sm:block max-sm:py-2.5 hover:text-[#2e7d32]">
                         {item.name}
                       </Link>
                     </li>
@@ -108,10 +108,10 @@ export default function Footer() {
             {/* Column 2: Company */}
             <div>
               <h3 className="text-sm font-semibold leading-6 text-gray-900">Company</h3>
-              <ul role="list" className="mt-2 space-y-2">
+              <ul role="list" className="mt-2 space-y-2 max-sm:mt-0 max-sm:space-y-0">
                 {navigation.company.map((item) => (
                   <li key={item.name}>
-                    <Link href={item.href} className="text-sm leading-6 text-gray-600 hover:text-[#2e7d32]">
+                    <Link href={item.href} className="text-sm leading-6 text-gray-600 max-sm:block max-sm:py-2.5 hover:text-[#2e7d32]">
                       {item.name}
                     </Link>
                   </li>

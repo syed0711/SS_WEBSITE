@@ -19,12 +19,12 @@ export default function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-50 bg-gradient-to-r from-[#e8f5e9] to-[#fff3e0] border-b border-gray-200 shadow-sm">
-        <nav className="mx-auto flex max-w-7xl items-center justify-between p-6 lg:px-8" aria-label="Global">
+        <nav className="mx-auto flex max-w-7xl items-center justify-between p-6 max-sm:px-4 max-sm:py-2 lg:px-8" aria-label="Global">
           <div className="flex lg:flex-1">
             <Link href="/" className="-m-1.5 p-1.5 flex items-center gap-3">
               <span className="sr-only">S & S AGENCIES</span>
               <img src="/logo.svg" alt="S & S Logo" className="h-12 w-12" />
-              <span className="hidden sm:inline text-2xl font-bold text-[#2e7d32] tracking-tight align-middle">S & S AGENCIES</span>
+              <span className="text-2xl max-sm:text-lg font-bold text-[#2e7d32] tracking-tight align-middle">S & S AGENCIES</span>
             </Link>
           </div>
           <div className="flex lg:hidden">
@@ -60,8 +60,8 @@ export default function Navbar() {
           </div>
         </nav>
         <Dialog as="div" className="lg:hidden" open={mobileMenuOpen} onClose={setMobileMenuOpen}>
-          <div className="fixed inset-0 z-10" />
-          <Dialog.Panel className="fixed inset-y-0 right-0 z-10 w-full overflow-y-auto bg-white px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
+          <div className="fixed inset-0 z-50" />
+          <Dialog.Panel className="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white px-6 py-6 max-sm:px-4 max-sm:py-3 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
             <div className="flex items-center justify-between">
               <Link href="/" className="-m-1.5 p-1.5 flex items-center gap-2">
                 <span className="sr-only">S & S AGENCIES</span>
@@ -84,6 +84,7 @@ export default function Navbar() {
                     <Link
                       key={item.name}
                       href={item.href}
+                      onClick={() => setMobileMenuOpen(false)}
                       className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
                     >
                       {item.name}
@@ -93,6 +94,7 @@ export default function Navbar() {
                 <div className="py-6">
                   <Link
                     href="/quote-cart"
+                    onClick={() => setMobileMenuOpen(false)}
                     className="block w-full rounded-lg bg-gradient-to-r from-[#ffb300] to-[#ff9500] px-4 py-3 text-lg font-extrabold text-white shadow-lg hover:from-[#ff9500] hover:to-[#ffb300] transition-all duration-200 border-2 border-[#ff9500] text-center mt-2"
                     style={{ letterSpacing: '0.03em' }}
                   >
