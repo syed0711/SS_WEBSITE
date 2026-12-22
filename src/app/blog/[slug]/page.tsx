@@ -8,6 +8,7 @@ import { Breadcrumbs } from '@/components/ui/PageHeader'
 import { getPost, posts, readingMinutes } from '@/data/posts'
 import { getProduct } from '@/data/products'
 import { getService } from '@/data/services'
+import { openGraph } from '@/lib/site'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: p.title,
     description: p.description,
     alternates: { canonical: `/blog/${p.slug}` },
-    openGraph: { type: 'article', title: p.title, images: [p.image] },
+    openGraph: { ...openGraph, type: 'article', title: p.title, images: [p.image] },
   }
 }
 

@@ -4,7 +4,7 @@ import './globals.css'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import WhatsAppButton from '@/components/layout/WhatsAppButton'
-import { siteUrl } from '@/lib/site'
+import { openGraph, siteUrl } from '@/lib/site'
 
 const display = Anek_Latin({ subsets: ['latin'], display: 'swap', variable: '--font-display' })
 const body = Hind({ subsets: ['latin'], weight: ['400', '500', '600'], display: 'swap', variable: '--font-body' })
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: '%s | S & S Agencies',
   },
   description,
-  openGraph: { type: 'website', siteName: 'S & S Agencies', locale: 'en_IN', images: ['/images/IMG-20210907-WA0025.jpg'] },
+  openGraph: { ...openGraph, images: ['/images/IMG-20210907-WA0025.jpg'] },
   twitter: { card: 'summary_large_image' },
 }
 

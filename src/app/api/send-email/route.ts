@@ -1,46 +1,47 @@
 import { NextRequest, NextResponse } from 'next/server'
 import nodemailer from 'nodemailer'
-import { enquiryText, validateEnquiry, type Enquiry } from '@/lib/enquiry'
+import { validateEnquiry } from '@/lib/enquiry'
+import { buildMail, parseEnquiry } from '@/lib/enquiry-mail'
+import { overLimit } from '@/lib/rate-limit'
 
-const FORM_TYPES: Enquiry['formType'][] = ['Contact', 'Quote request', 'Consultation']
-
-const line = (v: unknown, max = 200) =>
-  (typeof v === 'string' || typeof v === 'number' ? String(v) : '').replace(/[\r\n]+/g, ' ').trim().slice(0, max)
-
-/** Keep only the fields we expect, as bounded strings. */
-function parse(body: Record<string, unknown>): Enquiry | null {
-  const formType = FORM_TYPES.find((t) => t === body.formType)
-  if (!formType) return null
-  const details = body.details && typeof body.details === 'object' ? Object.entries(body.details) : []
-  const items = Array.isArray(body.items) ? body.items : []
-  return {
-    formType,
-    name: line(body.name),
-    phone: line(body.phone, 40),
-    email: line(body.email),
-    message: typeof body.message === 'string' ? body.message.trim().slice(0, 5000) : '',
-    details: Object.fromEntries(details.slice(0, 12).map(([k, v]) => [line(k, 60), line(v)])),
-    items: items
-      .slice(0, 60)
-      .map((i) => ({ product: line(i?.product), option: line(i?.option), quantity: line(i?.quantity, 40) }))
-      .filter((i) => i.product),
-    website: line(body.website),
-  }
-}
+export const maxDuration = 30
+const MAX_BYTES = 100_000
 
 const reject = (error: string, status: number, fields?: object) =>
   NextResponse.json({ success: false, error, fields }, { status })
 
-export async function POST(req: NextRequest) {
-  const body = await req.json().catch(() => null)
-  const enquiry = body && typeof body === 'object' ? parse(body) : null
-  if (!enquiry) return reject('The form could not be read.', 400)
+function fromOtherSite(req: NextRequest) {
+  const origin = req.headers.get('origin')
+  if (!origin) return false
+  const host = req.headers.get('x-forwarded-host') ?? req.headers.get('host')
+  try {
+    return new URL(origin).host !== host
+  } catch {
+    return true
+  }
+}
 
-  // Bots get a normal-looking answer and nothing is sent.
-  if (enquiry.website) return NextResponse.json({ success: true })
+export async function POST(req: NextRequest) {
+  if (fromOtherSite(req)) return reject('Not allowed.', 403)
+  if (!req.headers.get('content-type')?.startsWith('application/json')) return reject('Send JSON.', 415)
+  if (Number(req.headers.get('content-length') ?? 0) > MAX_BYTES) return reject('The message is too long.', 413)
+
+  let body: unknown
+  try {
+    const raw = await req.text()
+    if (raw.length > MAX_BYTES) return reject('The message is too long.', 413)
+    body = JSON.parse(raw)
+  } catch {
+    return reject('The form could not be read.', 400)
+  }
+  const enquiry = parseEnquiry(body)
+  if (!enquiry) return reject('The form could not be read.', 400)
 
   const fields = validateEnquiry(enquiry)
   if (Object.keys(fields).length) return reject('Some details are missing.', 400, fields)
+
+  const ip = req.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown'
+  if (overLimit(ip)) return reject('Too many messages. Please call us instead.', 429)
 
   const { GMAIL_USER, GMAIL_APP_PASS, RECEIVER } = process.env
   if (!GMAIL_USER || !GMAIL_APP_PASS) {
@@ -52,14 +53,11 @@ export async function POST(req: NextRequest) {
     const transporter = nodemailer.createTransport({
       service: 'gmail',
       auth: { user: GMAIL_USER, pass: GMAIL_APP_PASS },
+      connectionTimeout: 8000,
+      greetingTimeout: 8000,
+      socketTimeout: 12000,
     })
-    await transporter.sendMail({
-      from: { name: 'S & S Agencies website', address: GMAIL_USER },
-      to: RECEIVER || GMAIL_USER,
-      replyTo: enquiry.email ? { name: enquiry.name, address: enquiry.email } : undefined,
-      subject: `${enquiry.formType} from ${enquiry.name}`,
-      text: enquiryText(enquiry),
-    })
+    await transporter.sendMail(buildMail(enquiry, { user: GMAIL_USER, receiver: RECEIVER }))
     return NextResponse.json({ success: true })
   } catch (error) {
     console.error('Email send error:', error)

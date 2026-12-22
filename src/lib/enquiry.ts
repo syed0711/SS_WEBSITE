@@ -1,7 +1,9 @@
 export type EnquiryItem = { product: string; option?: string; quantity: string }
 
+export const formTypes = ['Contact', 'Quote request', 'Consultation'] as const
+
 export type Enquiry = {
-  formType: 'Contact' | 'Quote request' | 'Consultation'
+  formType: (typeof formTypes)[number]
   name: string
   phone: string
   email?: string
@@ -9,18 +11,20 @@ export type Enquiry = {
   /** Extra labelled answers, e.g. { 'Preferred date': '2026-01-10' }. */
   details?: Record<string, string>
   items?: EnquiryItem[]
-  /** Hidden field. People leave it empty, bots tend to fill it. */
-  website?: string
+  /** Set when the hidden field was filled in, which people cannot see but bots can. */
+  suspicious?: boolean
 }
+
+/** Used as maxLength on the inputs and enforced again on the server. */
+export const limits = { text: 200, message: 5000, items: 200, details: 20 }
 
 export type FieldErrors = Partial<Record<'name' | 'phone' | 'email' | 'message' | 'items', string>>
 
 export function validateEnquiry(e: Enquiry): FieldErrors {
   const errors: FieldErrors = {}
-  const digits = (e.phone ?? '').replace(/\D/g, '')
-  if (!e.name?.trim()) errors.name = 'Enter your name.'
-  if (digits.length < 10 || digits.length > 15) errors.phone = 'Enter a phone number with at least 10 digits.'
-  if (e.email?.trim() && !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(e.email.trim()))
+  if (!e.name.trim()) errors.name = 'Enter your name.'
+  if (e.phone.replace(/\D/g, '').length < 10) errors.phone = 'Enter a phone number with at least 10 digits.'
+  if (e.email?.trim() && !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(e.email.trim()))
     errors.email = 'Check the email address. It should look like name@example.com.'
   if (e.formType === 'Contact' && !e.message?.trim()) errors.message = 'Tell us what you need.'
   if (e.formType === 'Quote request' && !e.items?.length) errors.items = 'Add at least one product to your list.'

@@ -10,7 +10,7 @@ import Picture from '@/components/ui/Picture'
 import { getProduct } from '@/data/products'
 import { getService, services } from '@/data/services'
 import { getPhotos } from '@/lib/photos'
-import { site } from '@/lib/site'
+import { openGraph, site } from '@/lib/site'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: s.name,
     description: `${s.summary} ${s.features.join(', ')}.`,
     alternates: { canonical: `/services/${s.slug}` },
-    ...(photo && { openGraph: { title: s.name, images: [photo] } }),
+    ...(photo && { openGraph: { ...openGraph, title: s.name, images: [photo] } }),
   }
 }
 

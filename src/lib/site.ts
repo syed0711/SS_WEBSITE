@@ -28,6 +28,9 @@ export const nav = [
   { name: 'Contact', href: '/contact' },
 ]
 
+/** Next.js replaces openGraph as a whole, so every page that sets it needs these too. */
+export const openGraph = { siteName: 'S & S Agencies', locale: 'en_IN', type: 'website' as const }
+
 /** Set NEXT_PUBLIC_SITE_URL once a custom domain is connected. */
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') ||

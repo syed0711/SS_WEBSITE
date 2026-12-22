@@ -22,6 +22,8 @@ export type Product = {
   summary: string
   body: string
   specs?: string[]
+  /** Other names customers search for. */
+  keywords?: string[]
   variants: { name: string; description: string }[]
   uses: string[]
   /** What the customer should tell us to get an accurate quote. */
@@ -66,8 +68,7 @@ export const products: Product[] = [
       "Crop you are growing"
     ],
     specs: [
-      "130 GSM",
-      "3 m width"
+      "35%, 50% and 75% shade in 130 GSM, 3 m width"
     ]
   },
   {
@@ -80,11 +81,11 @@ export const products: Product[] = [
     variants: [
       {
         name: "40 Mesh",
-        description: "General-purpose mesh for whitefly-sized and larger insects, with the best airflow."
+        description: "For larger insects such as moths, beetles and fruit flies, with the best airflow."
       },
       {
         name: "50 Mesh",
-        description: "Finer mesh for smaller pests such as aphids and leaf miner."
+        description: "For most common farm pests, including whitefly, aphids and leaf miner."
       },
       {
         name: "80 Mesh",
@@ -266,6 +267,7 @@ export const products: Product[] = [
   },
   {
     slug: "uv-polyhouse-film",
+    keywords: ['polythene sheet', 'polyhouse sheet', 'greenhouse sheet'],
     name: "UV Stabilised Polyhouse Film",
     category: "films",
     unit: "sq m",
@@ -293,11 +295,12 @@ export const products: Product[] = [
   },
   {
     slug: "mulch-films",
+    keywords: ['mulching sheet', 'polythene'],
     name: "Mulch Films",
     category: "films",
     unit: "rolls",
     summary: "Premium mulch films for better crop yield and weed control.",
-    body: "Film laid over the bed before planting. It holds soil moisture, blocks weeds and keeps fruit clean. The colour changes how it behaves, so choose by season and pest pressure.",
+    body: "Film laid over the bed before planting. It holds soil moisture and keeps fruit clean. Black and silver film also stop weeds. Transparent film lets light through, so it warms the soil but does not control weeds.",
     variants: [
       {
         name: "Black Mulch",
@@ -321,11 +324,10 @@ export const products: Product[] = [
     ask: [
       "Colour",
       "Bed width and total bed length",
-      "Hole spacing, if you want it pre-punched"
+      "Crop and plant spacing"
     ],
     specs: [
-      "25 micron",
-      "1.2 m width"
+      "black and silver film in 25 micron, 1.2 m width"
     ]
   },
   {
@@ -362,6 +364,7 @@ export const products: Product[] = [
   },
   {
     slug: "pond-liners",
+    keywords: ['tarpaulin', 'pond sheet'],
     name: "Pond Liners",
     category: "films",
     unit: "sq m",
@@ -554,6 +557,7 @@ export const products: Product[] = [
   },
   {
     slug: "nursery-bags",
+    keywords: ['polythene cover', 'poly bag'],
     name: "Nursery Bags",
     category: "bags",
     unit: "kg",
@@ -650,6 +654,7 @@ export const products: Product[] = [
   },
   {
     slug: "seedling-tray",
+    keywords: ['pro tray'],
     name: "Seedling Tray",
     category: "bags",
     unit: "pcs",
@@ -718,6 +723,7 @@ export const products: Product[] = [
   },
   {
     slug: "aluminum-channel",
+    keywords: ['aluminium profile'],
     name: "Aluminum Channel",
     category: "structure",
     unit: "m",
@@ -910,6 +916,7 @@ export const products: Product[] = [
   },
   {
     slug: "honey-comb-cooling-pad",
+    keywords: ['cellulose pad'],
     name: "Honey-comb Cooling Pad",
     category: "climate",
     unit: "sq m",
@@ -942,6 +949,7 @@ export const products: Product[] = [
   },
   {
     slug: "fogger",
+    keywords: ['mister'],
     name: "Fogger",
     category: "climate",
     unit: "pcs",
@@ -974,6 +982,7 @@ export const products: Product[] = [
   },
   {
     slug: "dripper",
+    keywords: ['drip irrigation'],
     name: "Dripper",
     category: "climate",
     unit: "pcs",
@@ -1134,6 +1143,7 @@ export const products: Product[] = [
   },
   {
     slug: "coco-peat",
+    keywords: ['coco pith', 'coir pith'],
     name: "Coco Peat",
     category: "soil",
     unit: "pcs",

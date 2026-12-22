@@ -18,7 +18,14 @@
   h2 { @apply text-3xl leading-tight sm:text-4xl; }
   h3 { @apply text-xl leading-snug; }
   :focus-visible {
-    @apply outline outline-[3px] outline-offset-2 outline-sun;
+    @apply outline outline-[3px] outline-offset-2 outline-forest;
+  }
+  /* Dark outline on light areas, orange on the dark green ones. */
+  .bg-forest :focus-visible {
+    @apply outline-sun;
+  }
+  [tabindex='-1']:focus {
+    outline: none;
   }
 }
 
@@ -30,7 +37,7 @@
   .btn-sun { @apply btn bg-sun text-forest hover:bg-sun-light; }
   .btn-leaf { @apply btn bg-leaf text-white hover:bg-leaf-dark; }
   .btn-line { @apply btn border-2 border-leaf bg-white text-leaf hover:bg-leaf-pale; }
-  .link { @apply font-semibold text-leaf underline decoration-leaf/40 underline-offset-4 hover:decoration-leaf; }
+  .link { @apply font-semibold text-leaf-dark underline decoration-leaf/40 underline-offset-4 hover:decoration-leaf; }
   .field {
     @apply mt-1.5 block min-h-12 w-full rounded-lg border border-[#8fa08f] bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-[#6b7a70] focus:border-leaf focus:outline focus:outline-2 focus:outline-leaf;
   }

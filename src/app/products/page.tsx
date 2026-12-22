@@ -17,7 +17,7 @@ export default function ProductsPage() {
   const items = products.map((p) => ({
     slug: p.slug,
     category: p.category,
-    text: [p.name, getCategory(p.category).name, p.summary, p.body, ...p.uses, ...p.variants.map((v) => v.name)].join(' ').toLowerCase(),
+    text: [p.name, getCategory(p.category).name, p.summary, p.body, ...p.uses, ...(p.specs ?? []), ...(p.keywords ?? []), ...p.variants.map((v) => v.name)].join(' ').toLowerCase(),
     card: <ProductCard product={p} />,
   }))
   return (

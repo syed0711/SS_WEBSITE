@@ -8,24 +8,39 @@ import type { Category } from '@/data/products'
 type Item = { slug: string; category: string; text: string; card: ReactNode }
 type Props = { categories: Category[]; items: Item[] }
 
-function List({ categories, items, category }: Props & { category: string }) {
-  const [query, setQuery] = useState('')
+const squash = (s: string) => s.replace(/[^a-z0-9%]/g, '')
+/** "tomatoes" and "foggers" should find "tomato" and "fogger". */
+const stem = (w: string) => (w.length > 4 ? w.replace(/(?<=[os])es$|s$/, '') : w)
 
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean)
+function matches(item: Item, words: string[]) {
+  // Squashed text lets "cocopeat" find "coco peat" and "zigzag" find "zig zag".
+  return words.every((w) => item.text.includes(w) || squash(item.text).includes(squash(w) || w))
+}
+
+function List({ categories, items, category, search }: Props & { category: string; search: string }) {
+  const [query, setQuery] = useState(search)
+
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean).map(stem)
   const shown = items.filter(
-    (i) => (!category || i.category === category) && words.every((w) => i.text.includes(w))
+    (i) => (!category || i.category === category) && matches(i, words)
   )
   const groups = categories
     .map((c) => ({ ...c, items: shown.filter((i) => i.category === c.id) }))
     .filter((g) => g.items.length)
 
   // Next.js keeps useSearchParams in step with replaceState, so the URL holds the choice.
-  function choose(id: string) {
-    window.history.replaceState(null, '', id ? `/products?category=${id}` : '/products')
+  function choose(id: string, q = query) {
+    const params = new URLSearchParams()
+    if (id) params.set('category', id)
+    if (q.trim()) params.set('q', q.trim())
+    window.history.replaceState(null, '', params.size ? `/products?${params}` : '/products')
   }
 
   return (
-    <div className="wrap py-8 sm:py-10">
+    <div className="wrap py-8 sm:py-10" onClickCapture={(e) => {
+      // Remember the search before a product opens, so Back returns to it.
+      if ((e.target as HTMLElement).closest('a')) choose(category)
+    }}>
       <div className="flex flex-col gap-5 lg:flex-row-reverse lg:items-center lg:justify-between">
         <div className="relative lg:w-72 lg:flex-none">
           <label htmlFor="search" className="sr-only">Search products</label>
@@ -60,8 +75,8 @@ function List({ categories, items, category }: Props & { category: string }) {
       {!shown.length && (
         <div className="mt-6 rounded-xl bg-leaf-pale p-8">
           <p className="font-display text-xl font-semibold text-forest">No products match “{query}”.</p>
-          <p className="mt-1">Try a shorter word, or contact us. We may still be able to source it.</p>
-          <button type="button" onClick={() => { setQuery(''); choose('') }} className="btn-leaf mt-4">Show all products</button>
+          <p className="mt-1">Try a shorter word, or call us and ask.</p>
+          <button type="button" onClick={() => { setQuery(''); choose('', '') }} className="btn-leaf mt-4">Show all products</button>
         </div>
       )}
     </div>
@@ -69,11 +84,12 @@ function List({ categories, items, category }: Props & { category: string }) {
 }
 
 function FromUrl(props: Props) {
-  const param = useSearchParams().get('category') ?? ''
-  return <List {...props} category={props.categories.some((c) => c.id === param) ? param : ''} />
+  const params = useSearchParams()
+  const id = params.get('category') ?? ''
+  return <List {...props} category={props.categories.some((c) => c.id === id) ? id : ''} search={params.get('q') ?? ''} />
 }
 
 /** The full list is in the HTML; the category in the URL is applied in the browser. */
 export default function Catalogue(props: Props) {
-  return <Suspense fallback={<List {...props} category="" />}><FromUrl {...props} /></Suspense>
+  return <Suspense fallback={<List {...props} category="" search="" />}><FromUrl {...props} /></Suspense>
 }

@@ -8,7 +8,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: 'html',
   use: {
-    baseURL: 'http://localhost:3000',
+    baseURL: 'http://localhost:3210',
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
   },
@@ -34,9 +34,10 @@ export default defineConfig({
   ],
 
   webServer: {
-    command: 'npm run build && npm start',
-    url: 'http://localhost:3000',
-    reuseExistingServer: !process.env.CI,
+    command: 'npm run build && npm start -- -p 3210',
+    url: 'http://localhost:3210',
+    // Always test this code, never whatever else is running.
+    reuseExistingServer: false,
     timeout: 180_000,
   },
 });

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import {
@@ -10,6 +11,8 @@ import { categories, getProduct, products } from '@/data/products'
 import { getService } from '@/data/services'
 import { testimonials } from '@/data/testimonials'
 import { site, siteUrl } from '@/lib/site'
+
+export const metadata: Metadata = { alternates: { canonical: '/' } }
 
 const featured = ['shade-nets', 'mulch-films', 'pond-liners', 'honey-comb-cooling-pad', 'seedling-tray', 'industrial-exhaust-fan', 'axial-fan', 'azolla-beds']
 const mainServices = ['polyhouse-construction', 'shade-net-house', 'hydroponics-setup']

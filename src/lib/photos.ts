@@ -16,7 +16,7 @@ export function getPhotos(kind: 'products' | 'services', slug: string): string[]
     .filter((f) => IMAGE.test(f))
     .sort(
       (a, b) =>
-        Number(b.startsWith('main.')) - Number(a.startsWith('main.')) ||
+        Number(/^main\./i.test(b)) - Number(/^main\./i.test(a)) ||
         a.localeCompare(b, 'en', { numeric: true })
     )
     .map((f) => `/${kind}/${slug}/${encodeURIComponent(f)}`)

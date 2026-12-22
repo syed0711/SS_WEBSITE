@@ -11,7 +11,7 @@ import Picture from '@/components/ui/Picture'
 import { getCategory, getProduct, products } from '@/data/products'
 import { services } from '@/data/services'
 import { getPhotos } from '@/lib/photos'
-import { site } from '@/lib/site'
+import { openGraph, site } from '@/lib/site'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: p.name,
     description: `${p.summary} Available as ${p.variants.map((v) => v.name).join(', ')}. Ask S & S Agencies, Coimbatore for a quotation.`,
     alternates: { canonical: `/products/${p.slug}` },
-    ...(photo && { openGraph: { title: p.name, images: [photo] } }),
+    ...(photo && { openGraph: { ...openGraph, title: p.name, images: [photo] } }),
   }
 }
 

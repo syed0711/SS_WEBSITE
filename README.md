@@ -18,14 +18,14 @@ npm run dev
 First check how the photos will be matched, then import them:
 
 ```bash
-npm run photos -- "E:\syed\product photo\product" --dry-run
-npm run photos -- "E:\syed\product photo\product"
+node scripts/import-photos.mjs "E:\syed\product photo\product" --dry-run
+node scripts/import-photos.mjs "E:\syed\product photo\product"
 ```
 
-Photos are matched by folder or file name, resized, compressed and saved in `public/products/<product>/`. Anything that cannot be matched is listed. To put a folder into one product yourself:
+Photos are matched by folder or file name, resized, compressed and saved in `public/products/<product>/`. Names of your files are not published, existing photos are never overwritten, and anything that cannot be matched is listed. Check the dry run for photos of people or papers before importing: everything imported becomes public. To put a folder into one product yourself:
 
 ```bash
-npm run photos -- "E:\path\to\folder" --to fogger
+node scripts/import-photos.mjs "E:\path\to\folder" --to fogger
 ```
 
 Any image in `public/products/<product>/` or `public/services/<service>/` shows up on the site after the next build. A file called `main.jpg` is shown first. Items without a photo show a drawing.
@@ -61,6 +61,8 @@ Set these in `.env.local`, and in Vercel under Settings, Environment Variables:
 - `GMAIL_APP_PASS`: 16-character app password for that account (needs 2-step verification)
 - `RECEIVER`: address that receives the enquiries. Defaults to `GMAIL_USER`
 - `NEXT_PUBLIC_SITE_URL`: full address of the site, e.g. `https://www.example.com`. Set it once a custom domain is connected
+
+Enquiries that look automated still arrive, marked `[Possible spam]`. One address can send 20 messages in 10 minutes per server; for a firm limit, add a rate-limit rule for `/api/send-email` in the Vercel Firewall.
 
 If email is not set up or fails, the forms offer the customer your phone number and a ready-written email instead.
 
