@@ -1,21 +1,27 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Link from 'next/link'
 import Image from 'next/image'
 
+export const metadata: Metadata = {
+  title: "Fogger",
+  description: "High-quality fogging systems for greenhouse humidity and cooling control. Available from S & S Agencies, Coimbatore.",
+}
+
 const foggerTypes = [
   {
     name: 'Low Pressure',
-    image: '/products/fogger/main.png',
+    image: '/products/fogger/main.jpg',
     description: 'Low pressure fogging systems ideal for small greenhouse applications'
   },
   {
     name: 'Medium Pressure',
-    image: '/products/fogger/main.png',
+    image: '/products/fogger/main.jpg',
     description: 'Medium pressure foggers for balanced humidity and cooling control'
   },
   {
     name: 'High Pressure',
-    image: '/products/fogger/main.png',
+    image: '/products/fogger/main.jpg',
     description: 'High pressure fogging systems for maximum cooling efficiency'
   },
 ]

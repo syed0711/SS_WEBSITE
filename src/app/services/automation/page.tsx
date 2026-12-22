@@ -1,7 +1,12 @@
-"use client";
-
+import type { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
+import Image from 'next/image';
 import { CheckCircleIcon } from '@heroicons/react/20/solid';
+
+export const metadata: Metadata = {
+  title: "Automation Solutions",
+  description: "Smart farming solutions for modern agriculture.",
+};
 
 const features = [
   'Climate control automation',
@@ -31,10 +36,9 @@ export default function AutomationSolutions() {
                 ))}
               </ul>
             </div>
-            <div className="flex-1 flex justify-center">
-              {/* Placeholder for a creative automation image or illustration */}
-              <div className="w-full max-w-xs aspect-[4/3] bg-gradient-to-br from-green-100 to-emerald-200 rounded-xl flex items-center justify-center">
-                <span className="text-[#1b5e20] text-lg font-semibold">Automation Image</span>
+            <div className="flex-1 flex justify-center w-full">
+              <div className="relative overflow-hidden w-full max-w-xs aspect-[4/3] bg-gradient-to-br from-green-100 to-emerald-200 rounded-xl flex items-center justify-center">
+                <Image src="/products/industrial-exhaust-fan/main.jpg" alt="Automation Solutions" fill sizes="320px" className="object-cover" />
               </div>
             </div>
           </div>

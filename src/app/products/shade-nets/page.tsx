@@ -1,6 +1,12 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Link from 'next/link'
 import Image from 'next/image'
+
+export const metadata: Metadata = {
+  title: "Shade Nets",
+  description: "High-quality shade nets for various agricultural applications. Available from S & S Agencies, Coimbatore.",
+}
 
 const shadeNetTypes = [
   {

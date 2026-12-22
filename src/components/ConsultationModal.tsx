@@ -49,9 +49,7 @@ export default function ConsultationModal({ open, onClose }: { open: boolean; on
     setAmPm(prev => {
       const next = prev === 'AM' ? 'PM' : 'AM';
       // Update form.time as well
-      let [hour, minute] = form.time ? form.time.split(/:| /) : ['',''];
-      const formatted = `${hour.padStart(2, '0')}:${minute.padStart(2, '0')} ${next}`;
-      setForm(f => ({ ...f, time: formatted }));
+      if (form.time) setForm(f => ({ ...f, time: f.time.replace(/[AP]M$/, next) }));
       return next;
     });
   }
@@ -97,10 +95,10 @@ export default function ConsultationModal({ open, onClose }: { open: boolean; on
           onClose();
         }, 2000);
       } else {
-        setError('Failed to book consultation. Please try again.');
+        setError('Failed to book consultation. Please try again, or call us on +91 99433 77225.');
       }
     } catch (err) {
-      setError('Something went wrong. Please try again.');
+      setError('Something went wrong. Please try again, or call us on +91 99433 77225.');
     } finally {
       setLoading(false);
     }
@@ -117,7 +115,7 @@ export default function ConsultationModal({ open, onClose }: { open: boolean; on
       <div className="bg-white rounded-3xl shadow-2xl w-full max-w-2xl p-10 relative border border-gray-100" onClick={e => e.stopPropagation()}>
         <button onClick={onClose} className="absolute top-6 right-6 text-gray-400 hover:text-[#2e7d32] text-3xl font-bold transition-colors">&times;</button>
         <h2 className="text-3xl font-extrabold mb-6 text-center text-[#2e7d32] tracking-tight">Book a Consultation</h2>
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form method="post" onSubmit={handleSubmit} className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
               <label className="block text-base font-medium text-gray-700 mb-1">Name <span className="text-red-500">*</span></label>

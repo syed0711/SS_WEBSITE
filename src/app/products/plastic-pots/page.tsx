@@ -1,21 +1,27 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Link from 'next/link'
 import Image from 'next/image'
 
+export const metadata: Metadata = {
+  title: "Plastic Pots",
+  description: "Durable plastic pots for container gardening and plant cultivation. Available from S & S Agencies, Coimbatore.",
+}
+
 const plasticPotTypes = [
   {
     name: 'Small Size',
-    image: '/products/plastic-pots/main.png',
+    image: '/products/plastic-pots/main.jpg',
     description: 'Small pots ideal for seedlings and small ornamental plants'
   },
   {
     name: 'Medium Size',
-    image: '/products/plastic-pots/main.png',
+    image: '/products/plastic-pots/main.jpg',
     description: 'Medium-sized pots for general container gardening'
   },
   {
     name: 'Large Size',
-    image: '/products/plastic-pots/main.png',
+    image: '/products/plastic-pots/main.jpg',
     description: 'Large pots suitable for mature plants and small trees'
   },
 ]

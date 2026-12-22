@@ -1,21 +1,27 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Link from 'next/link'
 import Image from 'next/image'
 
+export const metadata: Metadata = {
+  title: "Coco Peat",
+  description: "Natural coco peat for soil conditioning and growing media. Available from S & S Agencies, Coimbatore.",
+}
+
 const cocoPeatTypes = [
   {
     name: 'Standard Block',
-    image: '/products/coco-peat/main.png',
+    image: '/products/coco-peat/main.jpg',
     description: 'Compressed coco peat blocks for easy storage and use'
   },
   {
     name: 'Expanded Form',
-    image: '/products/coco-peat/main.png',
+    image: '/products/coco-peat/main.jpg',
     description: 'Ready-to-use expanded coco peat for immediate application'
   },
   {
     name: 'Premium Quality',
-    image: '/products/coco-peat/main.png',
+    image: '/products/coco-peat/main.jpg',
     description: 'Premium quality coco peat with low EC and optimum pH'
   },
 ]

@@ -1,21 +1,27 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Link from 'next/link'
 import Image from 'next/image'
 
+export const metadata: Metadata = {
+  title: "Crop Supporting Net",
+  description: "Strong support nets for climbing crops and heavy fruits. Available from S & S Agencies, Coimbatore.",
+}
+
 const cropSupportNetTypes = [
   {
     name: 'Climbing Support',
-    image: '/products/crop-supporting-net/main.png',
+    image: '/products/crop-supporting-net/main.jpg',
     description: 'Vertical support nets for climbing plants like beans and peas'
   },
   {
     name: 'Fruit Support',
-    image: '/products/crop-supporting-net/main.png',
+    image: '/products/crop-supporting-net/main.jpg',
     description: 'Heavy-duty nets to support weight of melons and large fruits'
   },
   {
     name: 'Vine Training',
-    image: '/products/crop-supporting-net/main.png',
+    image: '/products/crop-supporting-net/main.jpg',
     description: 'Training nets for grape vines and other climbing crops'
   },
 ]

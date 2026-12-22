@@ -1,21 +1,27 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Link from 'next/link'
 import Image from 'next/image'
 
+export const metadata: Metadata = {
+  title: "Banana Bunch Cover",
+  description: "Protective covers for banana bunches to ensure quality fruit development. Available from S & S Agencies, Coimbatore.",
+}
+
 const bananaCoverTypes = [
   {
     name: 'Blue Cover',
-    image: '/products/banana-bunch-cover/main.png',
+    image: '/products/banana-bunch-cover/main.jpg',
     description: 'Standard blue covers for banana bunch protection with UV resistance'
   },
   {
     name: 'White Cover',
-    image: '/products/banana-bunch-cover/main.png',
+    image: '/products/banana-bunch-cover/main.jpg',
     description: 'Reflective white covers that provide cooling effect for bananas'
   },
   {
     name: 'Perforated Cover',
-    image: '/products/banana-bunch-cover/main.png',
+    image: '/products/banana-bunch-cover/main.jpg',
     description: 'Breathable perforated covers allowing air circulation'
   },
 ]

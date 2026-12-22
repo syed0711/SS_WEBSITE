@@ -1,21 +1,27 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Link from 'next/link'
 import Image from 'next/image'
 
+export const metadata: Metadata = {
+  title: "Nursery Bags",
+  description: "Professional nursery bags for seedlings and plant propagation. Available from S & S Agencies, Coimbatore.",
+}
+
 const nurseryBagTypes = [
   {
     name: 'Small Size',
-    image: '/products/nursery-bags/main.png',
+    image: '/products/nursery-bags/main.jpg',
     description: 'Compact nursery bags ideal for seedlings and small plants'
   },
   {
     name: 'Medium Size',
-    image: '/products/nursery-bags/main.png',
+    image: '/products/nursery-bags/main.jpg',
     description: 'Medium-sized bags perfect for saplings and growing plants'
   },
   {
     name: 'Large Size',
-    image: '/products/nursery-bags/main.png',
+    image: '/products/nursery-bags/main.jpg',
     description: 'Large capacity bags for mature plants and extended growth'
   },
 ]

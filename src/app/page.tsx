@@ -1,14 +1,7 @@
 import Navbar from '@/components/layout/Navbar'
 import Hero from '@/components/home/Hero'
-import dynamic from 'next/dynamic'
-
-const WhyChooseUs = dynamic(() => import('@/components/home/WhyChooseUs'), {
-  loading: () => <p className="p-4 text-center">Loading...</p>,
-})
-const Testimonials = dynamic(
-  () => import('@/components/home/Testimonials'),
-  { loading: () => <p className="p-4 text-center">Loading...</p> }
-)
+import Testimonials from '@/components/home/Testimonials'
+import WhyChooseUs from '@/components/home/WhyChooseUs'
 
 export default function Home() {
   return (

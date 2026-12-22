@@ -1,6 +1,12 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Link from 'next/link'
 import Image from 'next/image'
+
+export const metadata: Metadata = {
+  title: "Mulch Films",
+  description: "Premium mulch films for better crop yield and weed control. Available from S & S Agencies, Coimbatore.",
+}
 
 const mulchFilmTypes = [
   {

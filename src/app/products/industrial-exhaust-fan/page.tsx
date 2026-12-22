@@ -1,6 +1,12 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Link from 'next/link'
 import Image from 'next/image'
+
+export const metadata: Metadata = {
+  title: "Industrial Exhaust Fan",
+  description: "Heavy-duty exhaust fans for large-scale agricultural and industrial use. Available from S & S Agencies, Coimbatore.",
+}
 
 const industrialExhaustFanTypes = [
   {

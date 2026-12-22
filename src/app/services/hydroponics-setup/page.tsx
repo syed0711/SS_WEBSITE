@@ -1,7 +1,12 @@
-"use client";
-
+import type { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
+import Image from 'next/image';
 import { CheckCircleIcon } from '@heroicons/react/20/solid';
+
+export const metadata: Metadata = {
+  title: "Hydroponics Setup",
+  description: "Complete hydroponics system design and implementation for modern, soil-less farming.",
+};
 
 const features = [
   'System design tailored to your needs',
@@ -31,10 +36,9 @@ export default function HydroponicsSetup() {
                 ))}
               </ul>
             </div>
-            <div className="flex-1 flex justify-center">
-              {/* Placeholder for a creative hydroponics image or illustration */}
-              <div className="w-full max-w-xs aspect-[4/3] bg-gradient-to-br from-green-100 to-blue-100 rounded-xl flex items-center justify-center">
-                <span className="text-[#219150] text-lg font-semibold">Hydroponics Image</span>
+            <div className="flex-1 flex justify-center w-full">
+              <div className="relative overflow-hidden w-full max-w-xs aspect-[4/3] bg-gradient-to-br from-green-100 to-blue-100 rounded-xl flex items-center justify-center">
+                <Image src="/images/IMG-20210907-WA0025.jpg" alt="Hydroponics Setup" fill sizes="320px" className="object-cover" />
               </div>
             </div>
           </div>

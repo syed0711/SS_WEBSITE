@@ -1,21 +1,27 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Link from 'next/link'
 import Image from 'next/image'
 
+export const metadata: Metadata = {
+  title: "Fruit Cover",
+  description: "Specialized covers for protecting various fruits during growth. Available from S & S Agencies, Coimbatore.",
+}
+
 const fruitCoverTypes = [
   {
     name: 'Paper Bags',
-    image: '/products/fruit-cover/main.png',
+    image: '/products/fruit-cover/main.jpg',
     description: 'Biodegradable paper bags for organic fruit protection'
   },
   {
     name: 'Non-Woven Covers',
-    image: '/products/fruit-cover/main.png',
+    image: '/products/fruit-cover/main.jpg',
     description: 'Breathable non-woven fabric covers for delicate fruits'
   },
   {
     name: 'Mesh Covers',
-    image: '/products/fruit-cover/main.png',
+    image: '/products/fruit-cover/main.jpg',
     description: 'Fine mesh covers protecting against insects and birds'
   },
 ]

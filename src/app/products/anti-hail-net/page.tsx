@@ -1,21 +1,27 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Link from 'next/link'
 import Image from 'next/image'
 
+export const metadata: Metadata = {
+  title: "Anti Hail Net",
+  description: "Protective nets for crops against hail damage and severe weather. Available from S & S Agencies, Coimbatore.",
+}
+
 const antiHailNetTypes = [
   {
     name: 'Standard Mesh',
-    image: '/products/anti-hail-net/main.png',
+    image: '/products/anti-hail-net/main.jpg',
     description: 'Standard mesh nets for basic hail protection'
   },
   {
     name: 'Heavy Duty',
-    image: '/products/anti-hail-net/main.png',
+    image: '/products/anti-hail-net/main.jpg',
     description: 'Heavy-duty nets for enhanced protection against severe hail'
   },
   {
     name: 'Premium Grade',
-    image: '/products/anti-hail-net/main.png',
+    image: '/products/anti-hail-net/main.jpg',
     description: 'Premium quality nets with superior strength and UV resistance'
   },
 ]

@@ -1,9 +1,17 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
+import Image from 'next/image'
 import Link from 'next/link'
+
+export const metadata: Metadata = {
+  title: 'Blog',
+  description: 'Expert articles and resources on protected cultivation and modern farming techniques.',
+}
 
 const posts = [
   {
     id: 1,
+    image: '/images/IMG-20191213-WA0026.jpg',
     title: 'Maximizing Yield with Protected Cultivation',
     href: '#',
     description:
@@ -19,6 +27,7 @@ const posts = [
   },
   {
     id: 2,
+    image: '/products/shade-nets/main.png',
     title: 'Choosing the Right Shade Net for Your Crops',
     href: '#',
     description:
@@ -34,6 +43,7 @@ const posts = [
   },
   {
     id: 3,
+    image: '/images/IMG-20210907-WA0025.jpg',
     title: 'Modern Hydroponics: A Guide to Soilless Farming',
     href: '#',
     description:
@@ -49,6 +59,7 @@ const posts = [
   },
   {
     id: 4,
+    image: '/products/industrial-exhaust-fan/main.jpg',
     title: 'Automation in Protected Cultivation',
     href: '#',
     description:
@@ -80,7 +91,9 @@ export default function Blog() {
             {posts.map((post) => (
               <article key={post.id} className="flex flex-col items-start">
                 <div className="relative w-full">
-                  <div className="aspect-[16/9] w-full rounded-2xl bg-gray-100 sm:aspect-[2/1] lg:aspect-[3/2]" />
+                  <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-gray-100 sm:aspect-[2/1] lg:aspect-[3/2]">
+                    <Image src={post.image} alt="" fill sizes="(min-width: 1024px) 400px, 92vw" className="object-cover" />
+                  </div>
                   <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-gray-900/10" />
                 </div>
                 <div className="max-w-xl">

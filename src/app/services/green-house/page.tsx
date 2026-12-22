@@ -1,8 +1,12 @@
-"use client";
-
+import type { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
 import { CheckCircleIcon } from '@heroicons/react/20/solid';
 import Image from 'next/image';
+
+export const metadata: Metadata = {
+  title: "Green House",
+  description: "Professional greenhouse construction and setup services.",
+};
 
 const features = [
   'Custom greenhouse design',
@@ -32,10 +36,9 @@ export default function GreenHouse() {
                 ))}
               </ul>
             </div>
-            <div className="flex-1 flex justify-center">
-              {/* Placeholder image, replace with actual image if available */}
-              <div className="w-full max-w-xs aspect-[4/3] bg-green-50 rounded-xl flex items-center justify-center">
-                <span className="text-[#2e7d32] text-lg font-semibold">Green House Image</span>
+            <div className="flex-1 flex justify-center w-full">
+              <div className="relative overflow-hidden w-full max-w-xs aspect-[4/3] bg-green-50 rounded-xl flex items-center justify-center">
+                <Image src="/images/greenhouse.jpg" alt="Green House" fill sizes="320px" className="object-cover scale-[1.36]" />
               </div>
             </div>
           </div>

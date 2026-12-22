@@ -1,21 +1,27 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Link from 'next/link'
 import Image from 'next/image'
 
+export const metadata: Metadata = {
+  title: "Zig Zag Spring",
+  description: "Spring accessories for secure shade net and film installation. Available from S & S Agencies, Coimbatore.",
+}
+
 const zigZagSpringTypes = [
   {
     name: 'Standard Spring',
-    image: '/products/zig-zag-spring/main.png',
+    image: '/products/zig-zag-spring/main.jpg',
     description: 'Standard zig-zag springs for regular shade net installation'
   },
   {
     name: 'Heavy Duty Spring',
-    image: '/products/zig-zag-spring/main.png',
+    image: '/products/zig-zag-spring/main.jpg',
     description: 'Heavy-duty springs for high-tension applications'
   },
   {
     name: 'Galvanized Spring',
-    image: '/products/zig-zag-spring/main.png',
+    image: '/products/zig-zag-spring/main.jpg',
     description: 'Corrosion-resistant galvanized springs for long-term use'
   },
 ]

@@ -1,4 +1,10 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
+
+export const metadata: Metadata = {
+  title: 'Terms of Service',
+  description: 'Terms and conditions for S & S Agencies products and services.',
+}
 
 export default function Terms() {
   return (

@@ -1,6 +1,12 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Link from 'next/link'
 import Image from 'next/image'
+
+export const metadata: Metadata = {
+  title: "Honey-comb Cooling Pad",
+  description: "Evaporative cooling pads for efficient greenhouse temperature control. Available from S & S Agencies, Coimbatore.",
+}
 
 const coolingPadTypes = [
   {

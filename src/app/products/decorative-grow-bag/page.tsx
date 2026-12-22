@@ -1,21 +1,27 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Link from 'next/link'
 import Image from 'next/image'
 
+export const metadata: Metadata = {
+  title: "Decorative Grow Bag",
+  description: "Attractive decorative grow bags for home and garden use. Available from S & S Agencies, Coimbatore.",
+}
+
 const decorativeGrowBagTypes = [
   {
     name: 'Small Size',
-    image: '/products/decorative-grow-bag/main.png',
+    image: '/products/decorative-grow-bag/main.jpg',
     description: 'Small decorative bags perfect for herbs and small plants'
   },
   {
     name: 'Medium Size',
-    image: '/products/decorative-grow-bag/main.png',
+    image: '/products/decorative-grow-bag/main.jpg',
     description: 'Medium-sized decorative bags for ornamental plants and vegetables'
   },
   {
     name: 'Large Size',
-    image: '/products/decorative-grow-bag/main.png',
+    image: '/products/decorative-grow-bag/main.jpg',
     description: 'Large decorative bags suitable for trees and bigger plants'
   },
 ]

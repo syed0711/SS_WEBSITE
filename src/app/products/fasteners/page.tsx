@@ -1,21 +1,27 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Link from 'next/link'
 import Image from 'next/image'
 
+export const metadata: Metadata = {
+  title: "Fasteners",
+  description: "High-quality fasteners for greenhouse construction and maintenance. Available from S & S Agencies, Coimbatore.",
+}
+
 const fastenerTypes = [
   {
     name: 'Clips',
-    image: '/products/fasteners/main.png',
+    image: '/products/fasteners/main.jpg',
     description: 'Secure clips for fastening greenhouse covering materials'
   },
   {
     name: 'Bolts',
-    image: '/products/fasteners/main.png',
+    image: '/products/fasteners/main.jpg',
     description: 'Heavy-duty bolts for structural greenhouse assembly'
   },
   {
     name: 'Screws',
-    image: '/products/fasteners/main.png',
+    image: '/products/fasteners/main.jpg',
     description: 'Corrosion-resistant screws for greenhouse applications'
   },
 ]

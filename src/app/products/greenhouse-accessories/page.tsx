@@ -1,4 +1,10 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
+
+export const metadata: Metadata = {
+  title: "Greenhouse Accessories",
+  description: "Essential accessories for greenhouse construction and maintenance. Available from S & S Agencies, Coimbatore.",
+}
 
 const accessories = [
   'Clips',

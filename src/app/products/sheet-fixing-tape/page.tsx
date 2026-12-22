@@ -1,21 +1,27 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Link from 'next/link'
 import Image from 'next/image'
 
+export const metadata: Metadata = {
+  title: "Sheet Fixing Tape",
+  description: "Strong adhesive tapes for securing greenhouse sheets and films. Available from S & S Agencies, Coimbatore.",
+}
+
 const sheetFixingTapeTypes = [
   {
     name: 'Standard Width',
-    image: '/products/sheet-fixing-tape/main.png',
+    image: '/products/sheet-fixing-tape/main.jpg',
     description: 'Standard width tapes for general sheet fixing applications'
   },
   {
     name: 'Heavy Duty',
-    image: '/products/sheet-fixing-tape/main.png',
+    image: '/products/sheet-fixing-tape/main.jpg',
     description: 'Heavy-duty tapes with strong adhesion for demanding conditions'
   },
   {
     name: 'Weather Resistant',
-    image: '/products/sheet-fixing-tape/main.png',
+    image: '/products/sheet-fixing-tape/main.jpg',
     description: 'Weather resistant tapes for all-season outdoor use'
   },
 ]

@@ -2,6 +2,7 @@
 import Navbar from '@/components/layout/Navbar'
 import { BuildingOffice2Icon, EnvelopeIcon, PhoneIcon, MapPinIcon } from '@heroicons/react/24/outline'
 import { useState } from 'react'
+import { useReady } from '@/lib/use-ready'
 
 export default function Contact() {
   const [form, setForm] = useState({
@@ -11,6 +12,7 @@ export default function Contact() {
     phone: '',
     message: '',
   });
+  const ready = useReady();
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -29,11 +31,10 @@ export default function Contact() {
     // Custom validation for required fields
     const missingFields = [];
     if (!form.firstName.trim()) missingFields.push('firstName');
-    if (!form.lastName.trim()) missingFields.push('lastName');
     if (!form.email.trim()) missingFields.push('email');
     if (!form.phone.trim()) missingFields.push('phone');
     if (missingFields.length > 0) {
-      setError('Please fill in all required fields: First Name, Last Name, Email, and Phone.');
+      setError('Please fill in all required fields: First Name, Email, and Phone.');
       setErrorFields(missingFields);
       setLoading(false);
       return;
@@ -44,7 +45,7 @@ export default function Contact() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...form,
-          name: form.firstName + ' ' + form.lastName,
+          name: `${form.firstName} ${form.lastName}`.trim(),
           formType: 'Contact Us',
         }),
       });
@@ -53,10 +54,10 @@ export default function Contact() {
         setSuccess('Message sent! We will contact you soon.');
         setForm({ firstName: '', lastName: '', email: '', phone: '', message: '' });
       } else {
-        setError('Failed to send message. Please try again.');
+        setError('Failed to send message. Please try again, or call us on +91 99433 77225.');
       }
     } catch (err) {
-      setError('Something went wrong. Please try again.');
+      setError('Something went wrong. Please try again, or call us on +91 99433 77225.');
     } finally {
       setLoading(false);
     }
@@ -148,7 +149,7 @@ export default function Contact() {
               </div>
             </div>
           </div>
-          <form onSubmit={handleSubmit} className="px-6 pb-10 pt-10 sm:pb-16 lg:px-8 lg:py-20">
+          <form method="post" onSubmit={handleSubmit} className="px-6 pb-10 pt-10 sm:pb-16 lg:px-8 lg:py-20">
             <div className="mx-auto max-w-xl lg:mr-0 lg:max-w-xl">
               <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
                 <div>
@@ -236,7 +237,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   className="rounded-md bg-[#2e7d32] px-3.5 py-2.5 text-center text-sm font-semibold text-white shadow-sm hover:bg-[#1b5e20] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2e7d32]"
-                  disabled={loading}
+                  disabled={loading || !ready}
                 >
                   {loading ? 'Sending...' : 'Send message'}
                 </button>

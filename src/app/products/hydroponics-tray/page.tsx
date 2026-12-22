@@ -1,21 +1,27 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Link from 'next/link'
 import Image from 'next/image'
 
+export const metadata: Metadata = {
+  title: "Hydroponics Tray",
+  description: "Professional trays for hydroponic growing systems and setups. Available from S & S Agencies, Coimbatore.",
+}
+
 const hydroponicsTrayTypes = [
   {
     name: 'Small Size',
-    image: '/products/hydroponics-tray/main.png',
+    image: '/products/hydroponics-tray/main.jpg',
     description: 'Compact trays suitable for small-scale hydroponic setups'
   },
   {
     name: 'Medium Size',
-    image: '/products/hydroponics-tray/main.png',
+    image: '/products/hydroponics-tray/main.jpg',
     description: 'Medium-sized trays for standard hydroponic growing systems'
   },
   {
     name: 'Large Size',
-    image: '/products/hydroponics-tray/main.png',
+    image: '/products/hydroponics-tray/main.jpg',
     description: 'Large capacity trays for commercial hydroponic operations'
   },
 ]

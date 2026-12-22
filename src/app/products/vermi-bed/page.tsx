@@ -1,21 +1,27 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Link from 'next/link'
 import Image from 'next/image'
 
+export const metadata: Metadata = {
+  title: "Vermi Bed",
+  description: "Specialized beds for vermicomposting and worm farming. Available from S & S Agencies, Coimbatore.",
+}
+
 const vermiBedTypes = [
   {
     name: 'Small Size',
-    image: '/products/vermi-bed/main.png',
+    image: '/products/vermi-bed/main.jpg',
     description: 'Compact vermi beds suitable for home-scale composting'
   },
   {
     name: 'Medium Size',
-    image: '/products/vermi-bed/main.png',
+    image: '/products/vermi-bed/main.jpg',
     description: 'Medium-sized beds for small commercial vermicomposting'
   },
   {
     name: 'Large Size',
-    image: '/products/vermi-bed/main.png',
+    image: '/products/vermi-bed/main.jpg',
     description: 'Large capacity beds for commercial worm farming operations'
   },
 ]

@@ -1,6 +1,12 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Link from 'next/link'
 import Image from 'next/image'
+
+export const metadata: Metadata = {
+  title: "Azolla Beds",
+  description: "Purpose-built beds for azolla cultivation and bio-fertilizer production. Available from S & S Agencies, Coimbatore.",
+}
 
 const azollaBedTypes = [
   {

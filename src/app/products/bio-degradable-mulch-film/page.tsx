@@ -1,21 +1,27 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Link from 'next/link'
 import Image from 'next/image'
 
+export const metadata: Metadata = {
+  title: "Bio-degradable Mulch Film",
+  description: "Eco-friendly biodegradable mulch films for sustainable agriculture. Available from S & S Agencies, Coimbatore.",
+}
+
 const biodegradableMulchFilmTypes = [
   {
     name: 'Standard Thickness',
-    image: '/products/bio-degradable-mulch-film/main.png',
+    image: '/products/bio-degradable-mulch-film/main.jpg',
     description: 'Standard biodegradable mulch film for general agricultural use'
   },
   {
     name: 'Heavy Duty',
-    image: '/products/bio-degradable-mulch-film/main.png',
+    image: '/products/bio-degradable-mulch-film/main.jpg',
     description: 'Heavy-duty biodegradable film for extended crop protection'
   },
   {
     name: 'Premium Grade',
-    image: '/products/bio-degradable-mulch-film/main.png',
+    image: '/products/bio-degradable-mulch-film/main.jpg',
     description: 'Premium grade eco-friendly mulch with enhanced decomposition'
   },
 ]

@@ -1,21 +1,27 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Link from 'next/link'
 import Image from 'next/image'
 
+export const metadata: Metadata = {
+  title: "Top Soil",
+  description: "High-quality topsoil for gardening and agricultural applications. Available from S & S Agencies, Coimbatore.",
+}
+
 const topSoilTypes = [
   {
     name: 'Garden Grade',
-    image: '/products/top-soil/main.png',
+    image: '/products/top-soil/main.jpg',
     description: 'Garden grade topsoil ideal for home gardening and landscaping'
   },
   {
     name: 'Premium Mix',
-    image: '/products/top-soil/main.png',
+    image: '/products/top-soil/main.jpg',
     description: 'Premium topsoil blend enriched with organic matter'
   },
   {
     name: 'Organic Blend',
-    image: '/products/top-soil/main.png',
+    image: '/products/top-soil/main.jpg',
     description: 'Organic topsoil blend for chemical-free cultivation'
   },
 ]

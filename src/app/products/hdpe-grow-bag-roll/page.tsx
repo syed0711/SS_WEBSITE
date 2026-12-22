@@ -1,21 +1,27 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Link from 'next/link'
 import Image from 'next/image'
 
+export const metadata: Metadata = {
+  title: "HDPE Grow Bag Roll",
+  description: "HDPE grow bag rolls for custom sizing and bulk applications. Available from S & S Agencies, Coimbatore.",
+}
+
 const hdpeRollTypes = [
   {
     name: 'Standard Width',
-    image: '/products/hdpe-grow-bag-roll/main.png',
+    image: '/products/hdpe-grow-bag-roll/main.jpg',
     description: 'Standard width HDPE rolls for general-purpose applications'
   },
   {
     name: 'Medium Thickness',
-    image: '/products/hdpe-grow-bag-roll/main.png',
+    image: '/products/hdpe-grow-bag-roll/main.jpg',
     description: 'Medium thickness rolls balancing strength and flexibility'
   },
   {
     name: 'Heavy Gauge',
-    image: '/products/hdpe-grow-bag-roll/main.png',
+    image: '/products/hdpe-grow-bag-roll/main.jpg',
     description: 'Heavy gauge rolls for maximum durability and strength'
   },
 ]

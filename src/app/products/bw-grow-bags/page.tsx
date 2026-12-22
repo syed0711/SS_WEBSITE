@@ -1,21 +1,27 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Link from 'next/link'
 import Image from 'next/image'
 
+export const metadata: Metadata = {
+  title: "B/W Grow Bags",
+  description: "Black and white grow bags for optimal temperature control. Available from S & S Agencies, Coimbatore.",
+}
+
 const bwGrowBagTypes = [
   {
     name: 'Standard B/W',
-    image: '/products/bw-grow-bags/main.png',
+    image: '/products/bw-grow-bags/main.jpg',
     description: 'Standard black and white bags for temperature regulation'
   },
   {
     name: 'Heavy Duty B/W',
-    image: '/products/bw-grow-bags/main.png',
+    image: '/products/bw-grow-bags/main.jpg',
     description: 'Reinforced black and white bags for demanding applications'
   },
   {
     name: 'Premium B/W',
-    image: '/products/bw-grow-bags/main.png',
+    image: '/products/bw-grow-bags/main.jpg',
     description: 'Premium quality B/W bags with enhanced durability'
   },
 ]

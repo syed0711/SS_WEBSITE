@@ -1,21 +1,27 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Link from 'next/link'
 import Image from 'next/image'
 
+export const metadata: Metadata = {
+  title: "Insect Proof Net",
+  description: "Fine mesh nets providing protection against insects and pests. Available from S & S Agencies, Coimbatore.",
+}
+
 const insectProofNetTypes = [
   {
     name: '40 Mesh',
-    image: '/products/insect-proof-net/main.png',
+    image: '/products/insect-proof-net/main.jpg',
     description: 'Coarse mesh for protection against larger insects and birds'
   },
   {
     name: '50 Mesh',
-    image: '/products/insect-proof-net/main.png',
+    image: '/products/insect-proof-net/main.jpg',
     description: 'Medium mesh ideal for most common agricultural pests'
   },
   {
     name: '80 Mesh',
-    image: '/products/insect-proof-net/main.png',
+    image: '/products/insect-proof-net/main.jpg',
     description: 'Fine mesh for maximum protection against small insects like aphids'
   },
 ]

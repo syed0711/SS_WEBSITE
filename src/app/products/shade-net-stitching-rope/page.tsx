@@ -1,21 +1,27 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Link from 'next/link'
 import Image from 'next/image'
 
+export const metadata: Metadata = {
+  title: "Shade Net Stitching Rope",
+  description: "Durable ropes for shade net installation and stitching applications. Available from S & S Agencies, Coimbatore.",
+}
+
 const stitchingRopeTypes = [
   {
     name: 'Standard Strength',
-    image: '/products/shade-net-stitching-rope/main.png',
+    image: '/products/shade-net-stitching-rope/main.jpg',
     description: 'Standard strength ropes for regular shade net stitching applications'
   },
   {
     name: 'Heavy Duty',
-    image: '/products/shade-net-stitching-rope/main.png',
+    image: '/products/shade-net-stitching-rope/main.jpg',
     description: 'Heavy-duty ropes for high-tension shade net installations'
   },
   {
     name: 'UV Resistant',
-    image: '/products/shade-net-stitching-rope/main.png',
+    image: '/products/shade-net-stitching-rope/main.jpg',
     description: 'UV resistant ropes for long-lasting outdoor performance'
   },
 ]

@@ -1,21 +1,27 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Link from 'next/link'
 import Image from 'next/image'
 
+export const metadata: Metadata = {
+  title: "Aluminum Channel",
+  description: "Durable aluminum channels for greenhouse structural framework. Available from S & S Agencies, Coimbatore.",
+}
+
 const aluminumChannelTypes = [
   {
     name: 'Standard Profile',
-    image: '/products/aluminum-channel/main.png',
+    image: '/products/aluminum-channel/main.jpg',
     description: 'Standard aluminum profiles for general greenhouse framework'
   },
   {
     name: 'Heavy Duty',
-    image: '/products/aluminum-channel/main.png',
+    image: '/products/aluminum-channel/main.jpg',
     description: 'Reinforced heavy-duty channels for large greenhouse structures'
   },
   {
     name: 'Custom Length',
-    image: '/products/aluminum-channel/main.png',
+    image: '/products/aluminum-channel/main.jpg',
     description: 'Custom-cut aluminum channels for specific project requirements'
   },
 ]

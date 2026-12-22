@@ -1,6 +1,12 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Link from 'next/link'
 import Image from 'next/image'
+
+export const metadata: Metadata = {
+  title: "Axial Fan",
+  description: "Efficient axial fans for greenhouse ventilation and air circulation. Available from S & S Agencies, Coimbatore.",
+}
 
 const axialFanTypes = [
   {

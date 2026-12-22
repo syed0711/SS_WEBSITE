@@ -1,21 +1,27 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Link from 'next/link'
 import Image from 'next/image'
 
+export const metadata: Metadata = {
+  title: "Mist Chamber Sheet",
+  description: "Specialized sheets for mist propagation chambers and nurseries. Available from S & S Agencies, Coimbatore.",
+}
+
 const mistChamberSheetTypes = [
   {
     name: 'Standard Grade',
-    image: '/products/mist-chamber-sheet/main.png',
+    image: '/products/mist-chamber-sheet/main.jpg',
     description: 'Standard grade sheets suitable for general mist chamber applications'
   },
   {
     name: 'UV Stabilized',
-    image: '/products/mist-chamber-sheet/main.png',
+    image: '/products/mist-chamber-sheet/main.jpg',
     description: 'UV stabilized sheets for extended outdoor durability'
   },
   {
     name: 'Heavy Duty',
-    image: '/products/mist-chamber-sheet/main.png',
+    image: '/products/mist-chamber-sheet/main.jpg',
     description: 'Heavy-duty sheets for intensive propagation chamber use'
   },
 ]

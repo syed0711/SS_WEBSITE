@@ -1,5 +1,11 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Image from 'next/image'
+
+export const metadata: Metadata = {
+  title: 'About Us',
+  description: '10+ years of excellence in protected cultivation solutions, serving farmers and agricultural businesses across India.',
+}
 
 const stats = [
   { label: 'Years of Experience', value: '10+' },

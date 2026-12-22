@@ -1,7 +1,12 @@
-"use client";
-
+import type { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
+import Image from 'next/image';
 import { CheckCircleIcon } from '@heroicons/react/20/solid';
+
+export const metadata: Metadata = {
+  title: "Agronomy Consulting",
+  description: "Expert agricultural consulting services to help you make the best decisions for your crops and land.",
+};
 
 const features = [
   'Crop planning for maximum yield',
@@ -31,10 +36,9 @@ export default function AgronomyConsulting() {
                 ))}
               </ul>
             </div>
-            <div className="flex-1 flex justify-center">
-              {/* Placeholder for a creative agronomy image or illustration */}
-              <div className="w-full max-w-xs aspect-[4/3] bg-gradient-to-br from-green-100 to-lime-100 rounded-xl flex items-center justify-center">
-                <span className="text-[#388e3c] text-lg font-semibold">Agronomy Image</span>
+            <div className="flex-1 flex justify-center w-full">
+              <div className="relative overflow-hidden w-full max-w-xs aspect-[4/3] bg-gradient-to-br from-green-100 to-lime-100 rounded-xl flex items-center justify-center">
+                <Image src="/services/agronomy-consulting/main.jpg" alt="Agronomy Consulting" fill sizes="320px" className="object-cover" />
               </div>
             </div>
           </div>

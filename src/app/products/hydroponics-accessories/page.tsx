@@ -1,21 +1,27 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Link from 'next/link'
 import Image from 'next/image'
 
+export const metadata: Metadata = {
+  title: "Hydroponics Accessories",
+  description: "Essential accessories for complete hydroponic system setup. Available from S & S Agencies, Coimbatore.",
+}
+
 const hydroponicsAccessoriesTypes = [
   {
     name: 'Growing Cups',
-    image: '/products/hydroponics-accessories/main.png',
+    image: '/products/hydroponics-accessories/main.jpg',
     description: 'Net cups and growing containers for hydroponic plant support'
   },
   {
     name: 'Support Frames',
-    image: '/products/hydroponics-accessories/main.png',
+    image: '/products/hydroponics-accessories/main.jpg',
     description: 'Structural frames and stands for hydroponic system setup'
   },
   {
     name: 'Nutrient Containers',
-    image: '/products/hydroponics-accessories/main.png',
+    image: '/products/hydroponics-accessories/main.jpg',
     description: 'Specialized containers for nutrient solution storage and management'
   },
 ]

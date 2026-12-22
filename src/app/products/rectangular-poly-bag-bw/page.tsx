@@ -1,6 +1,12 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Link from 'next/link'
 import Image from 'next/image'
+
+export const metadata: Metadata = {
+  title: "Rectangular Poly Bag B/W",
+  description: "Rectangular black and white poly bags for specialized growing applications. Available from S & S Agencies, Coimbatore.",
+}
 
 const rectangularPolyBagTypes = [
   {

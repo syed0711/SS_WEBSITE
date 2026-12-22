@@ -1,4 +1,10 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
+
+export const metadata: Metadata = {
+  title: "Pond Liners",
+  description: "Durable pond liners for water storage and management. Available from S & S Agencies, Coimbatore.",
+}
 
 const pondLinerTypes = [
   'HDPE Liners',

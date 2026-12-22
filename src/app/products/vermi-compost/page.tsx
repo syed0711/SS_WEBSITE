@@ -1,21 +1,27 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Link from 'next/link'
 import Image from 'next/image'
 
+export const metadata: Metadata = {
+  title: "Vermi Compost",
+  description: "Premium quality vermicompost for organic soil enrichment. Available from S & S Agencies, Coimbatore.",
+}
+
 const vermiCompostTypes = [
   {
     name: 'Standard Grade',
-    image: '/products/vermi-compost/main.png',
+    image: '/products/vermi-compost/main.jpg',
     description: 'Standard grade vermicompost for general soil enrichment'
   },
   {
     name: 'Enriched Formula',
-    image: '/products/vermi-compost/main.png',
+    image: '/products/vermi-compost/main.jpg',
     description: 'Nutrient-enriched vermicompost for enhanced plant growth'
   },
   {
     name: 'Premium Quality',
-    image: '/products/vermi-compost/main.png',
+    image: '/products/vermi-compost/main.jpg',
     description: 'Premium quality vermicompost with superior organic content'
   },
 ]

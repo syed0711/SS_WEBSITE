@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import Navbar from '@/components/layout/Navbar'
+import catalogue from '@/data/catalogue.json'
 import { TrashIcon, ChevronDownIcon, BuildingOfficeIcon, UserIcon } from '@heroicons/react/24/outline'
 
 type Product = {
@@ -12,8 +13,7 @@ type Product = {
   category: string
 }
 
-// Flatten all products into a single array
-const allProducts: Product[] = [
+const mainProducts: Product[] = [
   { 
     id: 'sn-35',
     name: 'Shade Net - 35%',
@@ -63,6 +63,25 @@ const allProducts: Product[] = [
     specs: '40 mesh',
     description: 'Fine mesh netting prevents pest entry while maintaining ventilation. Essential for protected cultivation.'
   }
+]
+
+// These types are already listed above with their exact specs.
+const listedAbove = ['35% Shade', '50% Shade', '75% Shade', 'Black Mulch', 'Silver Mulch']
+
+// Everything else in the catalogue, so every product can be quoted
+const allProducts: Product[] = [
+  ...mainProducts,
+  ...catalogue.flatMap((product) =>
+    product.variants
+      .filter((variant) => !listedAbove.includes(variant.name))
+      .map((variant) => ({
+        id: `${product.slug}:${variant.name}`,
+        name: `${product.name} - ${variant.name}`,
+        category: product.name,
+        specs: '',
+        description: variant.description || product.description,
+      }))
+  ),
 ]
 
 type CartItem = {
@@ -226,10 +245,10 @@ export default function QuoteCart() {
           message: ''
         })
       } else {
-        setError('Failed to submit quote request. Please try again.')
+        setError('Failed to submit quote request. Please try again, or call us on +91 99433 77225.')
       }
     } catch (err) {
-      setError('Something went wrong. Please try again.')
+      setError('Something went wrong. Please try again, or call us on +91 99433 77225.')
     } finally {
       setLoading(false)
     }
@@ -563,7 +582,8 @@ export default function QuoteCart() {
                   </div>
                   <button
                     onClick={() => handleRemoveFromCart(item.id)}
-                    className="ml-4 p-2 text-gray-400 hover:text-red-600 rounded-full hover:bg-red-50 transition-colors opacity-0 group-hover:opacity-100"
+                    className="ml-4 p-2 text-gray-400 hover:text-red-600 rounded-full hover:bg-red-50 transition-colors [@media(hover:hover)]:opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+                    aria-label={`Remove ${item.name}`}
                   >
                     <TrashIcon className="h-5 w-5" />
                   </button>

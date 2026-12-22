@@ -1,21 +1,27 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Link from 'next/link'
 import Image from 'next/image'
 
+export const metadata: Metadata = {
+  title: "HDPE Grow Bags",
+  description: "Durable HDPE grow bags for container gardening and nursery applications. Available from S & S Agencies, Coimbatore.",
+}
+
 const hdpeGrowBagTypes = [
   {
     name: 'Standard Type',
-    image: '/products/hdpe-grow-bags/main.png',
+    image: '/products/hdpe-grow-bags/main.jpg',
     description: 'Standard HDPE grow bags suitable for most container gardening needs'
   },
   {
     name: 'Heavy Duty',
-    image: '/products/hdpe-grow-bags/main.png',
+    image: '/products/hdpe-grow-bags/main.jpg',
     description: 'Reinforced heavy-duty bags for larger plants and extended use'
   },
   {
     name: 'UV Stabilized',
-    image: '/products/hdpe-grow-bags/main.png',
+    image: '/products/hdpe-grow-bags/main.jpg',
     description: 'UV-protected bags for outdoor use and long-term durability'
   },
 ]

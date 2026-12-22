@@ -1,21 +1,27 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Link from 'next/link'
 import Image from 'next/image'
 
+export const metadata: Metadata = {
+  title: "Dripper",
+  description: "Precision drip irrigation systems for efficient water delivery. Available from S & S Agencies, Coimbatore.",
+}
+
 const dripperTypes = [
   {
     name: 'Inline Dripper',
-    image: '/products/dripper/main.png',
+    image: '/products/dripper/main.jpg',
     description: 'Inline drippers for uniform water distribution in drip lines'
   },
   {
     name: 'Adjustable Dripper',
-    image: '/products/dripper/main.png',
+    image: '/products/dripper/main.jpg',
     description: 'Adjustable flow drippers for customized irrigation control'
   },
   {
     name: 'Pressure Compensating',
-    image: '/products/dripper/main.png',
+    image: '/products/dripper/main.jpg',
     description: 'Pressure compensating drippers for consistent flow across terrain'
   },
 ]

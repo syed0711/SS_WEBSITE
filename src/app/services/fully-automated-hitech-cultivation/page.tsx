@@ -1,8 +1,12 @@
-"use client";
-
+import type { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
 import { CheckCircleIcon } from '@heroicons/react/20/solid';
 import Image from 'next/image';
+
+export const metadata: Metadata = {
+  title: "Fully Automated Hi-tech Cultivation Setup",
+  description: "Advanced automated cultivation systems with smart technology.",
+};
 
 const features = [
   'Complete automation setup',
@@ -32,10 +36,9 @@ export default function FullyAutomatedHitechCultivation() {
                 ))}
               </ul>
             </div>
-            <div className="flex-1 flex justify-center">
-              {/* Placeholder image, replace with actual image if available */}
-              <div className="w-full max-w-xs aspect-[4/3] bg-green-50 rounded-xl flex items-center justify-center">
-                <span className="text-[#2e7d32] text-lg font-semibold">Hi-tech Cultivation Image</span>
+            <div className="flex-1 flex justify-center w-full">
+              <div className="relative overflow-hidden w-full max-w-xs aspect-[4/3] bg-green-50 rounded-xl flex items-center justify-center">
+                <Image src="/images/IMG-20210413-WA0019.jpg" alt="Fully Automated Hi-tech Cultivation Setup" fill sizes="320px" className="object-cover" />
               </div>
             </div>
           </div>
