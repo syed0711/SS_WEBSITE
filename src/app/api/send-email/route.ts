@@ -1,14 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server'
 import nodemailer from 'nodemailer'
-import { validateEnquiry } from '@/lib/enquiry'
-import { buildMail, parseEnquiry } from '@/lib/enquiry-mail'
+import { buildMail } from '@/lib/enquiry-mail'
 import { overLimit } from '@/lib/rate-limit'
 
 export const maxDuration = 30
 const MAX_BYTES = 100_000
 
-const reject = (error: string, status: number, fields?: object) =>
-  NextResponse.json({ success: false, error, fields }, { status })
+const reject = (error: string, status: number) => NextResponse.json({ success: false, error }, { status })
 
 function fromOtherSite(req: NextRequest) {
   const origin = req.headers.get('origin')
@@ -34,16 +32,13 @@ export async function POST(req: NextRequest) {
   } catch {
     return reject('The form could not be read.', 400)
   }
-  const enquiry = parseEnquiry(body)
-  if (!enquiry) return reject('The form could not be read.', 400)
-
-  const fields = validateEnquiry(enquiry)
-  if (Object.keys(fields).length) return reject('Some details are missing.', 400, fields)
+  const { GMAIL_USER, GMAIL_APP_PASS, RECEIVER } = process.env
+  const mail = buildMail(body, { user: GMAIL_USER ?? '', receiver: RECEIVER })
+  if (!mail) return reject('Some details are missing.', 400)
 
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown'
   if (overLimit(ip)) return reject('Too many messages. Please call us instead.', 429)
 
-  const { GMAIL_USER, GMAIL_APP_PASS, RECEIVER } = process.env
   if (!GMAIL_USER || !GMAIL_APP_PASS) {
     console.error('Enquiry not sent: GMAIL_USER or GMAIL_APP_PASS is not set.')
     return reject('Email is not available right now.', 503)
@@ -57,7 +52,7 @@ export async function POST(req: NextRequest) {
       greetingTimeout: 8000,
       socketTimeout: 12000,
     })
-    await transporter.sendMail(buildMail(enquiry, { user: GMAIL_USER, receiver: RECEIVER }))
+    await transporter.sendMail(mail)
     return NextResponse.json({ success: true })
   } catch (error) {
     console.error('Email send error:', error)

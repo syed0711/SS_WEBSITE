@@ -1,14 +1,15 @@
 import type { MetadataRoute } from 'next'
-import { posts } from '@/data/posts'
-import { products } from '@/data/products'
-import { services } from '@/data/services'
-import { siteUrl } from '@/lib/site'
+import catalogue from '@/data/catalogue.json'
+import { siteUrl } from '@/lib/site-url'
+
+const pages = ['', '/products', '/services', '/about', '/blog', '/contact', '/quote-cart', '/terms']
+const services = [
+  'polyhouse-construction', 'hydroponics-setup', 'automation', 'green-house', 'mist-chamber', 'shade-net-house',
+  'solar-dryer', 'fully-automated-hitech-cultivation', 'poly-carbonate-solar-dryer', 'agronomy-consulting',
+]
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    '', '/products', '/services', '/blog', '/about', '/contact', '/quote-cart', '/terms',
-    ...products.map((p) => `/products/${p.slug}`),
-    ...services.map((s) => `/services/${s.slug}`),
-    ...posts.map((p) => `/blog/${p.slug}`),
-  ].map((path) => ({ url: siteUrl + path }))
+  return [...pages, ...catalogue.map((p) => `/products/${p.slug}`), ...services.map((s) => `/services/${s}`)].map((path) => ({
+    url: siteUrl + path,
+  }))
 }

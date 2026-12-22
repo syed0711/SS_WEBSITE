@@ -15,8 +15,7 @@
     "test:webkit": "playwright test --project=webkit",
     "test:report": "playwright show-report",
     "typecheck": "next typegen && tsc --noEmit",
-    "photos": "node scripts/import-photos.mjs",
-    "brochure": "node scripts/build-brochure.mjs"
+    "photos": "node scripts/import-photos.mjs"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.10",

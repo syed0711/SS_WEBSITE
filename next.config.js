@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  // The picture qualities the pages ask for.
+  images: { qualities: [75, 90, 100] },
   headers: async () => [
     {
       source: '/:path*',

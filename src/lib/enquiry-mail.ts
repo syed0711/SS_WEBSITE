@@ -1,4 +1,16 @@
-import { enquiryText, formTypes, limits, type Enquiry } from './enquiry'
+const formTypes = ['Contact Us', 'Quote Request', 'Book Consultation']
+const limits = { text: 300, message: 5000, items: 200 }
+
+/** Extra answers each form may send, with the label used in the email. */
+const labels = {
+  useType: 'Purpose',
+  companyName: 'Company',
+  companyEmail: 'Company email',
+  service: 'Service',
+  date: 'Preferred date',
+  time: 'Preferred time',
+  mode: 'Mode',
+}
 
 /** Shorten over-long text, and say so, so nothing disappears unnoticed. */
 function clip(v: unknown, max: number) {
@@ -7,39 +19,36 @@ function clip(v: unknown, max: number) {
 }
 const line = (v: unknown) => clip(typeof v === 'string' ? v.replace(/[\r\n]+/g, ' ') : v, limits.text)
 
-/** Turns untrusted JSON into an enquiry, keeping only known fields. Null if it is not one. */
-export function parseEnquiry(body: unknown): Enquiry | null {
+/** Turns an untrusted form post into an email. Null if it is not a usable enquiry. */
+export function buildMail(body: unknown, env: { user: string; receiver?: string }) {
   if (!body || typeof body !== 'object') return null
   const b = body as Record<string, unknown>
   const formType = formTypes.find((t) => t === b.formType)
-  if (!formType) return null
-  const details = b.details && typeof b.details === 'object' ? Object.entries(b.details) : []
-  const all = Array.isArray(b.items) ? b.items : []
-  const items = all
-    .slice(0, limits.items)
-    .map((i) => ({ product: line(i?.product), option: line(i?.option), quantity: line(i?.quantity) }))
-    .filter((i) => i.product)
-  if (all.length > limits.items)
-    items.push({ product: 'List cut', option: '', quantity: `${all.length - limits.items} more items not shown` })
-  return {
-    formType,
-    name: line(b.name),
-    phone: line(b.phone),
-    email: line(b.email),
-    message: clip(b.message, limits.message),
-    details: Object.fromEntries(details.slice(0, limits.details).map(([k, v]) => [line(k), line(v)])),
-    items,
-    suspicious: b.suspicious === true,
-  }
-}
+  const name = line(b.name)
+  const email = line(b.email)
+  const phone = line(b.phone)
+  if (!formType || !name || !(email || phone)) return null
 
-export function buildMail(e: Enquiry, env: { user: string; receiver?: string }) {
+  const cart = Array.isArray(b.cartItems) ? b.cartItems : []
+  const items = cart
+    .slice(0, limits.items)
+    .filter((i) => line(i?.name))
+    .map((i) => `- ${line(i.name)}${line(i.specs) ? ` (${line(i.specs)})` : ''}: Qty ${line(i.quantity) || 'not given'}`)
+  if (cart.length > limits.items) items.push(`[cut, ${cart.length - limits.items} more items]`)
+  const message = clip(b.message, limits.message)
+
   return {
     from: { name: 'S & S Agencies website', address: env.user },
     to: env.receiver || env.user,
-    replyTo: e.email ? { name: e.name, address: e.email } : undefined,
-    // Possible spam is marked, never dropped: browser autofill can trip the hidden field.
-    subject: `${e.suspicious ? '[Possible spam] ' : ''}${e.formType} from ${e.name}`,
-    text: enquiryText(e),
+    replyTo: /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email) ? { name, address: email } : undefined,
+    subject: `New ${formType} Submission from ${name}`,
+    text: [
+      `Name: ${name}`,
+      `Email: ${email || 'N/A'}`,
+      `Phone: ${phone || 'N/A'}`,
+      ...Object.entries(labels).map(([key, label]) => line(b[key]) && `${label}: ${line(b[key])}`),
+      items.length > 0 && `\nProducts:\n${items.join('\n')}`,
+      message && `\nMessage:\n${message}`,
+    ].filter(Boolean).join('\n'),
   }
 }
