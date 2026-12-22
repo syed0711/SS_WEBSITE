@@ -17,8 +17,8 @@ const features = [
     icon: CheckCircleIcon,
   },
   {
-    name: 'MSME Certified',
-    description: 'Quality and reliability you can trust, certified to global standards.',
+    name: 'MSME Registered',
+    description: 'Registered in India as a micro, small and medium enterprise (MSME).',
     icon: ShieldCheckIcon,
   },
   {

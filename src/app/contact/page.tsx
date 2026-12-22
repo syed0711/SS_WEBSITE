@@ -3,6 +3,7 @@ import Navbar from '@/components/layout/Navbar'
 import { BuildingOffice2Icon, EnvelopeIcon, PhoneIcon, MapPinIcon } from '@heroicons/react/24/outline'
 import { useState } from 'react'
 import WhatsAppIcon from '@/components/WhatsAppIcon'
+import { contactErrors, sendEnquiry, SEND_FAILED } from '@/lib/enquiry'
 import { whatsappLink } from '@/lib/whatsapp'
 
 export default function Contact() {
@@ -28,40 +29,25 @@ export default function Contact() {
     setSuccess(null);
     setError(null);
     setErrorFields([]);
-    // Custom validation for required fields
-    const missingFields = [];
-    if (!form.firstName.trim()) missingFields.push('firstName');
-    if (!form.lastName.trim()) missingFields.push('lastName');
-    if (!form.email.trim()) missingFields.push('email');
-    if (!form.phone.trim()) missingFields.push('phone');
-    if (missingFields.length > 0) {
-      setError('Please fill in all required fields: First Name, Last Name, Email, and Phone.');
-      setErrorFields(missingFields);
+    const name = `${form.firstName} ${form.lastName}`.trim();
+    const errors = contactErrors({ ...form, name: form.firstName });
+    const ids: Record<string, string> = { name: 'first-name', phone: 'phone-number', email: 'email' };
+    const invalid = ['name', 'email', 'phone'].filter((field) => errors[field]);
+    if (invalid.length > 0) {
+      setError(errors[invalid[0]]);
+      setErrorFields(invalid);
       setLoading(false);
+      document.getElementById(ids[invalid[0]])?.focus();
       return;
     }
-    try {
-      const res = await fetch('/api/send-email', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...form,
-          name: form.firstName + ' ' + form.lastName,
-          formType: 'Contact Us',
-        }),
-      });
-      const result = await res.json();
-      if (result.success) {
-        setSuccess('Message sent! We will contact you soon.');
-        setForm({ firstName: '', lastName: '', email: '', phone: '', message: '' });
-      } else {
-        setError('Failed to send message. Please try again.');
-      }
-    } catch (err) {
-      setError('Something went wrong. Please try again.');
-    } finally {
-      setLoading(false);
+    const { email, phone, message } = form;
+    if (await sendEnquiry({ name, email, phone, message, formType: 'Contact Message' })) {
+      setSuccess('Message sent! We will contact you soon.');
+      setForm({ firstName: '', lastName: '', email: '', phone: '', message: '' });
+    } else {
+      setError(SEND_FAILED);
     }
+    setLoading(false);
   };
 
   return (
@@ -74,7 +60,7 @@ export default function Contact() {
               <div className="absolute inset-y-0 left-0 -z-10 w-full overflow-hidden bg-gray-100 ring-1 ring-gray-900/10 lg:w-1/2">
                 <div className="absolute inset-0 bg-gradient-to-tr from-[#2e7d32] to-[#ff9500] opacity-10" />
               </div>
-              <h2 className="text-3xl font-bold tracking-tight text-gray-900">Get in touch</h2>
+              <h1 className="text-3xl font-bold tracking-tight text-gray-900">Get in touch</h1>
               <p className="mt-6 text-lg leading-8 text-gray-600">
                 Contact us for expert consultation on your agricultural needs. Our team is ready to help you with product selection,
                 service inquiries, and technical support.
@@ -114,7 +100,7 @@ export default function Contact() {
                     <WhatsAppIcon className="h-7 w-6 p-0.5 text-gray-400" />
                   </dt>
                   <dd>
-                    <a className="hover:text-[#2e7d32] max-sm:-my-2 max-sm:inline-block max-sm:py-2" href={whatsappLink} target="_blank" rel="noopener noreferrer">
+                    <a className="hover:text-[#2e7d32] max-sm:-my-2 max-sm:inline-block max-sm:py-2" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
                       Chat on WhatsApp
                     </a>
                   </dd>
@@ -161,7 +147,7 @@ export default function Contact() {
               </div>
             </div>
           </div>
-          <form onSubmit={handleSubmit} className="px-6 pb-10 pt-10 sm:pb-16 lg:px-8 lg:py-20">
+          <form onSubmit={handleSubmit} noValidate className="px-6 pb-10 pt-10 sm:pb-16 lg:px-8 lg:py-20">
             <div className="mx-auto max-w-xl lg:mr-0 lg:max-w-xl">
               <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
                 <div>
@@ -176,13 +162,13 @@ export default function Contact() {
                       autoComplete="given-name"
                       value={form.firstName}
                       onChange={handleChange}
-                      className={`block w-full rounded-md px-3.5 py-2 text-gray-900 shadow-sm border-2 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#2e7d32] sm:text-sm sm:leading-6 ${errorFields.includes('firstName') ? 'border-red-500 ring-2 ring-red-200' : 'border-gray-300'}`}
+                      className={`block w-full rounded-md px-3.5 py-2 text-gray-900 shadow-sm border-2 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#2e7d32] sm:text-sm sm:leading-6 ${errorFields.includes('name') ? 'border-red-500 ring-2 ring-red-200' : 'border-gray-300'}`}
                     />
                   </div>
                 </div>
                 <div>
                   <label htmlFor="last-name" className="block text-sm font-semibold leading-6 text-gray-900">
-                    Last name
+                    Last name <span className="font-normal text-gray-500">(optional)</span>
                   </label>
                   <div className="mt-2.5">
                     <input
@@ -192,13 +178,13 @@ export default function Contact() {
                       autoComplete="family-name"
                       value={form.lastName}
                       onChange={handleChange}
-                      className={`block w-full rounded-md px-3.5 py-2 text-gray-900 shadow-sm border-2 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#2e7d32] sm:text-sm sm:leading-6 ${errorFields.includes('lastName') ? 'border-red-500 ring-2 ring-red-200' : 'border-gray-300'}`}
+                      className={`block w-full rounded-md px-3.5 py-2 text-gray-900 shadow-sm border-2 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#2e7d32] sm:text-sm sm:leading-6 border-gray-300`}
                     />
                   </div>
                 </div>
                 <div className="sm:col-span-2">
                   <label htmlFor="email" className="block text-sm font-semibold leading-6 text-gray-900">
-                    Email <span className="text-red-500">*</span>
+                    Email <span className="font-normal text-gray-500">(optional)</span>
                   </label>
                   <div className="mt-2.5">
                     <input
@@ -230,7 +216,7 @@ export default function Contact() {
                 </div>
                 <div className="sm:col-span-2">
                   <label htmlFor="message" className="block text-sm font-semibold leading-6 text-gray-900">
-                    Message
+                    Message <span className="font-normal text-gray-500">(optional)</span>
                   </label>
                   <div className="mt-2.5">
                     <textarea
@@ -240,7 +226,6 @@ export default function Contact() {
                       value={form.message}
                       onChange={handleChange}
                       className="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-[#2e7d32] sm:text-sm sm:leading-6"
-                      required
                     />
                   </div>
                 </div>
@@ -253,10 +238,10 @@ export default function Contact() {
                 >
                   {loading ? 'Sending...' : 'Send message'}
                 </button>
-                {success && <div className="text-green-600 text-sm font-semibold">{success}</div>}
+                {success && <div role="status" className="text-green-600 text-sm font-semibold">{success}</div>}
                 {error && (
                   <div className="w-full flex justify-end">
-                    <div className="bg-red-100 border border-red-300 text-red-700 px-4 py-2 rounded-lg shadow-sm mt-2 text-center text-base animate-fade-in">
+                    <div role="alert" className="bg-red-100 border border-red-300 text-red-700 px-4 py-2 rounded-lg shadow-sm mt-2 text-center text-base animate-fade-in">
                       {error}
                     </div>
                   </div>

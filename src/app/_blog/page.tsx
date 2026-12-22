@@ -1,3 +1,5 @@
+// Hidden: a folder that starts with _ has no page. When the articles are real, rename
+// it to blog, remove the redirect in next.config.js and link it from the footer.
 import Navbar from '@/components/layout/Navbar'
 import Link from 'next/link'
 

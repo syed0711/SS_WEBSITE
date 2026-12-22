@@ -59,7 +59,7 @@ const footer = (n) => `<footer><span>+91 99433 77225 &nbsp;•&nbsp; ssagenciesc
 const check = `<svg viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>`
 const reasons = [
   ['10+ Years Experience', 'A decade of expertise in protected cultivation and agri-solutions.'],
-  ['MSME Certified', 'Quality and reliability you can trust, certified to global standards.'],
+  ['MSME Registered', 'Registered in India as a micro, small and medium enterprise (MSME).'],
   ['Pan-India Service', 'Serving farmers and agri-businesses across India with fast delivery.'],
   ['Expert Support', 'Get guidance from our experienced agronomy and tech team.'],
   ['Timely Delivery', 'Reliable logistics ensuring your products reach on time, every time.'],
@@ -131,7 +131,7 @@ main{padding:7mm 12mm 5mm;flex:1;display:flex;flex-direction:column;gap:5mm}
   <div style="margin-top:16mm"><span class="pill orange">Product Brochure</span></div>
   <h1>Complete Protected-<b>Cultivation</b> Solutions</h1>
   <p>From Film to Field – Expert solutions in shade-nets, mulch films, greenhouse accessories, and polyhouse construction.</p>
-  <div style="margin-top:6mm"><span class="pill green">10+ Years of Excellence</span> <span class="pill orange">MSME Certified</span></div>
+  <div style="margin-top:6mm"><span class="pill green">10+ Years of Excellence</span> <span class="pill orange">MSME Registered</span></div>
   <div class="collage">${['greenhouse', 'IMG-20210413-WA0019', 'IMG-20210907-WA0025', 'IMG-20191213-WA0026'].map((f, i) => img(`/images/${f}.jpg`, i ? 700 : 1600)).join('')}</div>
 </section>
 <section class="page">${header}<main>

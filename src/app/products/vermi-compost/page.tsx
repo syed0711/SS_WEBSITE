@@ -2,6 +2,9 @@ import Navbar from '@/components/layout/Navbar'
 import GetQuoteButton from '@/components/GetQuoteButton'
 import Link from 'next/link'
 import Image from 'next/image'
+import { productMetadata } from '@/lib/metadata'
+
+export const metadata = productMetadata('vermi-compost')
 
 const vermiCompostTypes = [
   {
@@ -28,7 +31,7 @@ export default function VermiCompostPage() {
       <div className="bg-white py-6 sm:py-8">
         <div className="w-full px-4">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Vermi Compost</h2>
+            <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Vermi Compost</h1>
             <p className="mt-2 text-lg leading-8 text-gray-600">
               Premium quality vermicompost for organic soil enrichment
             </p>

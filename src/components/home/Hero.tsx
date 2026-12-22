@@ -25,7 +25,7 @@ export default function Hero() {
             </span>
             <span className="inline-flex items-center gap-2 rounded-full bg-[#ff9500]/10 px-3 py-1 text-sm font-semibold text-[#ff9500] ring-1 ring-inset ring-[#ff9500]/10">
               <ShieldCheckIcon className="h-5 w-5 text-[#ff9500]" />
-              MSME Certified
+              MSME Registered
             </span>
           </div>
           {/* Headline */}

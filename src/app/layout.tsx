@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import Footer from "@/components/layout/Footer";
-import WhatsAppButton from "@/components/layout/WhatsAppButton";
+import ContactBar from "@/components/layout/ContactBar";
+import { catalogue } from "@/data/products";
+import { allServices } from "@/data/services";
+import { SITE_URL } from "@/lib/site";
 
 const inter = Inter({
   subsets: ['latin'],
@@ -11,9 +14,17 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "S & S AGENCIES - Complete Protected-Cultivation Solutions",
-  description: "From Film to Field, Complete Protected-Cultivation Solutions. Experts in shade-nets, mulch films, greenhouse accessories, polyhouse construction, and more.",
+  metadataBase: new URL(SITE_URL),
+  title: "Polyhouse Construction & Shade Net Supplier in Coimbatore | S & S AGENCIES",
+  description: "S & S AGENCIES, Coimbatore, builds polyhouses, shade net houses and hydroponics, and supplies shade nets, mulch films, grow bags and greenhouse parts.",
+  // Each page names its own address, without anything after the "?".
+  alternates: { canonical: "./" },
 };
+
+const names = Object.fromEntries([
+  ...catalogue.map((p) => [`/products/${p.slug}`, p.name]),
+  ...allServices.map((s) => [`/services/${s.slug}`, s.name]),
+]);
 
 export default function RootLayout({
   children,
@@ -25,7 +36,7 @@ export default function RootLayout({
       <body className={`${inter.className} antialiased`}>
         {children}
         <Footer />
-        <WhatsAppButton />
+        <ContactBar names={names} />
       </body>
     </html>
   );

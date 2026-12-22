@@ -11,3 +11,10 @@ body {
   color: #000;
   background: #fff;
 }
+
+/* Leave the small space above a phone keyboard to the form being filled in. */
+@media (max-width: 639px) {
+  body:has(input:focus, textarea:focus) nav.contact-bar {
+    display: none;
+  }
+}

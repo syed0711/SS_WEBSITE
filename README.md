@@ -25,3 +25,7 @@ The API route `src/app/api/send-email/route.ts` sends messages via Gmail. Define
 - `RECEIVER` – email address that should receive the messages
 
 Ensure the Gmail account has 2‑factor authentication enabled and create the app password through Google account settings. Restart the server after adding the variables.
+
+## Site address
+
+The sitemap and page addresses use `https://ss-website-azure.vercel.app`. When the site gets its own domain, set `NEXT_PUBLIC_SITE_URL` (for example `https://www.example.com`) in the hosting settings and redeploy.
